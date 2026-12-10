@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--site-sans);
+  --font-serif: var(--site-serif);
+  --color-sage: var(--sage);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
+  --color-olive-soft: var(--olive-soft);
+  --color-stone: var(--stone);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: light;
+  /* Ivory & muted olive */
+  --site-sans: var(--font-dm-sans), 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --site-serif: var(--font-italiana), 'Italiana', ui-serif, Georgia, serif;
+
+  --background: #f7f6f1;
+  --foreground: #262622;
+  --card: #fbfaf6;
+  --card-foreground: #262622;
+  --popover: #fbfaf6;
+  --popover-foreground: #262622;
+  --primary: #262622;
+  --primary-foreground: #f7f6f1;
+  --secondary: #e9e7df;
+  --secondary-foreground: #262622;
+  --muted: #e9e7df;
+  --muted-foreground: #66665e;
+  --accent: #e9e7df;
+  --accent-foreground: #262622;
+  --destructive: #a14a3b;
+  --border: #dcd9cf;
+  --input: #d3d0c5;
+  --ring: #7a7f63;
+  --olive: #7a7f63;
+  --olive-deep: #5c614c;
+  --olive-soft: #d9ddce;
+  --sage: #8c9373;
+  --stone: #e9e7df;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* The site header keeps its original Cormorant + Manrope typography. */
+.legacy-type {
+  --site-sans: var(--font-manrope), 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --site-serif: var(--font-cormorant), 'Cormorant Garamond', ui-serif, Georgia, serif;
+}
+
+/* Italiana ships a single weight; keep display headings hairline-thin everywhere outside the header. */
+.font-serif:not(.legacy-type, .legacy-type *) {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@layer utilities {
+  .eyebrow {
+    @apply inline-flex items-center gap-4 font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-foreground;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-7 shrink-0 bg-current opacity-70;
+  }
+  .legacy-type .eyebrow {
+    @apply flex text-xs tracking-[0.22em] text-olive-deep;
+  }
+  .legacy-type .eyebrow::before {
+    content: none;
+  }
+}
