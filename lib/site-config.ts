@@ -7,8 +7,8 @@
  * the related feature instead of rendering a broken link.
  */
 
-const PLACEHOLDER_PHONE = 'PHONE-NUMBER'
-const PLACEHOLDER_EMAIL = 'EMAIL'
+const PLACEHOLDER_PHONE = '9548558853'
+const PLACEHOLDER_EMAIL = 'indianbooths@gmail.com'
 
 const rawWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? PLACEHOLDER_PHONE
 const rawEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? PLACEHOLDER_EMAIL
