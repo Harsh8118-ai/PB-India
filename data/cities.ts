@@ -1,0 +1,1518 @@
+import type { City, CitySlug } from '@/types/city'
+import { images } from './images'
+
+/**
+ * Single source of truth for city landing-page content.
+ *
+ * Content rules:
+ *  - Local context is limited to general, well-known characteristics of each
+ *    city (venue types, seasons, event culture). No invented projects, clients,
+ *    venues worked at, offices, partnerships or statistics.
+ *  - Availability follows the confirmed business position: every booth is
+ *    offered for rental and purchase enquiries in every listed city, with
+ *    date-specific availability confirmed at enquiry.
+ *  - Every section below is written per city so pages are not interchangeable.
+ *
+ * `productNotes` holds one note for each of the nine booths (display order).
+ */
+export const cities: City[] = [
+  {
+    slug: 'delhi',
+    name: 'Delhi',
+    state: 'Delhi',
+    seo: {
+      title: 'Photo Booth Services in Delhi: Rent or Buy',
+      description: 'Rent or buy a photo booth in Delhi for weddings, corporate events and celebrations. Nine formats, local venue notes and planning advice.',
+    },
+    tagline: 'Photo booth experiences for the capital’s weddings, launches and celebrations.',
+    blurb: 'Wedding-season evenings, hotel ballrooms and farmhouse lawns',
+    intro: [
+      'Delhi’s event calendar is one of the busiest in India. Winter brings the peak wedding season, when banquet halls, hotel ballrooms and farmhouse lawns host several functions a week, alongside a steady run of conferences, launches and institutional events through the rest of the year.',
+      'Indian Booths helps Delhi hosts choose between nine photo booth formats for rental, and offers purchase enquiries for entrepreneurs and event companies building their own inventory. Availability for your date is confirmed when you enquire.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Delhi',
+      text: 'Delhi’s winter wedding season fits mehendi, sangeet, ceremony and reception evenings into a few busy months, often across banquet halls, hotel ballrooms and farmhouse lawns within the same week. Hosts tend to pair booths with functions: a magazine or mirror booth for the reception, a 360 booth for the sangeet, and a printed format such as instant or strip for engagement lunches and family gatherings.',
+    },
+    corporate: {
+      heading: 'Corporate events in Delhi',
+      text: 'Delhi’s corporate and institutional calendar includes conferences, award nights, product launches and receptions. Formats that carry branding clearly, such as DSLR, magazine and AI booths, suit events where guests move between sessions. Share logo files and the run of the day early so templates and queue flow can be planned.',
+    },
+    localContext: [
+      {
+        title: 'Wedding-season venues',
+        text: 'Delhi weddings take place across banquet halls, hotels and farmhouses, each with different access routes, power arrangements and layouts. A booth that suits a hotel ballroom may need a different setup on an open lawn.',
+      },
+      {
+        title: 'Corporate and institutional events',
+        text: 'Conferences, award nights and product launches are common across the city. Formats that move guests through quickly and carry branding clearly tend to suit these events.',
+      },
+      {
+        title: 'Distances across the capital region',
+        text: 'Travel across Delhi and the wider NCR can take time. Settling load-in times early helps avoid setup being squeezed against the start of your event.',
+      },
+    ],
+    eventSlugs: ['weddings', 'corporate-events', 'hospitality-events', 'brand-activations'],
+    venueSetup: [
+      'Peak wedding dates in winter book up early; enquire as soon as your date is fixed.',
+      'Winter evenings on open lawns can be cold, so check whether guests will queue outdoors and consider a covered position.',
+      'Ask your venue about load-in windows and lift or gate access before choosing a larger format.',
+    ],
+    bookingNote: 'Winter wedding dates fill quickly, so send your date and venue as soon as they are fixed.',
+    productNotes: [
+      {
+        slug: '360-photo-booth',
+        note: 'Suited to sangeet nights and launch parties where energy and shareable video matter most.',
+      },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A strong match for reception evenings and galas where a custom cover design can carry the couple’s names or a company’s branding.',
+      },
+      {
+        slug: 'mirror-photo-booth',
+        note: 'Fits hotel ballroom receptions where an elegant piece of decor doubles as a photo experience.',
+      },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'A classic cabin suits farmhouse lawns and hotel courtyards, where it can become a decor feature as much as a photo spot.',
+      },
+      {
+        slug: 'ai-photo-booth',
+        note: 'A talking point for launches and conferences, where Delhi’s corporate and institutional audiences like to see something new.',
+      },
+      {
+        slug: 'dslr-photo-booth',
+        note: 'A natural choice for conferences and award nights that call for polished, high-quality portraits.',
+      },
+      {
+        slug: 'instant-photo-booth',
+        note: 'Printed photographs suit Delhi’s long wedding-season functions, where guests like to take something home from each event.',
+      },
+      {
+        slug: 'strip-photo-booth',
+        note: 'A quick, familiar format for family functions and house parties, where guests of every age move through easily.',
+      },
+      {
+        slug: 'magnet-photo-booth',
+        note: 'A lasting souvenir for exhibitions and brand stands in Delhi, where visitors collect keepsakes from many stalls.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I rent a photo booth in Delhi for a winter wedding?',
+        a: 'Yes. Rental enquiries for Delhi are open for weddings and other events. Winter dates are in high demand, so enquire early and share your venue, date and function type.',
+      },
+      {
+        q: 'Do you serve venues across Delhi NCR?',
+        a: 'Delhi enquiries cover the capital, and we also have separate pages for Noida, Gurugram and Faridabad. Mention your exact venue so travel and setup can be planned.',
+      },
+      {
+        q: 'Can I buy a photo booth if I am based in Delhi?',
+        a: 'Yes. Purchase enquiries are open for all nine formats. Tell us whether you are starting a rental business or adding to existing inventory so we can advise.',
+      },
+      {
+        q: 'Which booth suits a farmhouse wedding in Delhi?',
+        a: 'Farmhouse lawns offer room, so larger formats such as the 360 or vintage booth can work, ideally with a covered position for cold evenings or damp. Share the farmhouse address and guest count and we will confirm what is practical.',
+      },
+      {
+        q: 'How early should I enquire for a Delhi event?',
+        a: 'As soon as your date and venue are fixed, particularly in the winter wedding season. Custom cover and template designs need time for proofs, so an early enquiry leaves room for revisions.',
+      },
+    ],
+    nearby: ['noida', 'gurugram', 'faridabad'],
+    areas: ['South Delhi', 'West Delhi', 'Central Delhi', 'Dwarka'],
+    image: images.cityDelhi,
+  },
+  {
+    slug: 'noida',
+    name: 'Noida',
+    state: 'Uttar Pradesh',
+    seo: {
+      title: 'Photo Booth Services in Noida: Rent or Buy',
+      description: 'Rent or buy a photo booth in Noida for corporate events, expos, society celebrations and weddings. Compare formats and read local planning notes.',
+    },
+    tagline: 'Photo booths for Noida’s offices, expo halls and residential celebrations.',
+    blurb: 'Corporate campuses, expo halls and large housing societies',
+    intro: [
+      'Noida sits on the edge of Delhi and has grown into a base for corporate offices, media businesses and large residential communities. Events here range from office annual days to society festivals and exhibition-hall activations.',
+      'Indian Booths offers rental and purchase enquiries in Noida across nine booth formats. Share your venue and event type and we will help match a format to it.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Noida',
+      text: 'Weddings in Noida take place in banquet halls, resorts and society clubhouses across the city and Greater Noida, often with smaller engagement and housewarming functions around them. Compact, easy-to-use formats suit society gatherings, while larger banquet venues have room for a mirror, magazine or 360 booth at the reception.',
+    },
+    corporate: {
+      heading: 'Corporate events in Noida',
+      text: 'Office annual days, client evenings and media-industry events are a regular part of Noida’s calendar, and Greater Noida’s exhibition halls add trade-show activations. Quick-session formats such as instant, strip and AI booths suit attendees moving between sessions, while magnet and instant booths work as stall giveaways.',
+    },
+    localContext: [
+      {
+        title: 'Corporate and media businesses',
+        text: 'Offices and media businesses regularly host team events, client evenings and launches. Compact, quick-session formats work well when staff and guests are moving between sessions.',
+      },
+      {
+        title: 'Exhibitions and expos',
+        text: 'Greater Noida hosts large trade exhibitions. Stall activations need compact footprints and fast sessions, and exhibitor rules on power and space usually apply.',
+      },
+      {
+        title: 'Residential society events',
+        text: 'Large housing societies hold festivals and community celebrations, often in clubhouses or open grounds, where simple formats that all ages can use work best.',
+      },
+    ],
+    eventSlugs: ['corporate-events', 'exhibitions', 'private-celebrations', 'weddings'],
+    venueSetup: [
+      'For exhibitions, request the exhibitor manual early; it sets power, space and branding rules.',
+      'Society clubhouses may have rules on noise, timings and vehicle entry, so confirm these with the committee.',
+      'Weekday corporate events often finish earlier; agree setup and breakdown times in writing.',
+    ],
+    bookingNote: 'For exhibition use, send the stall dimensions or exhibitor manual with your enquiry.',
+    productNotes: [
+      {
+        slug: '360-photo-booth',
+        note: 'Adds energy to society festivals, office parties and launch evenings, provided there is clear floor space for the platform.',
+      },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A custom cover gives corporate galas and weddings in Noida a branded, display-worthy keepsake.',
+      },
+      {
+        slug: 'mirror-photo-booth',
+        note: 'An elegant option for banquet-hall receptions, where a framed mirror doubles as decor.',
+      },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'Works in larger clubhouses and banquet foyers, where the cabin has room and the curtain gives guests a private moment.',
+      },
+      {
+        slug: 'ai-photo-booth',
+        note: 'A talking-point format for tech and product launches around the city’s corporate community.',
+      },
+      {
+        slug: 'dslr-photo-booth',
+        note: 'Portrait quality matters at the corporate events, awards and media gatherings that fill Noida’s calendar.',
+      },
+      {
+        slug: 'instant-photo-booth',
+        note: 'Printed keepsakes suit exhibition stalls, where a photograph in hand brings people back to your stand.',
+      },
+      {
+        slug: 'strip-photo-booth',
+        note: 'Simple and familiar, a good fit for society festivals and family-friendly celebrations.',
+      },
+      { slug: 'magnet-photo-booth', note: 'A distinctive giveaway for stalls and brand stands at trade events.' },
+    ],
+    faqs: [
+      {
+        q: 'Can I hire a photo booth for an expo in Greater Noida?',
+        a: 'You can enquire for exhibition use. Share the hall, stall size and exhibition dates, and we will suggest compact formats suited to stall activations.',
+      },
+      {
+        q: 'Do you cover residential society events in Noida?',
+        a: 'Yes. Society events are included in rental enquiries. Mention the clubhouse or ground and any society rules on setup times.',
+      },
+      {
+        q: 'Is Noida covered under the same service as Delhi?',
+        a: 'Noida has its own enquiry page, since venues and logistics differ, but nearby Delhi and Gurugram events can also be discussed together if you are planning in the region.',
+      },
+      {
+        q: 'Which format is best for a society festival in Noida?',
+        a: 'Simple, tactile formats such as strip, instant or magnet booths work well because all ages can use them without help. Tell us the clubhouse or ground and the expected attendance so we can plan queue flow and print media.',
+      },
+      {
+        q: 'How should we plan consumables for a busy stall in Greater Noida?',
+        a: 'Print-based formats use media at a rate that depends on footfall, so share your expected visitor numbers. We plan media for each day and can suggest a second printer or station if queues are likely.',
+      },
+    ],
+    nearby: ['delhi', 'gurugram', 'faridabad'],
+    areas: ['Sector 18', 'Sector 62', 'Greater Noida', 'Noida Extension'],
+    image: null,
+  },
+  {
+    slug: 'gurugram',
+    name: 'Gurugram',
+    state: 'Haryana',
+    seo: {
+      title: 'Photo Booth Services in Gurugram: Rent or Buy',
+      description: 'Rent or buy a photo booth in Gurugram for corporate events, hotel launches and celebrations. Compare formats and read local planning notes.',
+    },
+    tagline: 'Photo booths for Gurugram’s corporate calendar, hotels and clubs.',
+    blurb: 'Corporate towers, hotels and offsites',
+    intro: [
+      'Gurugram’s event life is shaped by its business community. Corporate towers, hotels and clubs host annual days, client evenings and launches, while weddings and private celebrations take place at banquet venues and farmhouses around the city.',
+      'Indian Booths helps Gurugram hosts compare nine booth formats for rental, with purchase enquiries also open for event companies and entrepreneurs.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Gurugram',
+      text: 'Weddings and private celebrations in Gurugram often use banquet venues and farmhouses on the edges of the city, alongside hotel ballrooms. Venues further out mean longer access roads, so share the address early. A vintage or magazine booth gives lawn receptions a decorative focal point, while instant and strip booths suit smaller family functions.',
+    },
+    corporate: {
+      heading: 'Corporate events in Gurugram',
+      text: 'Corporate towers, hotels and clubs host annual days, client evenings and launches through the year. Branded outputs matter most: a custom magazine cover, branded photo templates or AI styles can carry a company’s look, and queue-friendly formats keep client evenings flowing.',
+    },
+    localContext: [
+      {
+        title: 'A corporate event calendar',
+        text: 'Company annual days, client evenings and team offsites are a regular part of the city’s event schedule. Branded outputs and fast sessions tend to matter most.',
+      },
+      {
+        title: 'Hotels and clubs',
+        text: 'Hotel ballrooms and clubs usually have set load-in windows, loading-bay rules and limits on placement. Raise these with the venue before choosing a format.',
+      },
+      {
+        title: 'Celebrations on the city’s edges',
+        text: 'Weddings and private functions often use banquet venues and farmhouses on the outskirts, where access roads and power arrangements need checking.',
+      },
+    ],
+    eventSlugs: ['corporate-events', 'brand-activations', 'hospitality-events', 'weddings'],
+    venueSetup: [
+      'Corporate events often need logo files and brand guidelines in advance for overlays and templates; send them early.',
+      'Ask the hotel or club for loading-bay hours and lift dimensions before choosing a larger booth.',
+      'For offsites at resorts on the city’s edge, confirm travel time and power access ahead of the date.',
+    ],
+    bookingNote: 'For corporate events, send logo files and brand guidelines with your enquiry so design proofs can begin early.',
+    productNotes: [
+      { slug: '360-photo-booth', note: 'Adds energy to annual days and launch parties.' },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A branded cover suits client evenings and annual days, turning each attendee’s photo into shareable company content.',
+      },
+      { slug: 'mirror-photo-booth', note: 'A refined option for hotel ballroom receptions and formal dinners.' },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'A period cabin gives hotel lawns and club terraces a distinctive, decor-friendly focal point.',
+      },
+      {
+        slug: 'ai-photo-booth',
+        note: 'Fits technology and brand events where a creative, shareable format sets the tone.',
+      },
+      {
+        slug: 'dslr-photo-booth',
+        note: 'Well suited to client evenings and award nights where portrait quality reflects on the host.',
+      },
+      {
+        slug: 'instant-photo-booth',
+        note: 'Printed photos work as take-home souvenirs at client events and offsites around the city.',
+      },
+      {
+        slug: 'strip-photo-booth',
+        note: 'Compact and quick, a good fit for team celebrations where people drop in between conversations.',
+      },
+      {
+        slug: 'magnet-photo-booth',
+        note: 'A desk-and-fridge keepsake for company events, where a branded magnet outlasts a digital photo.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can a photo booth carry our company branding in Gurugram?',
+        a: 'Yes. Overlays, templates and in some formats backdrops can carry your logo and brand colours. Send brand files with your enquiry so we can plan the design.',
+      },
+      {
+        q: 'Can I rent for an offsite near Gurugram?',
+        a: 'Rental enquiries include offsites and venues around the city. Share the venue and date and we will confirm logistics.',
+      },
+      {
+        q: 'Do you offer booths for sale to corporate buyers in Gurugram?',
+        a: 'Yes, purchase enquiries are open to businesses as well as entrepreneurs. Describe your intended use and we will outline suitable configurations.',
+      },
+      {
+        q: 'Can a booth be set up in a hotel ballroom or club in Gurugram?',
+        a: 'Usually yes, subject to the property’s rules. Hotels and clubs set loading-bay hours, lift limits and placement rules, so share the venue name and we will confirm which formats are practical.',
+      },
+      {
+        q: 'Which booths work for a client evening with a short window?',
+        a: 'Formats with quick sessions and clear branding, such as DSLR, instant or AI booths, keep guests moving. Tell us the guest count and event length and we will advise on session time and queue flow.',
+      },
+    ],
+    nearby: ['delhi', 'noida', 'faridabad'],
+    areas: ['Golf Course Road', 'DLF Cyber City', 'Sohna Road', 'MG Road'],
+    image: null,
+  },
+  {
+    slug: 'jaipur',
+    name: 'Jaipur',
+    state: 'Rajasthan',
+    seo: {
+      title: 'Photo Booth Services in Jaipur: Rent or Buy',
+      description: 'Rent or buy a photo booth in Jaipur for palace and heritage weddings, festivals and corporate events. Formats suited to heritage venues.',
+    },
+    tagline: 'Photo booths for Jaipur’s palaces, havelis and heritage celebrations.',
+    blurb: 'Palace weddings, heritage courtyards and winter festivals',
+    intro: [
+      'Jaipur is one of India’s best-known destinations for weddings and celebrations in heritage settings. Palaces, forts and havelis provide backdrops that few other cities can offer, and the winter months bring a full calendar of weddings, literary and cultural events.',
+      'Indian Booths helps Jaipur hosts choose among nine photo booth formats, with attention to how a booth sits within a heritage setting. Rental and purchase enquiries are both open.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Jaipur',
+      text: 'Jaipur is among India’s best-known destinations for palace and heritage weddings. Couples often hold several functions over a few days, so different booths suit different evenings: a vintage cabin or magazine booth for courtyards, a mirror booth for palace halls and a 360 booth for the sangeet. Heritage venues have their own rules on access and equipment placement.',
+    },
+    corporate: {
+      heading: 'Corporate events in Jaipur',
+      text: 'Corporate events in Jaipur include conferences, incentive groups and festival-linked brand activations, often hosted in heritage hotels or resorts. A compact DSLR or instant booth fits conference foyers, and a custom-cover magazine booth gives gala dinners a distinctive keepsake.',
+    },
+    localContext: [
+      {
+        title: 'Heritage venues',
+        text: 'Palaces, forts and havelis often have rules about access, flooring, power and where equipment can stand. Compact or period-styled booths usually sit more naturally in these spaces.',
+      },
+      {
+        title: 'Destination weddings',
+        text: 'Many couples hold multi-day weddings in Jaipur with guests travelling in. Different functions call for different formats, from relaxed daytime portraits to high-energy evening entertainment.',
+      },
+      {
+        title: 'Winter events and festivals',
+        text: 'The cooler months bring weddings, festivals and cultural gatherings, including the well-known literature festival, so winter dates are in high demand.',
+      },
+    ],
+    eventSlugs: ['weddings', 'hospitality-events', 'brand-activations', 'private-celebrations'],
+    venueSetup: [
+      'Check with heritage venues about permitted equipment, floor protection and delivery routes well before the date.',
+      'Outdoor courtyards are lovely but weather and dust can affect equipment, so ask about covered positions.',
+      'For destination weddings, plan setup around guest arrival times across multiple functions.',
+    ],
+    bookingNote: 'Winter dates and festival weeks book up early; confirm your date as soon as the venue is fixed.',
+    productNotes: [
+      {
+        slug: '360-photo-booth',
+        note: 'Adds movement to sangeet and reception evenings after a day of traditional ceremonies.',
+      },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A custom cover can carry the couple’s names and a palette drawn from the wedding’s decor.',
+      },
+      {
+        slug: 'mirror-photo-booth',
+        note: 'A framed mirror fits palace halls and ballrooms with an elegant, decorative presence.',
+      },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'A period-style cabin suits courtyards and heritage interiors where a modern kiosk might feel out of place.',
+      },
+      {
+        slug: 'ai-photo-booth',
+        note: 'A modern counterpoint at festivals and launches in a city better known for heritage, and a talking point for younger guests.',
+      },
+      {
+        slug: 'dslr-photo-booth',
+        note: 'Studio-quality portraits capture palace-wedding outfits and jewellery in fine detail.',
+      },
+      {
+        slug: 'instant-photo-booth',
+        note: 'Prints give destination guests a souvenir of a Jaipur celebration to take home.',
+      },
+      {
+        slug: 'strip-photo-booth',
+        note: 'A familiar, compact format that suits haveli courtyards and smaller family functions.',
+      },
+      {
+        slug: 'magnet-photo-booth',
+        note: 'A small, portable souvenir for destination guests who want something to remember Jaipur by.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can a photo booth be set up in a palace or heritage venue in Jaipur?',
+        a: 'Often yes, subject to the venue’s rules on access, flooring and power. Share the venue name and we will discuss which formats and placements are practical.',
+      },
+      {
+        q: 'Which booth works best for a Jaipur wedding?',
+        a: 'It depends on the function. A vintage cabin or magazine booth suits heritage settings, while a 360 booth adds energy to a sangeet. We can recommend a combination based on your schedule.',
+      },
+      {
+        q: 'Do you offer purchase options in Jaipur?',
+        a: 'Yes. Purchase enquiries are open for all formats, including for wedding planners and event companies based in or serving Jaipur.',
+      },
+      {
+        q: 'How do I choose a booth for each function of a Jaipur wedding?',
+        a: 'Start with the mood of each evening: period-styled or framed formats such as vintage, magazine and mirror booths sit naturally in heritage settings, while a 360 booth suits music-led nights. Send your schedule and we can suggest a combination.',
+      },
+      {
+        q: 'What can a booth do for a corporate or festival-linked event in Jaipur?',
+        a: 'At conferences, incentive trips and brand activations a booth gives guests a reason to stop, interact and share. Branded templates, covers and overlays carry your look, and print-based formats give visitors something to take home. Tell us the audience and venue and we will suggest a format.',
+      },
+    ],
+    nearby: ['udaipur', 'delhi'],
+    areas: ['C-Scheme', 'Vaishali Nagar', 'Malviya Nagar', 'Amer Road'],
+    image: images.cityJaipur,
+  },
+  {
+    slug: 'udaipur',
+    name: 'Udaipur',
+    state: 'Rajasthan',
+    seo: {
+      title: 'Photo Booth Services in Udaipur: Rent or Buy',
+      description: 'Rent or buy a photo booth in Udaipur for lakeside and palace destination weddings. Compare formats and read planning notes for the city’s venues.',
+    },
+    tagline: 'Photo booths for Udaipur’s lakeside palaces and destination weddings.',
+    blurb: 'Lake-view palaces and multi-day destination weddings',
+    intro: [
+      'Udaipur is known for its lakes and palace hotels, and has become a favourite for destination weddings. Celebrations here are often multi-day affairs for guests who have travelled in, held in settings where the scenery is part of the event.',
+      'Indian Booths helps Udaipur hosts weigh nine photo booth formats, with rental and purchase enquiries open. Because venues here can be hard to reach, logistics are part of the planning from the start.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Udaipur',
+      text: 'Udaipur’s lakes and palace hotels make it a favourite for destination weddings, usually spread across several days for guests who have travelled in. A compact instant or strip booth gives out-of-town guests a printed keepsake, while a vintage cabin, framed mirror or magazine booth suits courtyards and ballrooms where access allows.',
+    },
+    corporate: {
+      heading: 'Corporate events in Udaipur',
+      text: 'Corporate groups visit Udaipur for retreats, incentive trips and leadership meetings, often at lakeside hotels. A DSLR or magazine booth fits gala dinners, and a compact AI or instant booth works for welcome evenings. Venue access can be limited, so format size matters.',
+    },
+    localContext: [
+      {
+        title: 'Lakeside and palace venues',
+        text: 'Many venues sit by water or inside historic properties. Access may involve narrow roads, stairs, or even boats, so equipment size and weight matter.',
+      },
+      {
+        title: 'Multi-day destination weddings',
+        text: 'Guests arrive for several days of events. A booth that works at a welcome evening might differ from the one for the final reception.',
+      },
+      {
+        title: 'Venue rules',
+        text: 'Heritage and hotel properties often have rules on equipment, timings and power. Confirm these with the venue and your planner early.',
+      },
+    ],
+    eventSlugs: ['weddings', 'hospitality-events', 'private-celebrations', 'brand-activations'],
+    venueSetup: [
+      'Ask the venue how equipment reaches the site, including stairs, jetties and vehicle limits.',
+      'Larger booths may be impractical at island or hilltop venues; choose compact formats where access is limited.',
+      'Allow extra time for setup, as moving equipment into heritage properties is rarely quick.',
+    ],
+    bookingNote: 'Because venues can be hard to reach, share the venue name and access route with your enquiry.',
+    productNotes: [
+      {
+        slug: '360-photo-booth',
+        note: 'Best kept for open terraces or large halls where there is space for the platform; check venue access first.',
+      },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A cover design built around the couple suits welcome evenings and receptions alike.',
+      },
+      {
+        slug: 'mirror-photo-booth',
+        note: 'An elegant, framed unit for palace ballrooms, handled carefully on arrival.',
+      },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'A classic cabin suits courtyards and terraces, though its size needs checking against venue access.',
+      },
+      {
+        slug: 'ai-photo-booth',
+        note: 'A novelty for welcome evenings; confirm connectivity at the venue, since lakeside and heritage properties vary.',
+      },
+      {
+        slug: 'dslr-photo-booth',
+        note: 'Well-lit portraits against palace and lake settings, with controlled lighting for evening events.',
+      },
+      { slug: 'instant-photo-booth', note: 'Prints work as take-home keepsakes for guests who have travelled in.' },
+      {
+        slug: 'strip-photo-booth',
+        note: 'A compact, easy-to-move format that suits venues where access is limited.',
+      },
+      {
+        slug: 'magnet-photo-booth',
+        note: 'A portable keepsake for destination guests who have travelled to Udaipur for the occasion.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can you set up at a lake-view or island venue?',
+        a: 'It depends on access. Share the venue name and how equipment will be moved in, and we will confirm which formats are practical.',
+      },
+      {
+        q: 'Which booth suits an Udaipur destination wedding?',
+        a: 'Formats that sit well in heritage settings, such as the vintage, mirror or magazine booth, are popular choices. A compact instant photo booth also gives travelling guests a printed keepsake.',
+      },
+      {
+        q: 'Can I buy a booth if I plan weddings in Udaipur?',
+        a: 'Yes. Purchase enquiries are open for wedding planners and event companies. Tell us about the events you plan to serve so we can suggest suitable formats.',
+      },
+      {
+        q: 'How early should I plan a booth for an Udaipur destination wedding?',
+        a: 'As soon as your venue and dates are fixed. Moving equipment into palace and lakeside properties takes planning, and custom designs need time for proofs.',
+      },
+      {
+        q: 'Which booths are easiest to place at a hard-to-reach Udaipur venue?',
+        a: 'Compact formats such as instant, strip, magnet and DSLR setups are easier to carry and place than a 360 platform or a cabin. Share how equipment will reach the site and we will advise.',
+      },
+    ],
+    nearby: ['jaipur', 'ahmedabad'],
+    areas: ['Fateh Sagar', 'Lake Pichola', 'Hiran Magri'],
+    image: null,
+  },
+  {
+    slug: 'dehradun',
+    name: 'Dehradun',
+    state: 'Uttarakhand',
+    seo: {
+      title: 'Photo Booth Services in Dehradun: Rent or Buy',
+      description: 'Rent or buy a photo booth in Dehradun for valley weddings, resort celebrations and campus events. Compare formats and read local planning notes.',
+    },
+    tagline: 'Photo booths for Dehradun’s valley weddings, resorts and institutions.',
+    blurb: 'Valley resorts, hill-country weddings and campus events',
+    intro: [
+      'Dehradun lies in the Doon valley at the foot of the Himalayan foothills, with the hill station of Mussoorie and the river town of Rishikesh within reach. Weddings and celebrations here often take place in resorts and lawns that make the most of the setting.',
+      'The city is also known for its schools, colleges and national institutions, which hold annual days and cultural events through the year. Indian Booths offers rental and purchase enquiries across nine formats.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Dehradun',
+      text: 'Weddings around Dehradun often take place at valley resorts and lawns, with guests travelling from other cities. A printed keepsake from an instant or magnet booth suits visiting families, while a vintage cabin or magazine booth gives resort terraces a distinctive set piece. Weather and hill-road access shape what is practical.',
+    },
+    corporate: {
+      heading: 'Institutional and corporate events in Dehradun',
+      text: 'Dehradun’s schools, colleges and institutions host annual days, farewells and ceremonies, and resorts host corporate retreats. Strip, instant and DSLR booths suit these gatherings, and a branded template can carry an institution’s name or crest.',
+    },
+    localContext: [
+      {
+        title: 'Resort and hill-country weddings',
+        text: 'Resorts around the valley and nearby hills host weddings with a strong outdoor element. Road access and weather are worth planning for.',
+      },
+      {
+        title: 'Schools, colleges and institutions',
+        text: 'Dehradun’s educational and institutional community runs annual days, farewells and festivals, where simple, durable formats serve large groups.',
+      },
+      {
+        title: 'Seasonal weather',
+        text: 'Heavy monsoon rain and cool winter evenings both affect outdoor events, so covered placement is worth considering.',
+      },
+    ],
+    eventSlugs: ['weddings', 'private-celebrations', 'hospitality-events', 'exhibitions'],
+    venueSetup: [
+      'During the monsoon, plan covered positions for equipment and guests.',
+      'Hill-road access to resorts can be slow; confirm travel time with us when you enquire.',
+      'For campus events, share the auditorium or ground layout so queue flow can be planned.',
+    ],
+    bookingNote: 'For resort venues in the hills, add the venue name and a rough travel route to your enquiry.',
+    productNotes: [
+      {
+        slug: '360-photo-booth',
+        note: 'Suits resort lawns and large halls for high-energy evenings; plan a covered position during the monsoon.',
+      },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A custom cover suits resort weddings and school or institutional galas in the valley.',
+      },
+      {
+        slug: 'mirror-photo-booth',
+        note: 'Fits indoor resort ballrooms; because it is glass-fronted, confirm the route over hill roads and steps.',
+      },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'A covered cabin can work well on resort terraces with a rustic or heritage feel.',
+      },
+      {
+        slug: 'ai-photo-booth',
+        note: 'A novelty for campus fests and launches; confirm connectivity at the venue before relying on it.',
+      },
+      {
+        slug: 'dslr-photo-booth',
+        note: 'Clear portraits for annual days, ceremonies and institutional events where photographs are kept.',
+      },
+      {
+        slug: 'instant-photo-booth',
+        note: 'Printed photographs suit resort weddings, where guests have travelled in and want something to take home.',
+      },
+      {
+        slug: 'strip-photo-booth',
+        note: 'A classic, easy-to-use format for school and college events where many people want a keepsake.',
+      },
+      { slug: 'magnet-photo-booth', note: 'A lasting souvenir for destination guests and tourism-linked events.' },
+    ],
+    faqs: [
+      {
+        q: 'Can you set up at a resort outside Dehradun?',
+        a: 'Resorts around the valley and in nearby hills are included in rental enquiries. Share the venue and date so we can confirm access and logistics.',
+      },
+      {
+        q: 'Are photo booths suitable for school or college events?',
+        a: 'Yes. Strip, instant and magnet formats are popular for annual days and farewells. Mention your expected guest count so we can plan sessions and print media.',
+      },
+      {
+        q: 'Will rain affect an outdoor setup?',
+        a: 'Yes, rain can affect equipment, so covered placement is recommended during the monsoon. We will discuss options for your venue.',
+      },
+      {
+        q: 'How should I choose a booth for a school annual day in Dehradun?',
+        a: 'Pick a format that moves quickly, such as strip, instant or DSLR, and plan print capacity around attendee numbers. Share the auditorium or ground layout and any branding requirements so templates and queue flow can be prepared.',
+      },
+      {
+        q: 'Is a booth practical for a hill-station venue near Dehradun?',
+        a: 'Often yes, though hill roads can be narrow and slow. Compact formats are easier to transport. Share the venue and route so we can confirm access and travel time.',
+      },
+    ],
+    nearby: ['chandigarh', 'delhi'],
+    areas: ['Rajpur Road', 'Mussoorie Road', 'Sahastradhara Road', 'Clement Town'],
+    image: null,
+  },
+  {
+    slug: 'chandigarh',
+    name: 'Chandigarh',
+    state: 'Chandigarh (Union Territory)',
+    seo: {
+      title: 'Photo Booth Services in Chandigarh: Rent or Buy',
+      description: 'Rent or buy a photo booth in Chandigarh, Mohali and Panchkula for weddings, college events and corporate celebrations. Compare formats and notes.',
+    },
+    tagline: 'Photo booths for Chandigarh’s weddings, campuses and corporate events.',
+    blurb: 'Tricity weddings, campuses and corporate events',
+    intro: [
+      'Chandigarh is a planned city and the shared capital of Punjab and Haryana, with Mohali and Panchkula forming the wider tricity around it. Weddings here are lively, community-centred affairs, and the city’s universities and business parks add a steady stream of campus and corporate events.',
+      'Indian Booths offers rental and purchase enquiries in Chandigarh and the tricity across nine photo booth formats.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Chandigarh',
+      text: 'Weddings in Chandigarh and the wider tricity are large, music-led celebrations with long guest lists. A 360 booth suits the sangeet, a magazine booth gives the reception a personalised centrepiece, and strip or instant booths handle the many family functions around the main event.',
+    },
+    corporate: {
+      heading: 'Corporate and campus events in Chandigarh',
+      text: 'Chandigarh’s campuses, IT parks and business events call for formats that move quickly and carry branding. AI and DSLR booths suit corporate launches, and magnet or instant booths work for exhibition stalls and college fests.',
+    },
+    localContext: [
+      {
+        title: 'Lively wedding celebrations',
+        text: 'Weddings across the region are known for their energy, with large guest lists and music-led functions. Formats that bring movement and fun suit these evenings.',
+      },
+      {
+        title: 'Campuses and student events',
+        text: 'The tricity has many colleges and universities. Fests, farewells and cultural events call for formats that move quickly and invite participation.',
+      },
+      {
+        title: 'The wider tricity',
+        text: 'Mohali and Panchkula host their own venues and corporate parks. Mention your exact venue so setup and travel can be planned.',
+      },
+    ],
+    eventSlugs: ['weddings', 'private-celebrations', 'corporate-events', 'exhibitions'],
+    venueSetup: [
+      'Large guest lists mean queues: share your numbers so we can plan session length and printing capacity.',
+      'For events in Mohali or Panchkula, confirm the exact venue address and access.',
+      'Campus events usually need permissions; check with the institution on setup timings.',
+    ],
+    bookingNote: 'For venues in Mohali or Panchkula, include the exact venue address with your enquiry.',
+    productNotes: [
+      { slug: '360-photo-booth', note: 'A high-energy format that suits lively sangeet and reception evenings.' },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A custom cover gives big wedding and college-gala evenings a bold, personalised centrepiece.',
+      },
+      { slug: 'mirror-photo-booth', note: 'Adds an elegant, interactive element to formal wedding receptions.' },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'A classic cabin suits farmhouse and banquet venues around the tricity, where there is room for it.',
+      },
+      {
+        slug: 'ai-photo-booth',
+        note: 'A novelty for campus events and launches in a city with a large student population.',
+      },
+      {
+        slug: 'dslr-photo-booth',
+        note: 'Delivers polished portraits for corporate events and award nights in the tricity’s business parks.',
+      },
+      { slug: 'instant-photo-booth', note: 'Printed photos work well for college fests and large family functions.' },
+      {
+        slug: 'strip-photo-booth',
+        note: 'Quick and familiar, suited to college fests and big family functions with long guest lists.',
+      },
+      {
+        slug: 'magnet-photo-booth',
+        note: 'A lasting souvenir for exhibitions, fairs and brand stands around the tricity.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do you cover Mohali and Panchkula?',
+        a: 'Chandigarh enquiries include the tricity. Mention your venue and we will confirm logistics.',
+      },
+      {
+        q: 'Which booth is best for a big Punjabi-style wedding?',
+        a: 'Many hosts choose a 360 booth for sangeet energy, paired with a printed format such as the instant or strip booth for keepsakes. We can suggest a combination for your functions.',
+      },
+      {
+        q: 'Can I buy a photo booth for events in Chandigarh?',
+        a: 'Yes. Purchase enquiries are open for all formats and for first-time and established operators alike.',
+      },
+      {
+        q: 'How do I keep queues manageable with a long guest list in Chandigarh?',
+        a: 'Plan for queues: choose quick-session formats, encourage group sessions, and add a second station or printer where printing is involved. Share your guest numbers and we will suggest a setup.',
+      },
+      {
+        q: 'Can a booth work at a college fest in Chandigarh?',
+        a: 'Yes. Strip, instant, magnet and AI booths are well suited to fests. Share the venue, expected footfall and any permissions needed, and we will plan queue flow and consumables.',
+      },
+    ],
+    nearby: ['dehradun', 'delhi'],
+    areas: ['Sector 17', 'Sector 35', 'Mohali', 'Panchkula'],
+    image: null,
+  },
+  {
+    slug: 'mumbai',
+    name: 'Mumbai',
+    state: 'Maharashtra',
+    seo: {
+      title: 'Photo Booth Services in Mumbai: Rent or Buy',
+      description: 'Rent or buy a photo booth in Mumbai for launches, galas, weddings and corporate events. Compare formats and read planning notes for the city’s venues.',
+    },
+    tagline: 'Photo booths for Mumbai’s launches, galas and celebrations.',
+    blurb: 'Sea-facing venues, launches and gala evenings',
+    intro: [
+      'Mumbai’s event scene mixes finance, film and fashion with large family celebrations. Hotels, clubs and sea-facing venues host launches, award nights and weddings, often in tight spaces and tight schedules.',
+      'Indian Booths helps Mumbai hosts choose among nine photo booth formats for rental, and handles purchase enquiries for entrepreneurs and event companies.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Mumbai',
+      text: 'Mumbai weddings and celebrations take place in hotel ballrooms, clubs and sea-facing venues, often in compact spaces. A mirror or magazine booth gives formal receptions a polished focal point, while instant and strip booths fit smaller halls. Share room dimensions early so the footprint can be planned with a queue.',
+    },
+    corporate: {
+      heading: 'Corporate events in Mumbai',
+      text: 'Launches, award nights and gala dinners are central to Mumbai’s event calendar. Art-directed formats such as the magazine booth, polished DSLR portraits and AI portraits suit audiences used to high production values, and branded templates carry a campaign across social channels.',
+    },
+    localContext: [
+      {
+        title: 'Launches, galas and award nights',
+        text: 'Brand launches and gala evenings put a premium on look and finish. Art-directed formats and polished portraits tend to suit these audiences.',
+      },
+      {
+        title: 'Tight spaces and tight schedules',
+        text: 'Venues in the city are often compact, with narrow setup windows and strict loading rules. Choosing a format that fits the space matters.',
+      },
+      {
+        title: 'Monsoon season',
+        text: 'Heavy rain between June and September affects transport and outdoor events. Plan buffer time for equipment arrival and consider covered positions.',
+      },
+    ],
+    eventSlugs: ['brand-activations', 'corporate-events', 'weddings', 'hospitality-events'],
+    venueSetup: [
+      'Confirm loading-dock hours, lift sizes and any building rules with the venue before booking.',
+      'Residential buildings and clubs may have rules on timings and noise; check with the management.',
+      'In monsoon months, allow extra travel time on event day.',
+    ],
+    bookingNote: 'Venues in the city often have narrow load-in windows, so confirm loading times when you enquire.',
+    productNotes: [
+      {
+        slug: '360-photo-booth',
+        note: 'Best for larger venues and rooftops with floor space; confirm lift and loading access in advance.',
+      },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A cover-style frame gives galas and launches an art-directed, instantly recognisable keepsake.',
+      },
+      { slug: 'mirror-photo-booth', note: 'A slim, elegant footprint that suits compact hotel and club spaces.' },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'A distinctive set piece for hotel and club events, though the cabin needs more floor space than many Mumbai rooms offer.',
+      },
+      { slug: 'ai-photo-booth', note: 'A creative, shareable format for brand and technology launches.' },
+      {
+        slug: 'dslr-photo-booth',
+        note: 'Studio-quality portraits for award nights and fashion or lifestyle events.',
+      },
+      {
+        slug: 'instant-photo-booth',
+        note: 'A compact print station fits tight venues and gives guests a physical keepsake.',
+      },
+      {
+        slug: 'strip-photo-booth',
+        note: 'A small footprint and quick sessions suit busy gala evenings and compact spaces.',
+      },
+      {
+        slug: 'magnet-photo-booth',
+        note: 'A souvenir format for brand stands and exhibitions, where a branded magnet travels home with visitors.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can a photo booth fit in a smaller Mumbai venue?',
+        a: 'Yes. Compact formats such as the instant, strip or mirror booth are often a better fit for smaller spaces. Share the venue dimensions and we will advise.',
+      },
+      {
+        q: 'Do you offer booths for brand launches in Mumbai?',
+        a: 'Yes. Brand and launch events are common enquiries. Share your campaign goals, branding and expected footfall and we will suggest formats.',
+      },
+      {
+        q: 'Can I buy a booth to start a rental business in Mumbai?',
+        a: 'Yes. Purchase enquiries are open. Tell us about your target events and budget range and we will outline configurations.',
+      },
+      {
+        q: 'What load-in details should I check for a Mumbai venue?',
+        a: 'Ask about loading-dock hours, lift dimensions, building rules on timings and the distance from the loading area to the event space. Share them with your enquiry so we can plan setup.',
+      },
+      {
+        q: 'Which booths suit a gala or award night in Mumbai?',
+        a: 'Magazine, DSLR, mirror and AI booths suit formal evenings because they produce polished, brandable output. Tell us the guest count and branding and we will suggest a format.',
+      },
+    ],
+    nearby: ['pune', 'ahmedabad'],
+    areas: ['Andheri', 'BKC', 'Juhu', 'South Mumbai'],
+    image: images.cityMumbai,
+  },
+  {
+    slug: 'bengaluru',
+    name: 'Bengaluru',
+    state: 'Karnataka',
+    seo: {
+      title: 'Photo Booth Services in Bengaluru: Rent or Buy',
+      description: 'Rent or buy a photo booth in Bengaluru for tech launches, offsites, garden weddings and celebrations. Compare formats and read local planning notes.',
+    },
+    tagline: 'Photo booths for Bengaluru’s launches, offsites and garden celebrations.',
+    blurb: 'Tech launches, offsites and garden venues',
+    intro: [
+      'Bengaluru’s event life follows its technology and startup community: product launches, team offsites, hackathon finales and company celebrations. Its mild climate and green venues also make it popular for garden weddings and outdoor events.',
+      'Indian Booths offers rental and purchase enquiries in Bengaluru across nine booth formats, for hosts, planners and entrepreneurs.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Bengaluru',
+      text: 'Bengaluru’s mild climate and green venues make garden weddings and lawn receptions popular. A vintage cabin or mirror booth sits well in garden settings under cover, instant and strip booths suit family functions, and a magazine booth gives receptions a personalised cover.',
+    },
+    corporate: {
+      heading: 'Corporate events in Bengaluru',
+      text: 'Product launches, demo days, team offsites and company celebrations drive much of Bengaluru’s event calendar. AI and 360 booths suit technology audiences, DSLR booths suit conferences and portrait campaigns, and branded templates make sharing part of the experience.',
+    },
+    localContext: [
+      {
+        title: 'Technology and startup events',
+        text: 'Launches, demo days and team celebrations favour formats that feel current and produce content people want to share.',
+      },
+      {
+        title: 'Offsites and resorts',
+        text: 'Companies often hold offsites at resorts outside the city. Confirm travel time and power access for these venues ahead of the date.',
+      },
+      {
+        title: 'Garden and outdoor venues',
+        text: 'Known as a garden city, Bengaluru has many lawns and open-air venues that suit relaxed daytime or evening events, with occasional rain to plan for.',
+      },
+    ],
+    eventSlugs: ['corporate-events', 'brand-activations', 'weddings', 'private-celebrations'],
+    venueSetup: [
+      'Traffic in the city can be unpredictable; agree generous setup windows, especially for weekday events.',
+      'For outdoor venues, ask about shaded or covered positions in case of rain.',
+      'If your event depends on cloud or live sharing, confirm venue connectivity in advance.',
+    ],
+    bookingNote: 'For offsites outside the city, include the resort name and travel details with your enquiry.',
+    productNotes: [
+      { slug: '360-photo-booth', note: 'Brings energy to product launches and company celebrations.' },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A custom cover works for product-launch evenings and weddings, carrying names or brand lines.',
+      },
+      { slug: 'mirror-photo-booth', note: 'An elegant, interactive piece for formal receptions and brand dinners.' },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'A period cabin suits garden venues and courtyards, ideally under cover in case of rain.',
+      },
+      { slug: 'ai-photo-booth', note: 'Fits technology audiences who enjoy seeing how a new format works.' },
+      { slug: 'dslr-photo-booth', note: 'Polished portraits for conferences and award evenings.' },
+      { slug: 'instant-photo-booth', note: 'A tactile keepsake for garden weddings and family gatherings.' },
+      { slug: 'strip-photo-booth', note: 'A compact, familiar format for team celebrations and garden parties.' },
+      { slug: 'magnet-photo-booth', note: 'A branded takeaway for delegates at exhibitions and company events.' },
+    ],
+    faqs: [
+      {
+        q: 'Can I rent a photo booth for a garden wedding in Bengaluru?',
+        a: 'Yes. Garden and lawn venues are included in rental enquiries. Share the venue and date, and mention whether guests will be outdoors so we can advise on covered placement in case of rain.',
+      },
+      {
+        q: 'Can I hire a photo booth for a company offsite outside Bengaluru?',
+        a: 'Rental enquiries include offsites at resorts around the city. Share the venue and date so we can confirm logistics.',
+      },
+      {
+        q: 'Do you offer booths for tech launches in Bengaluru?',
+        a: 'Yes. The AI and 360 formats are popular for launches. Tell us about your product, audience and branding, and we will suggest a format.',
+      },
+      {
+        q: 'How should I plan a booth for a garden venue in Bengaluru?',
+        a: 'Choose a covered or shaded position in case of rain, check power access across the lawn, and keep electronics and prints dry. Share the venue layout and we will advise on placement.',
+      },
+      {
+        q: 'What if my Bengaluru launch relies on live sharing?',
+        a: 'Check venue connectivity in advance, since sharing and any cloud processing depend on it. We can discuss offline capture and later sharing where the format supports it.',
+      },
+    ],
+    nearby: ['hyderabad', 'pune'],
+    areas: ['Indiranagar', 'Koramangala', 'Whitefield', 'HSR Layout'],
+    image: images.cityBengaluru,
+  },
+  {
+    slug: 'ahmedabad',
+    name: 'Ahmedabad',
+    state: 'Gujarat',
+    seo: {
+      title: 'Photo Booth Services in Ahmedabad: Rent or Buy',
+      description: 'Rent or buy a photo booth in Ahmedabad for weddings, Navratri events, festivals and corporate occasions. Compare formats and local planning notes.',
+    },
+    tagline: 'Photo booths for Ahmedabad’s weddings, festivals and business events.',
+    blurb: 'Grand weddings, festival seasons and family-business events',
+    intro: [
+      'Ahmedabad is Gujarat’s commercial centre, with a long tradition of large, elaborate family celebrations. Weddings are multi-function events, and the city’s festival calendar, from Navratri to the January kite festival, fills the year with gatherings.',
+      'Indian Booths offers rental and purchase enquiries in Ahmedabad across nine photo booth formats, for hosts, planners and entrepreneurs.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Ahmedabad',
+      text: 'Weddings in Ahmedabad are often large, multi-function affairs with long guest lists. A 360 booth suits music-led evenings, a magazine booth carries family names through a long schedule, and strip or instant booths work well for gatherings across several generations.',
+    },
+    corporate: {
+      heading: 'Corporate events in Ahmedabad',
+      text: 'Ahmedabad’s business community hosts anniversaries, dealer meets and product launches. DSLR and magazine booths give polished, brandable portraits, AI booths suit launches with younger audiences, and instant booths give attendees a keepsake.',
+    },
+    localContext: [
+      {
+        title: 'Large, multi-function weddings',
+        text: 'Weddings often run across several functions with big guest lists. Different booths suit different functions, from music-led evenings to quieter family ceremonies.',
+      },
+      {
+        title: 'Festival seasons',
+        text: 'Navratri brings nights of garba across the city and Uttarayan in January fills rooftops and terraces. Both create demand for photo-led activations and community events.',
+      },
+      {
+        title: 'Business and family-firm events',
+        text: 'Family businesses and commercial firms host anniversaries, dealer meets and celebrations, where branded outputs are valued.',
+      },
+    ],
+    eventSlugs: ['weddings', 'private-celebrations', 'corporate-events', 'brand-activations'],
+    venueSetup: [
+      'Festival dates book early; confirm yours as soon as it is fixed.',
+      'Rooftop or terrace events need checks on access, flooring and wind.',
+      'Large guest lists need printing capacity planned in advance for print-based formats.',
+    ],
+    bookingNote: 'Festival and peak-wedding dates fill early; share yours as soon as it is fixed.',
+    productNotes: [
+      {
+        slug: '360-photo-booth',
+        note: 'Fits music-led sangeet and garba evenings where guests enjoy performing for the camera.',
+      },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A custom cover carries family names and event themes through long wedding schedules.',
+      },
+      { slug: 'mirror-photo-booth', note: 'An elegant, full-length format for reception evenings.' },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'A classic cabin suits large wedding venues and farmhouses with room for it.',
+      },
+      {
+        slug: 'ai-photo-booth',
+        note: 'A talking point for business launches and youth-oriented events in the city.',
+      },
+      {
+        slug: 'dslr-photo-booth',
+        note: 'Polished portraits for weddings, family-business anniversaries and dealer events.',
+      },
+      {
+        slug: 'instant-photo-booth',
+        note: 'Prints are a natural keepsake for multi-function weddings and festival gatherings.',
+      },
+      {
+        slug: 'strip-photo-booth',
+        note: 'A friendly, quick format that all generations can use at family functions.',
+      },
+      { slug: 'magnet-photo-booth', note: 'A small souvenir for guests at big family occasions and fairs.' },
+    ],
+    faqs: [
+      {
+        q: 'Can I hire a photo booth for a Navratri or garba event?',
+        a: 'Yes, festival and community events are included in rental enquiries. Share your venue, date and expected attendance and we will suggest a format and a queue plan.',
+      },
+      {
+        q: 'Do you serve Gandhinagar as well as Ahmedabad?',
+        a: 'Gandhinagar has its own page, and the two cities are close, so events across both can be discussed together.',
+      },
+      {
+        q: 'Can I buy a booth to start a business in Ahmedabad?',
+        a: 'Yes. Purchase enquiries are open for all formats. Describe your target events and we will outline suitable configurations.',
+      },
+      {
+        q: 'How do I plan a booth for a multi-day Ahmedabad wedding?',
+        a: 'List each function and its mood, then match formats: movement-led for music nights, polished for receptions, simple for family gatherings. Share your schedule and guest numbers and we can propose a plan.',
+      },
+      {
+        q: 'Can a booth work on a rooftop or terrace in Ahmedabad?',
+        a: 'It can, subject to access, flooring, wind and power. Share the venue details so we can confirm which formats are suitable and whether a covered position is needed.',
+      },
+    ],
+    nearby: ['gandhinagar', 'udaipur', 'mumbai'],
+    areas: ['SG Highway', 'Prahlad Nagar', 'Bopal', 'Satellite'],
+    image: null,
+  },
+  {
+    slug: 'gandhinagar',
+    name: 'Gandhinagar',
+    state: 'Gujarat',
+    seo: {
+      title: 'Photo Booth Services in Gandhinagar: Rent or Buy',
+      description: 'Rent or buy a photo booth in Gandhinagar for convention, institutional, corporate and wedding events. Compare formats and read planning notes.',
+    },
+    tagline: 'Photo booths for Gandhinagar’s conventions, institutions and celebrations.',
+    blurb: 'Convention events, institutions and planned-city celebrations',
+    intro: [
+      'Gandhinagar is Gujarat’s planned capital, close to Ahmedabad, with a mix of government offices, institutions and newer business districts. Its convention facilities host large summits and exhibitions, and families in the city hold weddings and community events.',
+      'Indian Booths offers rental and purchase enquiries in Gandhinagar across nine photo booth formats. Because the city is close to Ahmedabad, events across both can be planned together.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Gandhinagar',
+      text: 'Weddings and family celebrations in Gandhinagar take place in banquet venues and community halls in a planned, spacious city. A magazine or mirror booth suits formal receptions, a vintage cabin works where space allows, and strip or instant booths suit family functions.',
+    },
+    corporate: {
+      heading: 'Convention and institutional events in Gandhinagar',
+      text: 'Conventions, summits, institutional ceremonies and business-district events shape Gandhinagar’s calendar. DSLR, instant and AI booths suit delegate-style events with quick sessions, and magnet booths work as take-home souvenirs for exhibitions.',
+    },
+    localContext: [
+      {
+        title: 'Convention and summit events',
+        text: 'The city’s large convention venues host summits and exhibitions. Activations here need compact footprints, fast sessions and awareness of venue rules.',
+      },
+      {
+        title: 'Institutional and academic gatherings',
+        text: 'Government offices, universities and institutes hold ceremonies and cultural events, where simple, reliable formats suit large audiences.',
+      },
+      {
+        title: 'Close to Ahmedabad',
+        text: 'The two cities are about half an hour apart, which makes it practical to plan events and logistics across both.',
+      },
+    ],
+    eventSlugs: ['corporate-events', 'exhibitions', 'weddings', 'private-celebrations'],
+    venueSetup: [
+      'For convention venues, request the exhibitor or organiser guidelines early; they set power, space and branding rules.',
+      'Government and institutional events may have security and entry procedures; share names and vehicle details in advance.',
+      'Large delegate numbers call for quick sessions; plan queue flow and printing capacity.',
+    ],
+    bookingNote: 'For convention or institutional venues, share the venue guidelines and entry requirements with your enquiry.',
+    productNotes: [
+      {
+        slug: '360-photo-booth',
+        note: 'Suits large convention-style halls and open grounds for celebration evenings; confirm space and rules with the venue.',
+      },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A custom cover works for institutional galas and celebrations that want a formal, personalised keepsake.',
+      },
+      { slug: 'mirror-photo-booth', note: 'An elegant option for formal receptions and corporate dinners.' },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'Works at larger wedding and banquet venues in the city that have room for the cabin.',
+      },
+      {
+        slug: 'ai-photo-booth',
+        note: 'A talking-point format for business and technology events in the city’s newer districts.',
+      },
+      { slug: 'dslr-photo-booth', note: 'Polished portraits suit ceremonies, summits and institutional events.' },
+      {
+        slug: 'instant-photo-booth',
+        note: 'Printed photographs work well as keepsakes at conferences and community events.',
+      },
+      {
+        slug: 'strip-photo-booth',
+        note: 'Quick and familiar, suited to institutional and college events with many attendees.',
+      },
+      { slug: 'magnet-photo-booth', note: 'A lasting souvenir for exhibition and delegate-style events.' },
+    ],
+    faqs: [
+      {
+        q: 'Can a photo booth be placed at a convention venue in Gandhinagar?',
+        a: 'You can enquire for convention and exhibition use. Share the venue, hall and dates, and we will advise on compact formats and venue requirements.',
+      },
+      {
+        q: 'Is Gandhinagar covered separately from Ahmedabad?',
+        a: 'Yes, but the cities are close, so we can plan events across both together. Mention both venues when you enquire.',
+      },
+      {
+        q: 'Do you support institutional events?',
+        a: 'Rental enquiries include institutional and academic events. Share your event format and expected attendance so we can plan.',
+      },
+      {
+        q: 'What do convention venues in Gandhinagar usually require?',
+        a: 'Organiser guidelines typically cover power, space, branding and access times. Share them with your enquiry so we can choose a format and footprint that fit.',
+      },
+      {
+        q: 'How do I keep delegate queues moving at a Gandhinagar event?',
+        a: 'Choose a quick-session format, plan print capacity around delegate numbers and consider a second station for peak periods such as breaks. Share your schedule and expected attendance.',
+      },
+    ],
+    nearby: ['ahmedabad', 'udaipur'],
+    areas: ['GIFT City', 'Infocity', 'Sector 11', 'Kudasan'],
+    image: null,
+  },
+  {
+    slug: 'pune',
+    name: 'Pune',
+    state: 'Maharashtra',
+    seo: {
+      title: 'Photo Booth Services in Pune: Rent or Buy',
+      description: 'Rent or buy a photo booth in Pune for corporate events, college festivals, weddings and celebrations. Compare formats and read local planning notes.',
+    },
+    tagline: 'Photo booths for Pune’s campuses, IT parks and family celebrations.',
+    blurb: 'Campus festivals, IT parks and pleasant-weather weddings',
+    intro: [
+      'Pune combines a large student population with major IT and manufacturing employers, and a strong tradition of festival celebration. Colleges, offices and families all host events through the year, helped by a relatively pleasant climate.',
+      'Indian Booths offers rental and purchase enquiries in Pune across nine formats, from compact keepsake booths to larger experiential ones.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Pune',
+      text: 'Pune’s weddings and family celebrations benefit from a pleasant climate and a mix of garden and banquet venues. Vintage and mirror booths suit garden receptions under cover, magazine booths carry names through a celebration, and strip or instant booths work for family gatherings.',
+    },
+    corporate: {
+      heading: 'Corporate and campus events in Pune',
+      text: 'Pune’s IT parks, manufacturers and colleges host launches, annual days and fests. AI and 360 booths suit technology audiences, DSLR booths suit awards and portrait campaigns, and strip, instant or magnet booths suit campus fests and exhibitions.',
+    },
+    localContext: [
+      {
+        title: 'Campus fests and student events',
+        text: 'Colleges run festivals, farewells and cultural weeks with large footfall. Quick, easy-to-use formats that produce a take-home keepsake tend to suit them.',
+      },
+      {
+        title: 'IT parks and corporate events',
+        text: 'Employers in the city’s business parks host team celebrations and client events. Branded templates and shareable output matter here.',
+      },
+      {
+        title: 'Festivals and family celebrations',
+        text: 'The city’s festival season, notably Ganeshotsav, and a steady wedding calendar mean venues and vendors are busy at predictable times.',
+      },
+    ],
+    eventSlugs: ['private-celebrations', 'corporate-events', 'weddings', 'brand-activations'],
+    venueSetup: [
+      'Festival and peak-wedding dates fill up; enquire as early as you can.',
+      'For campus events, check permissions and setup timings with the institution.',
+      'Pune and Mumbai are close, so events across both can be planned together.',
+    ],
+    bookingNote: 'Festival dates and peak wedding periods fill quickly; share yours early.',
+    productNotes: [
+      { slug: '360-photo-booth', note: 'Adds energy to launch parties and wedding sangeet nights.' },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A custom cover carries names or brand lines at weddings and company celebrations.',
+      },
+      { slug: 'mirror-photo-booth', note: 'An elegant interactive piece for formal receptions and brand evenings.' },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'A period cabin suits garden weddings and cultural events, preferably in a covered spot.',
+      },
+      {
+        slug: 'ai-photo-booth',
+        note: 'A talking point for campus fests and IT-park events in a city of students and technologists.',
+      },
+      { slug: 'dslr-photo-booth', note: 'Quality portraits for corporate and award events.' },
+      { slug: 'instant-photo-booth', note: 'Printed keepsakes suit family celebrations and company get-togethers.' },
+      { slug: 'strip-photo-booth', note: 'Familiar and quick, a good fit for college fests and farewells.' },
+      {
+        slug: 'magnet-photo-booth',
+        note: 'A takeaway souvenir for fests, exhibitions and festival events across the city.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I hire a photo booth for a college festival in Pune?',
+        a: 'Yes. Share your venue, date and expected footfall and we will suggest formats that handle high volumes.',
+      },
+      {
+        q: 'Do you cover IT park and corporate events?',
+        a: 'Yes. Corporate events are included in rental enquiries. Send your branding files and event details to start.',
+      },
+      {
+        q: 'Can I buy a booth if I am based in Pune?',
+        a: 'Yes. Purchase enquiries are open for all formats. Tell us about your target events and we will outline suitable configurations.',
+      },
+      {
+        q: 'How much print capacity should I plan for a Pune campus fest?',
+        a: 'Printing is usually the slowest step, so base capacity on expected footfall and session length. We can suggest a second printer or station for peak hours. Share your numbers when you enquire.',
+      },
+      {
+        q: 'How do I plan a booth during the festival season in Pune?',
+        a: 'Enquire early, since venues and vendors are busy. Share your dates and venue, and confirm access and timing for setup, especially around festival crowds.',
+      },
+    ],
+    nearby: ['mumbai', 'bengaluru'],
+    areas: ['Baner', 'Viman Nagar', 'Koregaon Park', 'Hinjewadi'],
+    image: images.cityPune,
+  },
+  {
+    slug: 'bhopal',
+    name: 'Bhopal',
+    state: 'Madhya Pradesh',
+    seo: {
+      title: 'Photo Booth Services in Bhopal: Rent or Buy',
+      description: 'Rent or buy a photo booth in Bhopal for weddings, lakeside events and institutional functions. Compare formats and read local planning notes.',
+    },
+    tagline: 'Photo booths for Bhopal’s lakeside weddings and institutional events.',
+    blurb: 'Lakeside venues, weddings and institutional functions',
+    intro: [
+      'Bhopal, the capital of Madhya Pradesh, is often called the City of Lakes. Its lakeside venues, banquet halls and gardens host weddings and celebrations, while government offices, public-sector organisations and universities add institutional events to the calendar.',
+      'Indian Booths offers rental and purchase enquiries in Bhopal across nine photo booth formats, for hosts, planners and entrepreneurs.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Bhopal',
+      text: 'Bhopal’s lakeside venues, banquet halls and gardens host weddings for families who often have guests travelling in from other cities. A printed keepsake from an instant or magnet booth suits visitors, a magazine booth personalises the reception, and a mirror booth suits banquet halls kept away from damp lakeside air.',
+    },
+    corporate: {
+      heading: 'Institutional and corporate events in Bhopal',
+      text: 'Government bodies, public-sector organisations and universities host ceremonies, conferences and cultural events in Bhopal. DSLR and instant booths suit these gatherings, and a branded template can carry an institution’s name.',
+    },
+    localContext: [
+      {
+        title: 'Lakeside and garden venues',
+        text: 'Open-air and lakeside venues are popular for celebrations. Evening breezes and damp air are worth planning for when placing equipment.',
+      },
+      {
+        title: 'Institutional and organisational events',
+        text: 'Government bodies, public-sector organisations and universities host ceremonies and conferences, where reliable, simple formats are valued.',
+      },
+      {
+        title: 'A central location',
+        text: 'Bhopal sits in the middle of the country, so hosts often have guests travelling in from several cities, which suits take-home keepsake formats.',
+      },
+    ],
+    eventSlugs: ['weddings', 'private-celebrations', 'corporate-events', 'hospitality-events'],
+    venueSetup: [
+      'For lakeside venues, ask about wind and moisture protection for equipment.',
+      'Institutional events may have entry and security procedures; share details with us in advance.',
+      'If guests are travelling in from other cities, a printed keepsake format is worth considering.',
+    ],
+    bookingNote: 'For institutional venues, share entry procedures and contact details with your enquiry.',
+    productNotes: [
+      {
+        slug: '360-photo-booth',
+        note: 'Adds energy to wedding evenings and celebrations at larger banquet venues with floor space.',
+      },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A custom cover design gives weddings and anniversaries a personalised, display-worthy keepsake.',
+      },
+      {
+        slug: 'mirror-photo-booth',
+        note: 'An elegant piece for wedding receptions in banquet halls and lakeside venues, kept away from damp air.',
+      },
+      { slug: 'vintage-photo-booth', note: 'A classic cabin suits garden and courtyard venues.' },
+      { slug: 'ai-photo-booth', note: 'A novelty for institutional fests and launches; confirm venue connectivity.' },
+      {
+        slug: 'dslr-photo-booth',
+        note: 'Reliable portraits for institutional ceremonies, anniversaries and family occasions.',
+      },
+      { slug: 'instant-photo-booth', note: 'Prints are a good souvenir for guests who have travelled in.' },
+      {
+        slug: 'strip-photo-booth',
+        note: 'A friendly, quick format for family functions and institutional celebrations.',
+      },
+      { slug: 'magnet-photo-booth', note: 'A keepsake for guests who have travelled to Bhopal from other cities.' },
+    ],
+    faqs: [
+      {
+        q: 'Can I hire a photo booth for a wedding in Bhopal?',
+        a: 'Yes. Wedding rentals are included. Share your venue, date and functions, and we will suggest formats.',
+      },
+      {
+        q: 'Do you handle institutional events?',
+        a: 'Yes. Rental enquiries include institutional and organisational events. Share the venue and expected attendance to start.',
+      },
+      {
+        q: 'Can I buy a booth for my events business in Bhopal?',
+        a: 'Yes. Purchase enquiries are open. Tell us about your plans and we will outline configurations.',
+      },
+      {
+        q: 'How does lakeside air affect a booth in Bhopal?',
+        a: 'Damp, windy conditions are tough on electronics and print media. Choose a sheltered position, keep media dry and tell us if the venue is open-air.',
+      },
+      {
+        q: 'Which booth suits guests travelling in for a Bhopal wedding?',
+        a: 'Printed keepsake formats such as instant, strip and magnet booths give visiting guests something to take home. Share your guest count so print capacity can be planned.',
+      },
+    ],
+    nearby: ['jaipur', 'ahmedabad'],
+    areas: ['Arera Colony', 'MP Nagar', 'Kolar Road', 'Shahpura'],
+    image: null,
+  },
+  {
+    slug: 'faridabad',
+    name: 'Faridabad',
+    state: 'Haryana',
+    seo: {
+      title: 'Photo Booth Services in Faridabad: Rent or Buy',
+      description: 'Rent or buy a photo booth in Faridabad for industrial events, crafts fairs, weddings and celebrations. Compare formats and read local planning notes.',
+    },
+    tagline: 'Photo booths for Faridabad’s industry, fairs and family celebrations.',
+    blurb: 'Industrial firms, crafts fairs and family celebrations',
+    intro: [
+      'Faridabad is an industrial city in the Delhi region, bordering the capital. Manufacturing and trading firms host annual days and dealer events, while families hold weddings and celebrations in banquet halls across the city.',
+      'The city is also known for the annual Surajkund crafts fair held nearby. Indian Booths offers rental and purchase enquiries in Faridabad across nine photo booth formats.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Faridabad',
+      text: 'Weddings and community celebrations in Faridabad take place in banquet halls and community spaces, often with large guest lists and mixed ages. Strip and instant booths are simple for everyone to use, a mirror or magazine booth adds polish to receptions, and a 360 booth suits music-led evenings with floor space.',
+    },
+    corporate: {
+      heading: 'Corporate and industrial events in Faridabad',
+      text: 'Manufacturing and trading firms host annual days, dealer meets and awards, and the nearby crafts fair draws large crowds each winter. DSLR and magazine booths suit awards and dealer meets, while instant and magnet booths work well as stall activations.',
+    },
+    localContext: [
+      {
+        title: 'Industrial and trading firms',
+        text: 'Manufacturing and trading companies host annual days, awards and dealer meets, where branded outputs and quick sessions work well.',
+      },
+      {
+        title: 'Crafts fairs and exhibitions',
+        text: 'The nearby Surajkund crafts fair draws large crowds each winter. Stall activations need compact footprints and clear branding.',
+      },
+      {
+        title: 'Weddings and community events',
+        text: 'Banquet halls and community spaces host weddings and festivals, often with large guest lists and mixed age groups.',
+      },
+    ],
+    eventSlugs: ['corporate-events', 'exhibitions', 'weddings', 'private-celebrations'],
+    venueSetup: [
+      'For fairs and exhibitions, request organiser guidelines on space, power and branding early.',
+      'Factory or industrial venues may need safety inductions; share requirements ahead of the date.',
+      'Faridabad is close to Delhi, so events across both can be planned together.',
+    ],
+    bookingNote: 'For factory or fair venues, share safety requirements or organiser guidelines with your enquiry.',
+    productNotes: [
+      {
+        slug: '360-photo-booth',
+        note: 'A high-energy option for weddings and company celebrations with space for the platform.',
+      },
+      {
+        slug: 'magazine-photo-booth',
+        note: 'A custom cover suits dealer meets, awards and weddings, turning each photo into a branded keepsake.',
+      },
+      { slug: 'mirror-photo-booth', note: 'An elegant interactive piece for reception evenings in banquet halls.' },
+      { slug: 'vintage-photo-booth', note: 'A classic cabin suits larger banquet venues and community events.' },
+      { slug: 'ai-photo-booth', note: 'A talking point for company events and youth-oriented gatherings.' },
+      { slug: 'dslr-photo-booth', note: 'High-quality portraits for company awards and annual days.' },
+      {
+        slug: 'instant-photo-booth',
+        note: 'Printed photographs suit dealer meets and exhibition stalls where a keepsake brings people back.',
+      },
+      { slug: 'strip-photo-booth', note: 'A simple, familiar format for weddings and community events.' },
+      { slug: 'magnet-photo-booth', note: 'A distinctive giveaway for fairs and brand stands.' },
+    ],
+    faqs: [
+      {
+        q: 'Can a photo booth be placed at a trade fair near Faridabad?',
+        a: 'You can enquire for fair and exhibition use. Share the event, stall size and dates, and we will suggest compact formats.',
+      },
+      {
+        q: 'Do you handle events at factories or industrial sites?',
+        a: 'Rental enquiries include corporate and industrial events. Mention any safety or access requirements when you enquire.',
+      },
+      {
+        q: 'Is Faridabad covered with Delhi?',
+        a: 'Faridabad has its own page and can be planned alongside Delhi if your event spans both. Mention your venues when you enquire.',
+      },
+      {
+        q: 'Can a booth be used at a dealer meet or awards night in Faridabad?',
+        a: 'Yes. A magazine or DSLR booth with branded templates suits awards and dealer meets. Share the venue and branding files and we will plan the setup.',
+      },
+      {
+        q: 'Which booth suits a mixed-age community celebration in Faridabad?',
+        a: 'Simple formats like strip, instant or magnet booths suit all ages. Share the venue, guest count and event length and we will advise on queue flow and print media.',
+      },
+    ],
+    nearby: ['delhi', 'noida', 'gurugram'],
+    areas: ['Sector 15', 'Sector 21', 'Surajkund Road', 'Sector 16'],
+    image: null,
+  },
+  {
+    slug: 'hyderabad',
+    name: 'Hyderabad',
+    state: 'Telangana',
+    seo: {
+      title: 'Photo Booth Services in Hyderabad: Rent or Buy',
+      description: 'Rent or buy a photo booth in Hyderabad for tech launches, heritage weddings, convention events and celebrations. Compare formats and local notes.',
+    },
+    tagline: 'Photo booths for Hyderabad’s tech events, heritage venues and weddings.',
+    blurb: 'Tech campuses, convention centres and heritage venues',
+    intro: [
+      'Hyderabad combines a major technology district with a long cultural history. Product launches and conferences take place alongside lavish weddings, held in convention centres, hotels and heritage-style venues.',
+      'Indian Booths offers rental and purchase enquiries in Hyderabad across nine photo booth formats, for hosts, planners and entrepreneurs.',
+    ],
+    weddings: {
+      heading: 'Weddings and celebrations in Hyderabad',
+      text: 'Weddings in Hyderabad are often grand and traditional, held in convention centres, hotel ballrooms and heritage-style venues. A mirror or magazine booth suits formal receptions, a vintage cabin sits well with heritage-style settings under cover, and a 360 booth adds energy to sangeet evenings.',
+    },
+    corporate: {
+      heading: 'Corporate events in Hyderabad',
+      text: 'Hyderabad’s technology district and convention venues host launches, conferences and company celebrations. AI and 360 booths suit technology audiences, DSLR booths suit conferences and award nights, and branded templates carry campaigns across social channels.',
+    },
+    localContext: [
+      {
+        title: 'A technology and business hub',
+        text: 'The city’s technology district hosts launches, conferences and company celebrations that benefit from shareable, brandable formats.',
+      },
+      {
+        title: 'Convention and hotel venues',
+        text: 'Large convention centres and hotels host big events with set rules on access and power. Plan setup with the venue team early.',
+      },
+      {
+        title: 'Weddings with a heritage flavour',
+        text: 'Weddings here are often grand and traditional, with venues ranging from modern ballrooms to heritage-style properties.',
+      },
+    ],
+    eventSlugs: ['weddings', 'corporate-events', 'brand-activations', 'hospitality-events'],
+    venueSetup: [
+      'Convention venues typically have organiser guidelines on power, rigging and branding; request them early.',
+      'Hotels may restrict loading times and routes; confirm before choosing a larger format.',
+      'For tech events relying on cloud processing or live sharing, check venue connectivity in advance.',
+    ],
+    bookingNote: 'For convention venues, send the organiser guidelines and hall details with your enquiry.',
+    productNotes: [
+      { slug: '360-photo-booth', note: 'Adds energy to sangeet nights and brand parties.' },
+      { slug: 'magazine-photo-booth', note: 'A custom cover fits grand weddings and gala dinners.' },
+      {
+        slug: 'mirror-photo-booth',
+        note: 'An elegant, interactive piece for formal receptions in hotels and ballrooms.',
+      },
+      {
+        slug: 'vintage-photo-booth',
+        note: 'A classic cabin suits heritage-style venues and garden receptions, preferably under cover.',
+      },
+      { slug: 'ai-photo-booth', note: 'A creative format for launches and technology events.' },
+      {
+        slug: 'dslr-photo-booth',
+        note: 'Polished portraits for convention events, award nights and weddings across the city.',
+      },
+      {
+        slug: 'instant-photo-booth',
+        note: 'Printed keepsakes suit large weddings and convention events where guests want something to take home.',
+      },
+      {
+        slug: 'strip-photo-booth',
+        note: 'A quick, familiar format that handles big guest lists and mixed age groups.',
+      },
+      { slug: 'magnet-photo-booth', note: 'A branded takeaway for exhibitions, trade shows and tech-park events.' },
+    ],
+    faqs: [
+      {
+        q: 'Can I hire a photo booth for a tech launch in Hyderabad?',
+        a: 'Yes. The AI and 360 formats are popular for launches. Share your branding and audience and we will suggest a format.',
+      },
+      {
+        q: 'Do you serve heritage-style venues in Hyderabad?',
+        a: 'Yes, subject to venue rules. Share the venue name and we will discuss which formats and placements are practical.',
+      },
+      {
+        q: 'Can I buy a photo booth in Hyderabad?',
+        a: 'Yes. Purchase enquiries are open for all formats. Tell us about your plans and we will outline configurations.',
+      },
+      {
+        q: 'What should I check at a Hyderabad convention venue?',
+        a: 'Organiser guidelines usually cover power, rigging, branding and access times. Share them so we can confirm footprint and setup.',
+      },
+      {
+        q: 'Which booth is best for a large Hyderabad wedding?',
+        a: 'It depends on the function. Mirror and magazine booths suit receptions, a 360 booth suits music-led nights and print-based booths suit family functions. Send your schedule and guest numbers for a suggested plan.',
+      },
+    ],
+    nearby: ['bengaluru', 'pune'],
+    areas: ['HITEC City', 'Banjara Hills', 'Jubilee Hills', 'Gachibowli'],
+    image: images.cityHyderabad,
+  },
+] satisfies City[]
+
+export function getCity(slug: string): City | undefined {
+  return cities.find((c) => c.slug === slug)
+}
+
+/** Public URL path for a city landing page, e.g. `/photo-booth-services-in-delhi`. */
+export const CITY_PATH_PREFIX = 'photo-booth-services-in-'
+
+export function cityPath(slug: CitySlug) {
+  return `/${CITY_PATH_PREFIX}${slug}`
+}
+
+/** Converts a route param such as `photo-booth-services-in-delhi` to its city, or undefined. */
+export function getCityByRouteParam(param: string) {
+  if (!param.startsWith(CITY_PATH_PREFIX)) return undefined
+  return getCity(param.slice(CITY_PATH_PREFIX.length))
+}
