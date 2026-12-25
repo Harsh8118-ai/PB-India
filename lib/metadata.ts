@@ -6,12 +6,9 @@ import { cityPath } from '@/data/cities'
 import { absoluteUrl, siteConfig } from './site-config'
 
 interface BuildMetadataInput {
-  /** Page title WITHOUT the brand suffix (the root layout template appends it). */
   title: string
   description: string
-  /** Path beginning with "/" — used for the canonical URL. */
   path: string
-  /** Page image for social sharing. Falls back to the default 1200×630 share image. */
   image?: Pick<SiteImage, 'src' | 'alt' | 'width' | 'height'>
   type?: 'website' | 'article'
   noindex?: boolean
@@ -22,7 +19,7 @@ interface BuildMetadataInput {
 export function buildMetadata({ title, description, path, image, type = 'website', noindex = false, publishedTime, modifiedTime }: BuildMetadataInput): Metadata {
   const canonical = path === '/' ? '/' : path.replace(/\/+$/, '')
   const ogImage = image ?? { src: siteConfig.assets.ogImage, alt: `${siteConfig.name}: photo booth rentals and equipment in India`, width: 1200, height: 630 }
-  const fullTitle = `${title} | ${siteConfig.name}`
+  const fullTitle = `${siteConfig.name} | ${title}`
 
   return {
     title,

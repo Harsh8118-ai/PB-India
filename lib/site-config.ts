@@ -15,7 +15,7 @@ const rawEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? PLACEHOLDER_EMAIL
 
 export const siteConfig = {
   name: 'Indian Booths',
-  url: 'https://indianbooths.com',
+  url: 'https://indianbooths.com/',
   locale: 'en_IN',
   language: 'en-IN',
   tagline: 'Photo booth experiences, rentals and equipment across India',
@@ -32,6 +32,11 @@ export const siteConfig = {
       handle: '@indianbooths',
       url: process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/indianbooths/',
     },
+    facebook: {
+      name: 'Facebook',
+      handle: '@indianbooths',
+      url: 'https://www.facebook.com/indianbooths',
+    },
     threads: {
       name: 'Threads',
       handle: '@indianbooths',
@@ -40,7 +45,6 @@ export const siteConfig = {
     linkedin: {
       name: 'LinkedIn',
       handle: 'Indian Booths',
-      // Intentionally empty until the real company-page URL is confirmed.
       url: process.env.NEXT_PUBLIC_LINKEDIN_URL || '',
     },
   },
@@ -50,9 +54,7 @@ export const siteConfig = {
   },
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
   assets: {
-    /** PLACEHOLDER — replace with the final IB monogram logo. */
-    logo: '/images/brand/indian-booths-logo-placeholder.png',
-    /** PLACEHOLDER — replace with the final 1200×630 social sharing image. */
+    logo: '/images/brand/indian-booths-logo.webp',
     ogImage: '/og-image.png',
   },
 } as const
