@@ -15,7 +15,7 @@ const rawEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? PLACEHOLDER_EMAIL
 
 export const siteConfig = {
   name: 'Indian Booths',
-  url: 'https://indianbooths.com/',
+  url: 'https://indianbooths.com',
   locale: 'en_IN',
   language: 'en-IN',
   tagline: 'Photo booth experiences, rentals and equipment across India',
