@@ -20,7 +20,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
               {item.href && !last ? (
                 <Link href={item.href} className="inline-flex min-h-6 min-w-6 items-center hover:text-foreground">
                   {item.name}
-                </Link>
+                </Link>   
               ) : (
                 <span aria-current={last ? 'page' : undefined} className={last ? 'text-foreground' : undefined}>
                   {item.name}
