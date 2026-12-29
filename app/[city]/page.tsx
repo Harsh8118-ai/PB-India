@@ -7,14 +7,6 @@ import { crumbs } from '@/lib/breadcrumbs'
 import { cityMetadata } from '@/lib/metadata'
 import { breadcrumbListSchema, cityServiceSchema } from '@/lib/structured-data'
 
-/**
- * One reusable route for all city landing pages.
- *
- * URLs look like `/photo-booth-services-in-delhi`: the whole slug is the
- * `[city]` param, which is mapped back to the city record in `data/cities.ts`.
- * `generateStaticParams` + `dynamicParams = false` means every city is
- * generated at build time and any other value is a real 404.
- */
 export const dynamicParams = false
 
 type Props = { params: Promise<{ city: string }> }

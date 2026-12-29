@@ -85,7 +85,7 @@ export function Home() {
           <p className="eyebrow">Photo-led experiences across India</p>
 
           <h1 className="font-serif text-5xl leading-[1.02] text-balance sm:text-6xl xl:text-[4.25rem]">
-            Photo Booth <em className="text-olive">Experiences</em> &amp; Brand
+            Photo Booth <em className="text-olive">Experiences</em> And Brand
             Engagement Across India
           </h1>
 
@@ -133,7 +133,7 @@ export function Home() {
           sizes="(min-width: 1024px) 50vw, 100vw"
           priority
           showTag
-          className="min-h-[32rem] rounded-tl-[6rem] lg:min-h-0 lg:rounded-tl-[10rem]"
+          className="min-h-32rem rounded-tl-[6rem] lg:min-h-0 lg:rounded-tl-[10rem]"
         >
           <div className="absolute bottom-24 right-6 hidden size-32 flex-col items-center justify-center gap-1 rounded-full bg-background/95 text-center sm:flex lg:bottom-32 lg:right-8">
             <span className="text-[9px] uppercase tracking-[0.24em] text-muted-foreground">
@@ -263,7 +263,7 @@ export function Home() {
                   <MediaFrame
                     image={occasion.image}
                     sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 100vw"
-                    className="aspect-[25/24]"
+                    className="aspect-25/24"
                     imgClassName="transition-transform duration-700 group-hover:scale-[1.04]"
                   />
                   <div className="flex flex-1 flex-col gap-5 p-6">
@@ -297,7 +297,7 @@ export function Home() {
           image={images.purchase}
           sizes="(min-width: 1024px) 50vw, 100vw"
           showTag
-          className="aspect-[4/5] rounded-tl-[6rem] lg:col-span-6 lg:aspect-auto lg:min-h-[52rem] lg:rounded-tl-[9rem]"
+          className="aspect-4/5 rounded-tl-[6rem] lg:col-span-6 lg:aspect-auto lg:min-h-208 lg:rounded-tl-[9rem]"
         />
 
         <div className="flex flex-col justify-center gap-8 lg:col-span-6 lg:py-24 lg:pl-8">
@@ -358,25 +358,25 @@ export function Home() {
             <MediaFrame
               image={images.galleryWedding}
               sizes="(min-width: 768px) 45vw, 100vw"
-              className="group aspect-[4/3] rounded-bl-[5rem] md:row-span-2 md:aspect-auto"
+              className="group aspect-4/3 rounded-bl-[5rem] md:row-span-2 md:aspect-auto"
               imgClassName="transition-transform duration-700 group-hover:scale-[1.03]"
             />
             <MediaFrame
               image={images.galleryGarden}
               sizes="(min-width: 768px) 25vw, 100vw"
-              className="group aspect-[3/4] md:row-span-2 md:aspect-auto"
+              className="group aspect-3/4 md:row-span-2 md:aspect-auto"
               imgClassName="transition-transform duration-700 group-hover:scale-[1.03]"
             />
             <MediaFrame
               image={images.galleryCorporate}
               sizes="(min-width: 768px) 30vw, 100vw"
-              className="group aspect-[3/2] md:aspect-auto"
+              className="group aspect-3/2 md:aspect-auto"
               imgClassName="transition-transform duration-700 group-hover:scale-[1.03]"
             />
             <MediaFrame
               image={images.galleryFamily}
               sizes="(min-width: 768px) 30vw, 100vw"
-              className="group aspect-[3/2] md:aspect-auto"
+              className="group aspect-3/2 md:aspect-auto"
               imgClassName="transition-transform duration-700 group-hover:scale-[1.03]"
             />
             <blockquote className="flex flex-col gap-4 bg-olive-deep px-8 py-10 text-background md:px-10">
