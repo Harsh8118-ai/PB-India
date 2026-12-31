@@ -18,6 +18,7 @@ export function NavDropdown({ label, href, id, children }: { label: string; href
   return (
     <li
       ref={rootRef}
+      className="flex h-full items-center"
       onPointerEnter={(e) => {
         if (e.pointerType === 'mouse') setOpen(true)
       }}
@@ -31,7 +32,9 @@ export function NavDropdown({ label, href, id, children }: { label: string; href
         }
       }}
       onBlur={(e) => {
-        if (!rootRef.current?.contains(e.relatedTarget as Node | null)) setOpen(false)
+        if (!rootRef.current?.contains(e.relatedTarget as Node | null)) {
+          setOpen(false)
+        }
       }}
     >
       <div className="flex items-center">

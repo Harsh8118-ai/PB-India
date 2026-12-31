@@ -96,13 +96,13 @@ function MobileLinks() {
           const list =
             item.menu === 'products'
               ? products.map((p) => ({
-                  href: productPath(p.slug),
-                  label: p.name,
-                }))
+                href: productPath(p.slug),
+                label: p.name,
+              }))
               : cities.map((c) => ({
-                  href: cityPath(c.slug),
-                  label: c.name,
-                }))
+                href: cityPath(c.slug),
+                label: c.name,
+              }))
 
           return (
             <details
@@ -186,9 +186,9 @@ export function Header() {
         {/* Desktop navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden xl:block"
+          className="hidden h-full xl:block"
         >
-          <ul className="flex items-center gap-0.5 whitespace-nowrap">
+          <ul className="flex h-full items-center gap-0.5 whitespace-nowrap">
             {primaryNav.map((item) =>
               'menu' in item ? (
                 <NavDropdown
