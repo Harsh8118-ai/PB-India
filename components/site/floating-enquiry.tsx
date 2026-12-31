@@ -6,7 +6,7 @@ export function FloatingEnquiry() {
   const { href, external, event } = resolveEnquiry({ intent: 'general' })
   const props = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
   return (
-    <aside aria-label="Quick enquiry">
+    <aside aria-label="Quick enquiry" data-global-enquiry="">
       <a
         href={href}
         {...props}

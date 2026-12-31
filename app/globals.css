@@ -126,3 +126,43 @@
 .eyebrow.on-dark {
   color: var(--olive-soft);
 }
+
+
+/*
+ * Opt-in mobile city conversion bar, only on pages rendering CityMobileActions.
+ * Uses the existing mobile-menu ID so the owner's latest Logo/Header edits
+ * do not need to be overwritten. Keep the browser's default safe viewport.
+ */
+@media (max-width: 767.98px) {
+  html:has([data-city-mobile-actions]) {
+    scroll-padding-top: 4.75rem;
+  }
+
+  body:has([data-city-mobile-actions]) {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has([data-city-mobile-actions]) header:has(#mobile-menu) > div:first-child {
+    height: 4rem;
+  }
+
+  body:has([data-city-mobile-actions]) #mobile-menu {
+    top: 4rem;
+  }
+
+  body:has([data-city-mobile-actions]) [data-global-enquiry] {
+    display: none;
+  }
+
+  .city-mobile-actions {
+    padding-top: 0.625rem;
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  }
+
+  /* An open full-screen menu takes precedence over fixed conversion actions. */
+  body:has(#mobile-menu:not([inert])) [data-city-mobile-actions] {
+    display: none;
+  }
+}

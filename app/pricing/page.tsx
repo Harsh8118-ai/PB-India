@@ -20,7 +20,7 @@ export const metadata: Metadata = buildMetadata({
 
 type Search = { booth?: string | string[]; city?: string | string[] }
 const crumbs = [{ name: 'Pricing' }]
-const selectClass = 'min-h-12 w-full rounded-lg border border-input bg-background px-3 py-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-olive-deep'
+const selectClass = 'min-h-12 w-full rounded-lg border border-input bg-background px-3 py-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-olive-deep'
 
 export default async function PricingPage({ searchParams }: { searchParams: Promise<Search> }) {
   const requested = await searchParams
