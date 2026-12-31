@@ -38,11 +38,12 @@ export function buildEnquiryMessage({ intent, product, city, context }: EnquiryC
 }
 
 /** Query string for the on-site enquiry form, used when WhatsApp is not configured. */
-export function enquiryFormPath({ intent, productSlug, citySlug }: { intent: EnquiryIntent; productSlug?: string; citySlug?: string }): string {
+export function enquiryFormPath({ intent, productSlug, citySlug, eventType }: { intent: EnquiryIntent; productSlug?: string; citySlug?: string; eventType?: string }): string {
   const params = new URLSearchParams()
   if (intent !== 'general') params.set('type', intent)
   if (productSlug) params.set('booth', productSlug)
   if (citySlug) params.set('city', citySlug)
+  if (eventType) params.set('eventType', eventType)
   const query = params.toString()
   return query ? `/contact?${query}` : '/contact'
 }

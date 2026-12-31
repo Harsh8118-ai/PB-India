@@ -14,10 +14,15 @@ const legacyBooths = {
   'dslr-photo-booth': 'dslr-photo-booth',
 }
 
+// Enable only the project's own Cloudinary image account when configured.
+const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME?.trim()
 const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
+    remotePatterns: cloudName && /^[a-zA-Z0-9_-]+$/.test(cloudName)
+      ? [{ protocol: 'https', hostname: 'res.cloudinary.com', pathname: `/${cloudName}/image/upload/**` }]
+      : [],
     // Source files are at most 1344px wide, so larger steps would only upscale. 384 serves small grid cards.
     deviceSizes: [384, 640, 750, 828, 1080, 1200],
   },

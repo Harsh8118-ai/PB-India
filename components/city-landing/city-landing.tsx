@@ -37,6 +37,9 @@ const process = [
  * Metadata and JSON-LD live in `app/[city]/page.tsx`.
  */
 export function CityLanding({ city }: { city: City }) {
+  const extension = cityExtensions[city.slug]
+  if (extension?.Page) return <extension.Page city={city} />
+
   const cityRef = { slug: city.slug, name: city.name }
   const events = city.eventSlugs.map(getEventType).filter((e): e is NonNullable<typeof e> => Boolean(e))
   const nearby = city.nearby.map((slug) => cities.find((c) => c.slug === slug)).filter((c): c is NonNullable<typeof c> => Boolean(c))
@@ -48,7 +51,6 @@ export function CityLanding({ city }: { city: City }) {
     getPost('photo-booth-rental-cost-in-india'),
   ].filter((g): g is NonNullable<typeof g> => Boolean(g))
 
-  const extension = cityExtensions[city.slug]
   const order = city.customisation?.sectionOrder ?? DEFAULT_CITY_SECTION_ORDER
   const extras = city.customisation?.extraSections ?? []
 

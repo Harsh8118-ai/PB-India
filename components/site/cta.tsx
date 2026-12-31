@@ -2,11 +2,11 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-export type TrackProps = { event: string; location?: string }
+export type TrackProps = { event: string; location?: string; intent?: string; city?: string; booth?: string; channel?: string; eventType?: string }
 
 function trackAttrs(track?: TrackProps) {
   if (!track) return {}
-  return { 'data-track': track.event, ...(track.location ? { 'data-track-location': track.location } : {}) }
+  return { 'data-track': track.event, 'data-track-location': track.location, 'data-track-intent': track.intent, 'data-track-city': track.city, 'data-track-booth': track.booth, 'data-track-channel': track.channel, 'data-track-event-type': track.eventType }
 }
 
 const variants = {

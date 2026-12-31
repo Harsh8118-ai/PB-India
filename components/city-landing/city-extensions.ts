@@ -1,9 +1,12 @@
 import type { ComponentType } from 'react'
+import { DelhiLanding } from './custom/delhi/delhi-landing'
 import type { City, CitySectionId, CitySlug } from '@/types/city'
 
 type CityComponent = ComponentType<{ city: City }>
 
 export interface CityExtension {
+  /** A bespoke landing page composed from shared site components. Route metadata stays shared. */
+  Page?: CityComponent
   /** Replaces the standard split hero for this city. */
   Hero?: CityComponent
   /** Extra components rendered straight after the named section ('hero' = after the hero). */
@@ -11,7 +14,7 @@ export interface CityExtension {
 }
 
 /**
- * Optional city-specific components. Empty by default, so every city renders the
+ * Optional city-specific components. Cities without an extension render the
  * standard page. To customise a city, create a component (any Server or Client
  * Component taking `{ city }`) and register it here, for example:
  *
@@ -24,4 +27,6 @@ export interface CityExtension {
  * For text-and-image sections, prefer `customisation.extraSections` in
  * `data/cities.ts`, which needs no code at all.
  */
-export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {}
+export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+  delhi: { Page: DelhiLanding },
+}

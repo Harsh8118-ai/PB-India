@@ -61,7 +61,7 @@ export function cityMetadata(city: City): Metadata {
     title: city.seo.title,
     description: city.seo.description,
     path: cityPath(city.slug),
-    image: city.image ?? undefined,
+    image: city.seo.image ?? city.image ?? undefined,
   })
 }
 

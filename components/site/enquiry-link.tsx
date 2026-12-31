@@ -9,6 +9,7 @@ interface Props {
   city?: { slug: string; name: string }
   /** Extra line appended to the message, e.g. "Event type: Weddings & Receptions". */
   context?: string
+  eventType?: string
   /** Analytics location label. */
   location: string
   children: React.ReactNode
@@ -21,12 +22,12 @@ interface Props {
 }
 
 /** Resolves the destination for an enquiry: a WhatsApp deep link with a contextual message, or the prefilled form while no number is configured. */
-export function resolveEnquiry({ intent = 'general', product, city, context }: Pick<Props, 'intent' | 'product' | 'city' | 'context'>) {
+export function resolveEnquiry({ intent = 'general', product, city, context, eventType }: Pick<Props, 'intent' | 'product' | 'city' | 'context' | 'eventType'>) {
   const message = buildEnquiryMessage({ intent, product: product?.name, city: city?.name, context })
   const whatsapp = getWhatsAppUrl(message)
   if (whatsapp) return { href: whatsapp, external: true, event: 'whatsapp_click' }
   const event = intent === 'rent' ? 'rental_cta_click' : intent === 'purchase' ? 'purchase_cta_click' : 'enquiry_cta_click'
-  return { href: enquiryFormPath({ intent, productSlug: product?.slug, citySlug: city?.slug }), external: false, event }
+  return { href: enquiryFormPath({ intent, productSlug: product?.slug, citySlug: city?.slug, eventType }), external: false, event }
 }
 
 /**
@@ -34,9 +35,9 @@ export function resolveEnquiry({ intent = 'general', product, city, context }: P
  * message is generated in one place and a placeholder phone number can never
  * produce a broken WhatsApp link.
  */
-export function EnquiryLink({ intent = 'general', product, city, context, location, children, as = 'button', variant, size, arrow, className }: Props) {
-  const { href, external, event } = resolveEnquiry({ intent, product, city, context })
-  const track = { event, location }
+export function EnquiryLink({ intent = 'general', product, city, context, eventType, location, children, as = 'button', variant, size, arrow, className }: Props) {
+  const { href, external, event } = resolveEnquiry({ intent, product, city, context, eventType })
+  const track = { event, location, intent, city: city?.slug, booth: product?.slug, channel: external ? 'whatsapp' : 'form', eventType }
   if (as === 'text') {
     return (
       <TextLink href={href} external={external} track={track} className={className}>

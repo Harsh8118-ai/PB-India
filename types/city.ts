@@ -53,7 +53,7 @@ export interface City {
   /** Public-facing name, e.g. "Bengaluru". */
   name: string
   state: string
-  seo: { title: string; description: string }
+  seo: { title: string; description: string; image?: SiteImage }
   tagline: string
   /** Short one-line descriptor used on cards. */
   blurb: string

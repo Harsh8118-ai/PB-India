@@ -32,6 +32,13 @@ export const images = {
   galleryGarden: illustration('/images/home/garden-party-floral-booth-illustration.webp', 864, 1152, 'a floral arch photo booth set at an outdoor garden party'),
   galleryFamily: illustration('/images/home/family-at-photo-booth-illustration.webp', 1344, 756, 'three generations of a family posing together at a photo booth'),
 
+  // Delhi-specific event image slots: replace independently when original photography arrives.
+  delhiHero: illustration('/images/home/hero-ivory-booth-wedding-illustration.webp', 864, 1152, 'a couple laughing in front of an ivory photo booth draped with flowers at a wedding reception'),
+  delhiSocial: illustration('/images/products/magazine-photo-booth-illustration.webp', 1344, 756, 'a guest posing inside a life-size magazine cover frame'),
+  delhiCorporate: illustration('/images/home/corporate-booth-installation-illustration.webp', 1344, 756, 'a branded photo booth installation at a corporate convention'),
+  delhiWedding: illustration('/images/home/wedding-photo-strip-illustration.webp', 864, 1152, 'a bride and friends laughing over a fresh photo strip'),
+  delhiPurchase: illustration('/images/home/booth-equipment-studio-illustration.webp', 1152, 864, 'an ivory photo booth kiosk with camera and printer'),
+
   // Cities (landmark illustrations)
   cityDelhi: illustration('/images/cities/delhi-india-gate-illustration.webp', 864, 1152, 'India Gate in New Delhi at dawn'),
   cityMumbai: illustration('/images/cities/mumbai-marine-drive-illustration.webp', 864, 1152, 'Marine Drive in Mumbai at dusk'),

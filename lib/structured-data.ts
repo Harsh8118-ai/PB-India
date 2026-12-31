@@ -6,6 +6,11 @@ import { absoluteUrl, getContactEmail, getSocialLinks, siteConfig } from './site
 
 export type JsonLdObject = Record<string, unknown>
 
+// Local assets and approved Cloudinary URLs both resolve correctly in JSON-LD.
+function imageUrl(src: string): string {
+  return src.startsWith('https://') ? src : absoluteUrl(src)
+}
+
 export function organizationSchema(): JsonLdObject {
   const email = getContactEmail()
   const sameAs = getSocialLinks().map((s) => s.url)
@@ -65,7 +70,7 @@ export function articleSchema(post: BlogPost): JsonLdObject {
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     headline: post.title,
     description: post.seo.description,
-    image: [absoluteUrl(post.image.src)],
+    image: [imageUrl(post.image.src)],
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     author: { '@type': 'Organization', name: post.author, url: siteConfig.url },
@@ -87,7 +92,7 @@ export function productServiceSchema(product: Product): JsonLdObject {
     description: product.seo.description,
     serviceType: SERVICE_TYPE,
     url,
-    ...(product.image ? { image: absoluteUrl(product.image.src) } : {}),
+    ...(product.image ? { image: imageUrl(product.image.src) } : {}),
     areaServed: { '@type': 'Country', name: 'India' },
     provider: { '@id': `${siteConfig.url}/#organization` },
   }
@@ -104,7 +109,7 @@ export function cityServiceSchema(city: City): JsonLdObject {
     description: city.seo.description,
     serviceType: SERVICE_TYPE,
     url,
-    ...(city.image ? { image: absoluteUrl(city.image.src) } : {}),
+    ...(city.image ? { image: imageUrl(city.image.src) } : {}),
     areaServed: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'AdministrativeArea', name: city.state } },
     provider: { '@id': `${siteConfig.url}/#organization` },
   }

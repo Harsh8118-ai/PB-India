@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import Link from 'next/link'
 import { PageHero } from '@/components/site/page-hero'
 import { Faq } from '@/components/site/faq'
-import { EnquiryForm } from './enquiry-form-client'
+import { EnquiryFormFromSearch } from './enquiry-form-client'
 import { cities } from '@/data/cities'
 import { homeFaqs } from '@/data/faqs'
 import { products } from '@/data/products'
@@ -36,8 +36,9 @@ export function Enquire() {
       <section id="enquiry" className="mx-auto grid max-w-7xl scroll-mt-28 gap-12 px-5 pb-20 md:px-8 lg:grid-cols-12 lg:pb-24">
         <div className="rounded-2xl border border-border bg-card p-6 md:p-10 lg:col-span-7">
           <Suspense fallback={<div className="min-h-[32rem]" aria-busy="true" />}>
-            <EnquiryForm
+            <EnquiryFormFromSearch
               whatsappNumber={getWhatsAppNumber()}
+              contactEmail={email}
               booths={products.map((p) => ({ value: p.slug, label: p.name }))}
               cities={cities.map((c) => ({ value: c.slug, label: c.name }))}
             />
