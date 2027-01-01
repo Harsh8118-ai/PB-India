@@ -1,12 +1,13 @@
 import type { Faq } from '@/types/product'
 
 export const homeFaqs: Faq[] = [
-  { q: 'What is Indian Booths?', a: 'Indian Booths is a photo booth discovery, rental and equipment platform for India. You can explore nine photo booth formats, enquire about renting one for an event, or ask about buying a booth.' },
-  { q: 'Which photo booth formats do you offer?', a: 'Nine formats: magazine, vintage, instant, mirror, strip, magnet, 360, AI and DSLR photo booths. Each has its own page with how it works and proposed specifications.' },
-  { q: 'Can I both rent and buy?', a: 'Yes. Every format is available through both journeys. Rental suits events; purchase suits entrepreneurs, photographers and event companies.' },
-  { q: 'Which cities do you serve?', a: 'We take enquiries across 15 cities including Delhi, Noida, Gurugram, Mumbai, Bengaluru, Hyderabad, Pune, Jaipur and more. See the locations page for the full list.' },
-  { q: 'How do I enquire?', a: 'Use the enquiry form on the contact page. It prepares a message you send to us on WhatsApp with your event or purchase details.' },
-  { q: 'Do you publish prices?', a: 'Not on the website. Pricing depends on the format, date, duration, customisation and location, so we quote each enquiry individually.' },
+  { q: 'What is Indian Booths?', a: 'Indian Booths offers premium photo booth rentals and equipment across India, with interactive experiences for corporate events, brand activations, luxury weddings and private celebrations.' },
+  { q: 'Which photo booth formats do you offer?', a: 'Explore formats including magazine, vintage, instant, mirror, strip, magnet, 360, AI and DSLR photo booths. Each experience has its own page explaining how it works and its proposed specifications. See our complete catalogue for the latest options.' },
+  { q: 'Can I both rent and buy?', a: 'Yes. Rental is intended for events; purchase suits entrepreneurs, photographers and event companies. Configuration and availability are confirmed during your enquiry.' },
+  { q: 'Which cities do you serve?', a: 'We are based in Delhi NCR and take enquiries across our listed service locations, including Delhi, Noida, Gurugram, Faridabad, Mumbai, Jaipur, Udaipur, Pune, Bengaluru and Hyderabad. See the locations page for the current coverage and confirm your event date and venue with us.' },
+  { q: 'How do I enquire?', a: 'Use the WhatsApp quote button and share your preferred booth, city, event date, venue and guest requirements. You do not need to fill in an enquiry form to request a personalised quote.' },
+  { q: 'How much does photo booth rental cost in India?', a: 'Pricing depends on the format, date, duration, branding, deliverables and event location. Use Check pricing to select a booth and city, then request a personalised quote on WhatsApp. Online rates are not published yet.' },
+  { q: 'Can a photo booth be customised for a corporate event or wedding?', a: 'Discuss your brand guidelines, logo, colours, photo templates, booth presentation and output requirements with us. Customisation options are confirmed based on the chosen format and agreed configuration.' },
 ]
 
 export const rentFaqs: Faq[] = [

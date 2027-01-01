@@ -2,7 +2,7 @@ import type { BlogPost } from '@/types/blog'
 import type { City } from '@/types/city'
 import type { Product } from '@/types/product'
 import { cityPath } from '@/data/cities'
-import { absoluteUrl, getContactEmail, getSocialLinks, siteConfig } from './site-config'
+import { absoluteUrl, getContactEmail, getSocialLinks, getTelUrl, siteConfig } from './site-config'
 
 export type JsonLdObject = Record<string, unknown>
 
@@ -14,6 +14,7 @@ function imageUrl(src: string): string {
 export function organizationSchema(): JsonLdObject {
   const email = getContactEmail()
   const sameAs = getSocialLinks().map((s) => s.url)
+  const telephone = getTelUrl()?.replace(/^tel:/, '')
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -23,6 +24,7 @@ export function organizationSchema(): JsonLdObject {
     logo: absoluteUrl(siteConfig.assets.logo),
     description: siteConfig.description,
     ...(email ? { email } : {}),
+    ...(telephone ? { telephone } : {}),
     ...(sameAs.length ? { sameAs } : {}),
   }
 }
@@ -80,6 +82,21 @@ export function articleSchema(post: BlogPost): JsonLdObject {
 }
 
 const SERVICE_TYPE = 'Photo booth rental and sales'
+
+/** Describe the homepage service without inventing prices, ratings or offices. */
+export function homeServiceSchema(): JsonLdObject {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${siteConfig.url}/#service`,
+    name: 'Indian Booths photo booth rentals and equipment',
+    description: siteConfig.description,
+    serviceType: SERVICE_TYPE,
+    url: siteConfig.url,
+    areaServed: { '@type': 'Country', name: 'India' },
+    provider: { '@id': `${siteConfig.url}/#organization` },
+  }
+}
 
 /** Service for a product page. Describes the offering without claiming prices, ratings or availability. */
 export function productServiceSchema(product: Product): JsonLdObject {

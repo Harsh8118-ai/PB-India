@@ -1,0 +1,1505 @@
+diff --git a/app/globals.css b/app/globals.css
+index 7f2ff5afde9f79fdad4cb8960e4cf2930d5b7eee..b1a27a856074aa6564306dc3d87f6d8e679e999f 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -129,28 +129,29 @@
+ 
+ 
+ /*
+- * Opt-in mobile city conversion bar, only on pages rendering CityMobileActions.
++ * Opt-in mobile conversion bar for the homepage and custom city pages.
+  * Uses the existing mobile-menu ID so the owner's latest Logo/Header edits
+  * do not need to be overwritten. Keep the browser's default safe viewport.
+  */
+ @media (max-width: 767.98px) {
+-  html:has([data-city-mobile-actions]) {
++  html:has([data-mobile-actions]) {
+     scroll-padding-top: 4.75rem;
++    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+   }
+ 
+-  body:has([data-city-mobile-actions]) {
++  body:has([data-mobile-actions]) {
+     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+   }
+ 
+-  body:has([data-city-mobile-actions]) header:has(#mobile-menu) > div:first-child {
++  body:has([data-mobile-actions]) header:has(#mobile-menu) > div:first-child {
+     height: 4rem;
+   }
+ 
+-  body:has([data-city-mobile-actions]) #mobile-menu {
++  body:has([data-mobile-actions]) #mobile-menu {
+     top: 4rem;
+   }
+ 
+-  body:has([data-city-mobile-actions]) [data-global-enquiry] {
++  body:has([data-mobile-actions]) [data-global-enquiry] {
+     display: none;
+   }
+ 
+@@ -162,7 +163,28 @@
+   }
+ 
+   /* An open full-screen menu takes precedence over fixed conversion actions. */
+-  body:has(#mobile-menu:not([inert])) [data-city-mobile-actions] {
++  body:has(#mobile-menu:not([inert])) [data-mobile-actions] {
+     display: none;
+   }
+ }
++
++/* Only the opt-in homepage removes the large gap after its final CTA. */
++body:has([data-home-mobile-actions]) > footer {
++  margin-top: 0;
++}
++
++/* Keep the current wordmark intact, but fit the menu at narrow phone widths. */
++@media (max-width: 359.98px) {
++  header a[href="/"] > img {
++    width: 2.5rem;
++    height: 2.5rem;
++  }
++
++  header a[href="/"] svg[role="img"] {
++    height: 1rem;
++  }
++
++  header a[href="/"] > span > span {
++    letter-spacing: 0.16em;
++  }
++}
+diff --git a/app/page.tsx b/app/page.tsx
+index 214634ddabb4b2b436809b7eeb8d569a9dc76605..7edf3775724578c399b980a9b927c52f984ebe3e 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -1,16 +1,23 @@
+ import type { Metadata } from 'next'
+ import { Home } from '@/components/home/home'
+ import { buildMetadata } from '@/lib/metadata'
++import { JsonLd } from '@/components/seo/json-ld'
++import { homeServiceSchema } from '@/lib/structured-data'
+ 
+ export const metadata: Metadata = {
+   ...buildMetadata({
+-    title: 'Photo Booth Rental, Experiences & Equipment in India',
+-    description: 'Discover, rent and buy photo booths across India. Compare magazine, vintage, instant, mirror, strip, magnet, 360, AI and DSLR booths for any event.',
++    title: 'Photo Booth Rental & Equipment in India',
++    description: 'Premium photo booth rentals across India for corporate events, brand activations and luxury weddings. Explore experiences, equipment and request a quote.',
+     path: '/',
+   }),
+   title: { absolute: 'Indian Booths | Photo Booth Rental & Equipment in India' },
+ }
+ 
+ export default function Page() {
+-  return <Home />
++  return (
++    <>
++      <JsonLd data={homeServiceSchema()} />
++      <Home />
++    </>
++  )
+ }
+diff --git a/components/home/home-catalogue.tsx b/components/home/home-catalogue.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..c60e6a045b73d4bf0dfdd21a2d03f56df9a7f014
+--- /dev/null
++++ b/components/home/home-catalogue.tsx
+@@ -0,0 +1,126 @@
++import Link from 'next/link'
++import { ArrowUpRight, MessageCircle } from 'lucide-react'
++import { EnquiryLink } from '@/components/site/enquiry-link'
++import { MediaFrame } from '@/components/site/media-frame'
++import { products, productPath } from '@/data/products'
++import { pricingPath } from '@/lib/pricing'
++import { getWhatsAppNumber } from '@/lib/site-config'
++import type { Product, ProductSlug } from '@/types/product'
++
++const featured: { slug: ProductSlug; fit: string }[] = [
++  { slug: 'magazine-photo-booth', fit: 'Receptions · Galas · Brand launches' },
++  { slug: 'mirror-photo-booth', fit: 'Weddings · Hospitality · Private events' },
++  { slug: 'vintage-photo-booth', fit: 'Classic settings · Weddings · Celebrations' },
++  { slug: 'instant-photo-booth', fit: 'Engagements · Corporate events · Keepsakes' },
++]
++
++function BoothActions({ product, compact = false }: { product: Product; compact?: boolean }) {
++  return (
++    <div className={`mt-auto gap-1 px-3 pb-3 pt-1 sm:px-4 sm:pb-4 ${compact ? "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "flex flex-col"}`}>
++      <EnquiryLink
++        intent="rent"
++        product={product}
++        location="home-catalogue"
++        size="sm"
++        arrow={false}
++        className="min-h-11 w-full gap-1.5 rounded-md px-2 text-[13px] font-semibold normal-case leading-tight tracking-normal"
++      >
++        <MessageCircle className="size-4 shrink-0" aria-hidden="true" />
++        {getWhatsAppNumber() ? "WhatsApp quote" : "Get quote"}<span className="sr-only"> for {product.name}</span>
++      </EnquiryLink>
++      <Link
++        href={pricingPath({ booth: product.slug })}
++        prefetch={false}
++        className="inline-flex min-h-11 items-center justify-center gap-1.5 text-[13px] font-semibold text-olive-deep underline decoration-olive-deep/50 underline-offset-4 hover:decoration-current"
++        data-track="pricing_click"
++        data-track-location="home-catalogue"
++        data-track-booth={product.slug}
++        data-track-intent="rent"
++      >
++        Check pricing<span className="sr-only"> for {product.name}</span>
++        <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
++      </Link>
++    </div>
++  )
++}
++
++/** Featured cards stay editorial. The remaining catalogue remains crawlable and
++ * automatically includes every new product, without adding more image requests. */
++export function HomeCatalogue() {
++  const flagships = featured.flatMap(({ slug, fit }) => {
++    const product = products.find((item) => item.slug === slug)
++    return product ? [{ product, fit }] : []
++  })
++  const moreProducts = products.filter((p) => !featured.some((item) => item.slug === p.slug))
++
++  return (
++    <>
++      <ul className="grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
++        {flagships.map(({ product, fit }) => (
++          <li key={product.slug} className="min-w-0">
++            <article className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card">
++              <Link
++                href={productPath(product.slug)}
++                prefetch={false}
++                className="group flex flex-1 flex-col focus-visible:outline-offset-[-3px]"
++                data-track="product_card_click"
++                data-track-location="home-flagship"
++                data-track-booth={product.slug}
++              >
++                {product.image ? (
++                  <MediaFrame
++                    image={product.image}
++                    sizes="(min-width: 1280px) 290px, (min-width: 1024px) 24vw, (min-width: 375px) calc(50vw - 22px), calc(100vw - 32px)"
++                    showTag
++                    className="aspect-[4/3] rounded-tr-[1.75rem] md:aspect-[4/5] md:rounded-tr-[3rem]"
++                    imgClassName="transition-transform duration-300 group-hover:scale-[1.025]"
++                  />
++                ) : (
++                  <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-tr-[1.75rem] bg-olive-soft p-3 text-center md:aspect-[4/5] md:rounded-tr-[3rem]">
++                    <span className="font-serif text-2xl leading-tight md:text-4xl">{product.shortName}</span>
++                    <span className="text-xs font-medium text-olive-deep">{product.kicker}</span>
++                  </div>
++                )}
++                <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
++                  <h3 className="font-sans text-lg font-semibold leading-snug tracking-tight group-hover:text-olive-deep sm:text-xl">{product.name}</h3>
++                  <p className="text-sm leading-relaxed text-muted-foreground">{product.summary}</p>
++                  <p className="mt-auto text-xs font-medium leading-relaxed text-olive-deep">{fit}</p>
++                </div>
++              </Link>
++              <BoothActions product={product} />
++            </article>
++          </li>
++        ))}
++      </ul>
++
++      {moreProducts.length > 0 && (
++        <div className="mt-7 flex flex-col gap-3 md:mt-10 md:gap-5">
++          <h3 className="font-sans text-xl font-semibold tracking-tight md:font-serif md:text-3xl md:font-normal">More photo booth experiences</h3>
++          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
++            {moreProducts.map((product) => (
++              <li key={product.slug} className="min-w-0">
++                <article className="flex h-full flex-col rounded-lg border border-border bg-background">
++                  <Link
++                    href={productPath(product.slug)}
++                    prefetch={false}
++                    className="group flex flex-1 flex-col gap-2 px-4 pb-2 pt-4"
++                    data-track="product_card_click"
++                    data-track-location="home-collection"
++                    data-track-booth={product.slug}
++                  >
++                    <div className="flex items-start justify-between gap-3">
++                      <h4 className="font-sans text-lg font-semibold leading-snug tracking-tight group-hover:text-olive-deep">{product.name}</h4>
++                      <ArrowUpRight className="mt-1 size-4 shrink-0 text-olive-deep" aria-hidden="true" />
++                    </div>
++                    <p className="text-sm leading-relaxed text-muted-foreground">{product.summary}</p>
++                  </Link>
++                  <BoothActions product={product} compact />
++                </article>
++              </li>
++            ))}
++          </ul>
++        </div>
++      )}
++    </>
++  )
++}
+diff --git a/components/home/home.tsx b/components/home/home.tsx
+index 739d114f45a66204639bba7beef90d66a5385772..697f6667b0197c7e468574e349a4aa82b78eb9da 100644
+--- a/components/home/home.tsx
++++ b/components/home/home.tsx
+@@ -1,528 +1,337 @@
+ import Link from 'next/link'
+-import { ArrowRight } from 'lucide-react'
+-import { ArrowBadge, CtaLink, TextLink } from '@/components/site/cta'
++import { ArrowDown, ArrowUpRight, Check, MapPin, MessageCircle } from 'lucide-react'
++import { HomeCatalogue } from './home-catalogue'
++import { CtaLink } from '@/components/site/cta'
++import { EnquiryLink } from '@/components/site/enquiry-link'
+ import { Faq } from '@/components/site/faq'
+-import { FinalCta } from '@/components/site/final-cta'
+-import { IllustrationNote, MediaFrame } from '@/components/site/media-frame'
+-import { ProductGrid } from '@/components/products/product-grid'
++import { MediaFrame } from '@/components/site/media-frame'
++import { HomeMobileActions } from '@/components/site/city-mobile-actions'
+ import { cities, cityPath } from '@/data/cities'
+ import { homeFaqs } from '@/data/faqs'
+ import { images } from '@/data/images'
+-import { products } from '@/data/products'
+-
++import { getProduct, productPath } from '@/data/products'
++import { pricingPath } from '@/lib/pricing'
++import { getWhatsAppNumber } from '@/lib/site-config'
++import type { ProductSlug, SiteImage } from '@/types/product'
++
++const pageWidth = 'mx-auto max-w-7xl px-4 sm:px-5 md:px-8'
++const sectionSpace = 'py-10 md:py-16 lg:py-24'
++const headingClass = 'font-serif text-[clamp(1.875rem,8vw,2.375rem)] leading-[1.12] text-balance md:text-5xl lg:text-6xl'
++const titleClass = 'font-sans text-lg font-semibold leading-snug tracking-tight md:text-xl'
++const bodyClass = 'text-base leading-relaxed text-muted-foreground'
++const buttonClass = 'min-h-12 gap-2 rounded-lg px-3 text-sm font-semibold normal-case leading-tight tracking-normal sm:px-5'
++const textLinkClass = 'inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-olive-deep underline decoration-olive-deep/50 underline-offset-4 hover:decoration-current'
++
++// Lead with the home market; other service cities are included automatically.
++const primaryCities = ['delhi', 'noida', 'gurugram', 'ghaziabad', 'faridabad', 'jaipur', 'udaipur', 'mumbai', 'pune']
+ const occasions = [
+-  {
+-    id: 'weddings',
+-    name: 'Weddings',
+-    text: 'Portraits with feeling, made for your people.',
+-    image: images.galleryWedding,
+-  },
+-  {
+-    id: 'corporate-events',
+-    name: 'Corporate & brands',
+-    text: 'On-brand experiences that invite participation.',
+-    image: images.galleryCorporate,
+-  },
+-  {
+-    id: 'private-celebrations',
+-    name: 'Parties',
+-    text: 'High-energy formats for milestone moments.',
+-    image: images.galleryGarden,
+-  },
++  { title: 'Corporate events', text: 'Conferences, galas and employee engagement.', href: '#corporate' },
++  { title: 'Brand activations', text: 'Product launches, exhibitions and campaign experiences.', href: '#brand-activations' },
++  { title: 'Luxury weddings', text: 'Receptions, sangeet, engagements and keepsakes.', href: '#weddings' },
++  { title: 'Private celebrations', text: 'Birthdays, anniversaries and family occasions.', href: '/rent#private-celebrations' },
+ ]
+-
+-const purchasePoints = [
+-  'Find a booth format that fits your business',
+-  'Review equipment and configuration options',
+-  'Explore the opportunity with a clear enquiry',
++const corporateUses = [
++  { title: 'Product launches & exhibitions', text: 'Attract attention with an interactive installation that suits your campaign, exhibition footprint and visitor flow.' },
++  { title: 'Corporate events & galas', text: 'Give guests a reason to participate, connect and take away portraits or shareable content.' },
++  { title: 'Campaign branding', text: 'Discuss approved logos, artwork, colours, output and guest workflow. Agency and white-label requirements can be agreed in the brief.' },
+ ]
+-
+-const featuredCities = [
+-  'delhi',
+-  'mumbai',
+-  'bengaluru',
+-  'jaipur',
+-  'pune',
+-  'hyderabad',
++const weddingFits: { event: string; products: ProductSlug[] }[] = [
++  { event: 'Reception', products: ['magazine-photo-booth', 'mirror-photo-booth'] },
++  { event: 'Engagement & mehendi', products: ['vintage-photo-booth', 'instant-photo-booth'] },
++  { event: 'Sangeet', products: ['360-photo-booth'] },
++  { event: 'Private celebrations', products: ['strip-photo-booth', 'magnet-photo-booth'] },
+ ]
+-
+-const engagementBenefits = [
+-  {
+-    number: '01',
+-    title: 'Attract attention',
+-    text: 'Give visitors an interactive reason to stop, explore and engage with your brand at events and exhibitions.',
+-  },
+-  {
+-    number: '02',
+-    title: 'Create branded experiences',
+-    text: 'Bring your campaign identity into the experience through considered booth presentation and customised creative.',
+-  },
+-  {
+-    number: '03',
+-    title: 'Encourage participation',
+-    text: 'Turn passive audiences into active participants with photo and video experiences designed around your event.',
+-  },
+-  {
+-    number: '04',
+-    title: 'Make moments shareable',
+-    text: 'Give guests content they can enjoy and share, extending the experience beyond the event itself.',
+-  },
++const principles = [
++  { title: 'A bespoke creative brief', text: 'Choose the look, output and custom artwork around your event or brand, rather than treating the booth as basic equipment.' },
++  { title: 'Considered presentation', text: 'Compare booth formats, photographic style and footprint so the installation suits its setting.' },
++  { title: 'Professional event planning', text: 'Agree setup access, staffing, operating hours, venue requirements and deliverables before confirming.' },
++  { title: 'Clear rental & purchase options', text: 'Review the proposed configurations for your event or business, with inclusions and optional upgrades confirmed in your quote.' },
+ ]
++// Add only approved photos of real installations here when the portfolio arrives.
++// Do not present illustrative concepts as evidence of completed client events.
++const portfolio: SiteImage[] = []
+ 
+-export function Home() {
+-  const mainCities = cities.filter((city) =>
+-    featuredCities.includes(city.slug),
+-  )
+-  const otherCities = cities.filter(
+-    (city) => !featuredCities.includes(city.slug),
++function PricingLink({ location, children = 'Check pricing' }: { location: string; children?: React.ReactNode }) {
++  return (
++    <Link
++      href={pricingPath()}
++      prefetch={false}
++      className={textLinkClass}
++      data-track="pricing_click"
++      data-track-location={location}
++      data-track-intent="rent"
++    >
++      {children}<ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
++    </Link>
+   )
++}
++
++export function Home() {
++  const whatsapp = Boolean(getWhatsAppNumber())
++  const quoteLabel = whatsapp ? 'WhatsApp quote' : 'Get a quote'
++  const mainCities = primaryCities.flatMap((slug) => {
++    const city = cities.find((item) => item.slug === slug)
++    return city ? [city] : []
++  })
++  const otherCities = cities.filter((city) => !primaryCities.includes(city.slug))
++  const photos = portfolio.filter((image) => image.kind === 'photo')
+ 
+   return (
+     <>
+-      {/* Hero */}
+-      <section className="grid lg:min-h-[calc(100svh-5rem)] lg:grid-cols-2">
+-        <div className="flex flex-col justify-center gap-8 px-5 pb-14 pt-14 md:px-8 lg:py-16 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-12">
+-          <p className="eyebrow">Photo-led experiences across India</p>
+-
+-          <h1 className="font-serif text-5xl leading-[1.02] text-balance sm:text-6xl xl:text-[4.25rem]">
+-            Photo Booth <em className="text-olive">Experiences</em> And Brand
+-            Engagement Across India
+-          </h1>
+-
+-          <p className="max-w-lg text-base leading-loose text-muted-foreground">
+-            Discover, rent and buy photo booths for weddings, corporate events,
+-            exhibitions and brand activations. Create interactive experiences
+-            that bring people together and make every occasion more memorable.
+-          </p>
+-
+-          <div className="flex flex-col gap-3 sm:flex-row">
+-            <CtaLink
+-              href="/products"
+-              track={{ event: 'explore_booths_click', location: 'hero' }}
+-            >
+-              Explore photo booths
+-            </CtaLink>
+-            <CtaLink
+-              href="/rent"
+-              variant="outline"
+-              track={{ event: 'explore_rent_click', location: 'hero' }}
+-            >
+-              Rent for an event
+-            </CtaLink>
+-          </div>
+-
+-          <TextLink
+-            href="/purchase"
+-            track={{ event: 'explore_purchase_click', location: 'hero' }}
+-          >
+-            Explore photo booths for sale
+-          </TextLink>
+-
+-          <div className="mt-2 flex items-center gap-5 text-olive-deep">
+-            <span className="font-serif text-3xl">01</span>
+-            <p className="text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
+-              Curated experiences
+-              <br />
+-              for remarkable occasions
++      {/* Hero: one priority image, sized even before it loads. */}
++      <section aria-labelledby="home-heading" className="border-b border-border">
++        <div className={`${pageWidth} grid gap-5 py-5 md:gap-8 md:py-12 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-x-12 lg:gap-y-4 lg:py-14`}>
++          <div className="flex min-w-0 flex-col gap-3.5 md:gap-6 lg:col-start-1 lg:row-start-1 lg:py-8 lg:pr-4">
++            <p className="eyebrow">Indian Booths · Experiential studio</p>
++            <h1 id="home-heading" className="font-serif text-[clamp(2.125rem,9vw,2.75rem)] leading-[1.06] text-balance sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
++              Premium Photo Booth Rentals &amp; <span className="text-olive-deep">Brand Experiences</span> Across India
++            </h1>
++            <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
++              Discover bespoke photo and video booth experiences for corporate events, brand activations, luxury weddings and celebrations. Rent for your event or explore equipment for your business.
+             </p>
++            <div className="grid gap-2 min-[375px]:grid-cols-2 sm:flex sm:flex-wrap">
++              <EnquiryLink intent="rent" location="home-hero" arrow={false} className={buttonClass}>
++                <MessageCircle className="size-4 shrink-0" aria-hidden="true" /> {quoteLabel}
++              </EnquiryLink>
++              <CtaLink href="#booths" variant="outline" arrow={false} className={buttonClass} track={{ event: 'explore_booths_click', location: 'home-hero' }}>
++                Explore booths <ArrowDown className="size-4 shrink-0" aria-hidden="true" />
++              </CtaLink>
++            </div>
++            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
++              <PricingLink location="home-hero" />
++              <Link href="/rent" className={textLinkClass}>Rental guide</Link>
++            </div>
+           </div>
+-        </div>
+-
+-        <MediaFrame
+-          image={images.hero}
+-          sizes="(min-width: 1024px) 50vw, 100vw"
+-          priority
+-          showTag
+-          className="min-h-32rem rounded-tl-[6rem] lg:min-h-0 lg:rounded-tl-[10rem]"
+-        >
+-          <div className="absolute bottom-24 right-6 hidden size-32 flex-col items-center justify-center gap-1 rounded-full bg-background/95 text-center sm:flex lg:bottom-32 lg:right-8">
+-            <span className="text-[9px] uppercase tracking-[0.24em] text-muted-foreground">
+-              Made for
+-            </span>
+-            <span className="font-serif text-xl">the moment</span>
++          <MediaFrame
++            image={images.hero}
++            sizes="(min-width: 1280px) 590px, (min-width: 1024px) 46vw, calc(100vw - 32px)"
++            priority
++            showTag
++            className="aspect-[5/4] rounded-tl-[3rem] rounded-br-xl sm:aspect-[4/3] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:aspect-auto lg:min-h-[34rem] lg:self-stretch lg:rounded-tl-[8rem]"
++          />
++          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-3 text-xs text-muted-foreground lg:col-start-1 lg:row-start-2">
++            <span className="inline-flex items-center gap-2"><MapPin className="size-4 shrink-0 text-olive-deep" aria-hidden="true" /> Based in Delhi NCR</span>
++            <span className="inline-flex items-center gap-2"><Check className="size-4 shrink-0 text-olive-deep" aria-hidden="true" /> Customisation by creative brief</span>
++            <Link href="/about" className="inline-flex min-h-11 items-center font-medium text-olive-deep underline underline-offset-4">About Indian Booths</Link>
+           </div>
+-        </MediaFrame>
+-      </section>
+-
+-      {/* Brand introduction */}
+-      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:px-8 lg:grid-cols-12 lg:gap-8 lg:py-28">
+-        <div className="lg:col-span-3">
+-          <p className="eyebrow">More than a photograph</p>
+-        </div>
+-
+-        <h2 className="font-serif text-4xl leading-[1.12] text-pretty md:text-6xl lg:col-span-6">
+-          We bring together photo booth experiences that make occasions feel
+-          <em className="text-olive"> unforgettable.</em>
+-        </h2>
+-
+-        <div className="flex flex-col gap-8 lg:col-span-3 lg:justify-end lg:pl-6">
+-          <p className="text-xs leading-loose text-muted-foreground">
+-            From intimate wedding celebrations to large-scale brand activations,
+-            explore different booth formats, compare their features and find an
+-            experience suited to your audience and occasion.
+-          </p>
+-          <TextLink href="/about">Meet Indian Booths</TextLink>
+         </div>
+       </section>
+ 
+-      {/* Booth categories */}
+-      <section id="booths" className="bg-secondary">
+-        <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 lg:py-28">
+-          <div className="mb-16 flex flex-col gap-6">
+-            <p className="eyebrow">Explore the collection</p>
+-            <h2 className="max-w-3xl font-serif text-5xl leading-[1.05] text-balance md:text-7xl">
+-              Find the right booth for every{' '}
+-              <em className="text-olive">kind of occasion.</em>
+-            </h2>
+-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+-              Explore {products.length} photo booth formats for weddings,
+-              celebrations, corporate events and interactive brand experiences.
+-            </p>
++      {/* Event-led navigation. Keep the existing #rent anchor and rental routes. */}
++      <section id="rent" aria-labelledby="home-occasions" className="bg-card">
++        <div className={`${pageWidth} py-6 md:py-12`}>
++          <div className="mb-4 flex flex-col gap-2 md:mb-6 md:flex-row md:items-end md:justify-between">
++            <h2 id="home-occasions" className="font-serif text-3xl text-balance md:text-4xl">What are you planning?</h2>
++            <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">Start with your occasion and discover the right experience for your guests.</p>
+           </div>
+-
+-          <ProductGrid products={products} />
++          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4 md:gap-3">
++            {occasions.map((occasion) => (
++              <li key={occasion.href}>
++                <Link href={occasion.href} className="group flex h-full min-h-14 items-center justify-between gap-3 rounded-lg border border-border bg-background px-4 py-3 transition-colors hover:border-olive-deep md:px-5 md:py-4" data-track="event_choice_click" data-track-location="home-occasions" data-track-event-type={occasion.title}>
++                  <div className="flex min-w-0 flex-col gap-1">
++                    <h3 className={titleClass}>{occasion.title}</h3>
++                    <p className="text-sm leading-snug text-muted-foreground">{occasion.text}</p>
++                  </div>
++                  <ArrowUpRight className="size-4 shrink-0 text-olive-deep" aria-hidden="true" />
++                </Link>
++              </li>
++            ))}
++          </ul>
+         </div>
+       </section>
+ 
+-      {/* Brand engagement */}
+-      <section className="bg-background">
+-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:px-8 lg:grid-cols-12 lg:gap-16 lg:py-28">
+-          <div className="flex flex-col gap-7 lg:col-span-5">
+-            <p className="eyebrow">Experiential brand engagement</p>
+-            <h2 className="font-serif text-5xl leading-[1.05] text-balance md:text-7xl">
+-              Turn brand interactions into{' '}
+-              <em className="text-olive">experiences worth sharing.</em>
+-            </h2>
+-            <p className="max-w-md text-sm leading-loose text-muted-foreground">
+-              Bring your audience into the experience with photo and video
+-              activations designed for exhibitions, product launches, corporate
+-              events and branded occasions.
+-            </p>
+-            <CtaLink
+-              href="/rent"
+-              className="self-start"
+-              track={{
+-                event: 'explore_rent_click',
+-                location: 'brand-engagement',
+-              }}
+-            >
+-              Plan a brand activation
+-            </CtaLink>
++      <section id="booths" aria-labelledby="home-booths" className="bg-secondary/60">
++        <div className={`${pageWidth} ${sectionSpace}`}>
++          <div className="mb-6 grid gap-3 md:mb-10 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-12">
++            <div className="flex flex-col gap-3">
++              <p className="eyebrow">The experience collection</p>
++              <h2 id="home-booths" className={headingClass}>Explore our photo booth experiences</h2>
++            </div>
++            <p className={bodyClass}>Compare formats for editorial portraits, interactive brand experiences and printed keepsakes. Each format is open for rental and equipment enquiries, subject to configuration and availability.</p>
+           </div>
+-
+-          <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-7">
+-            {engagementBenefits.map((benefit) => (
+-              <article
+-                key={benefit.number}
+-                className="flex flex-col gap-4 border-t border-border pt-6"
+-              >
+-                <span className="text-[11px] tracking-[0.2em] text-muted-foreground">
+-                  {benefit.number}
+-                </span>
+-                <h3 className="font-serif text-2xl md:text-3xl">
+-                  {benefit.title}
+-                </h3>
+-                <p className="text-sm leading-relaxed text-muted-foreground">
+-                  {benefit.text}
+-                </p>
+-              </article>
+-            ))}
++          <HomeCatalogue />
++          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1">
++            <Link href="/products" className={textLinkClass}>Compare all photo booths</Link>
++            <Link href="/blog/types-of-photo-booths" className={textLinkClass}>Guide to photo booth formats</Link>
+           </div>
+         </div>
+       </section>
+ 
+-      {/* Rental */}
+-      <section id="rent" className="bg-foreground text-background">
+-        <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:px-8 lg:grid-cols-12 lg:gap-10 lg:py-28">
+-          <div className="flex flex-col gap-8 lg:col-span-5">
+-            <p className="eyebrow on-dark">Photo booth rental</p>
+-            <h2 className="font-serif text-5xl leading-[1.05] text-balance md:text-7xl">
+-              Give your guests an experience they’ll keep talking about.
+-            </h2>
+-            <p className="max-w-md text-sm leading-loose text-background/75">
+-              Choose the occasion and we’ll help match your setting, audience
+-              and creative direction to a suitable photo booth experience.
+-            </p>
+-            <CtaLink
+-              href="/rent"
+-              variant="light"
+-              className="self-start"
+-              track={{ event: 'explore_rent_click', location: 'home-rent' }}
+-            >
+-              Plan your event
+-            </CtaLink>
++      <section id="corporate" aria-labelledby="home-corporate" className="bg-foreground text-background">
++        <div className={`${pageWidth} ${sectionSpace} grid gap-5 lg:grid-cols-2 lg:items-start lg:gap-x-14 lg:gap-y-5`}>
++          <div className="flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-start-1 lg:gap-5">
++            <p className="eyebrow on-dark">For brands &amp; businesses</p>
++            <h2 id="home-corporate" className={headingClass}>Corporate photo booths &amp; brand activations</h2>
++            <p className="max-w-xl text-base leading-relaxed text-background/80">Create interactive photo and video experiences for product launches, exhibitions, conferences, galas and employee events. Let the format reflect your brand and the way your audience engages.</p>
++          </div>
++          <MediaFrame image={images.galleryCorporate} sizes="(min-width: 1280px) 570px, (min-width: 1024px) 45vw, calc(100vw - 32px)" showTag className="aspect-[4/3] rounded-tr-[3rem] rounded-bl-xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:aspect-[4/5] lg:rounded-tr-[6rem]" />
++          <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-2">
++            <div id="brand-activations" className="divide-y divide-background/25 border-y border-background/25">
++              {corporateUses.map((item) => (
++                <article key={item.title} className="py-3 md:py-4">
++                  <h3 className={titleClass}>{item.title}</h3>
++                  <p className="mt-1 text-sm leading-relaxed text-background/75">{item.text}</p>
++                </article>
++              ))}
++            </div>
++            <EnquiryLink intent="rent" eventType="Corporate event or brand activation" context="Event type: Corporate event or brand activation" variant="light" location="home-corporate" arrow={false} className={`${buttonClass} w-full sm:w-fit`}>
++              <MessageCircle className="size-4 shrink-0" aria-hidden="true" /> {whatsapp ? 'Get corporate quote on WhatsApp' : 'Get corporate quote'}
++            </EnquiryLink>
++            <div className="flex flex-wrap gap-x-5 gap-y-1">
++              <Link className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4" href="/rent#corporate-events">Corporate rental guide</Link>
++              <Link className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4" href="/rent#brand-activations">Brand activation guide</Link>
++              <Link className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4" href="/blog/how-to-choose-a-photo-booth-for-corporate-events">Corporate planning guide</Link>
++            </div>
+           </div>
+-
+-          <ul className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+-            {occasions.map((occasion, index) => (
+-              <li key={occasion.id}>
+-                <Link
+-                  href={`/rent#${occasion.id}`}
+-                  className="group flex h-full flex-col border border-background/20 transition-colors hover:border-background/50"
+-                >
+-                  <MediaFrame
+-                    image={occasion.image}
+-                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 100vw"
+-                    className="aspect-25/24"
+-                    imgClassName="transition-transform duration-700 group-hover:scale-[1.04]"
+-                  />
+-                  <div className="flex flex-1 flex-col gap-5 p-6">
+-                    <span className="text-[10px] tracking-[0.2em] text-background/60">
+-                      {String(index + 1).padStart(2, '0')}
+-                    </span>
+-                    <h3 className="font-serif text-3xl">{occasion.name}</h3>
+-                    <div className="mt-auto flex items-end justify-between gap-4">
+-                      <p className="text-xs leading-relaxed text-background/75">
+-                        {occasion.text}
+-                      </p>
+-                      <ArrowBadge
+-                        tone="dark"
+-                        className="size-10 shrink-0 group-hover:bg-background group-hover:text-foreground"
+-                      />
+-                    </div>
+-                  </div>
+-                </Link>
+-              </li>
+-            ))}
+-          </ul>
+         </div>
+       </section>
+ 
+-      {/* Purchase */}
+-      <section
+-        id="purchase"
+-        className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:px-8 lg:grid-cols-12 lg:gap-16 lg:py-0"
+-      >
+-        <MediaFrame
+-          image={images.purchase}
+-          sizes="(min-width: 1024px) 50vw, 100vw"
+-          showTag
+-          className="aspect-4/5 rounded-tl-[6rem] lg:col-span-6 lg:aspect-auto lg:min-h-208 lg:rounded-tl-[9rem]"
+-        />
+-
+-        <div className="flex flex-col justify-center gap-8 lg:col-span-6 lg:py-24 lg:pl-8">
+-          <p className="eyebrow">Explore photo booths for sale</p>
+-          <h2 className="font-serif text-5xl leading-[1.05] text-balance md:text-7xl">
+-            Build your next opportunity with the{' '}
+-            <em className="text-olive">right equipment.</em>
+-          </h2>
+-          <p className="max-w-lg text-sm leading-loose text-muted-foreground">
+-            For photographers, event professionals, venues and entrepreneurs.
+-            Explore photo booth equipment, compare available configurations and
+-            enquire about the setup that fits your plans.
+-          </p>
+-
+-          <ol className="flex flex-col border-t border-border">
+-            {purchasePoints.map((point, index) => (
+-              <li
+-                key={point}
+-                className="flex items-center gap-6 border-b border-border py-5 text-sm"
+-              >
+-                <span className="text-[11px] text-muted-foreground">
+-                  {String(index + 1).padStart(2, '0')}
+-                </span>
+-                {point}
+-              </li>
+-            ))}
+-          </ol>
+-
+-          <CtaLink
+-            href="/purchase"
+-            className="mt-2 self-start"
+-            track={{
+-              event: 'explore_purchase_click',
+-              location: 'home-purchase',
+-            }}
+-          >
+-            Explore photo booths for sale
+-          </CtaLink>
++      <section id="weddings" aria-labelledby="home-weddings">
++        <div className={`${pageWidth} ${sectionSpace} grid gap-5 lg:grid-cols-2 lg:items-start lg:gap-x-14 lg:gap-y-5`}>
++          <div className="flex min-w-0 flex-col gap-3 lg:col-start-2 lg:row-start-1 lg:gap-5">
++            <p className="eyebrow">For weddings &amp; celebrations</p>
++            <h2 id="home-weddings" className={headingClass}>Luxury wedding photo booth experiences</h2>
++            <p className={bodyClass}>From intimate engagements to destination wedding receptions, choose an experience that complements your decor, function and guests. Discuss custom templates, printed keepsakes and photographic style with your event planner.</p>
++          </div>
++          <MediaFrame image={images.galleryWedding} sizes="(min-width: 1280px) 570px, (min-width: 1024px) 45vw, calc(100vw - 32px)" showTag className="aspect-[4/3] rounded-tl-[3rem] rounded-br-xl lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:aspect-[4/5] lg:rounded-tl-[6rem]" />
++          <div className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-2">
++            <dl className="divide-y divide-border border-y border-border">
++              {weddingFits.map(({ event, products: slugs }) => (
++                <div key={event} className="grid gap-1 py-3 text-sm sm:grid-cols-[9rem_1fr] sm:gap-3">
++                  <dt className="font-semibold">{event}</dt>
++                  <dd className="flex flex-wrap items-center gap-x-3 gap-y-1">
++                    {slugs.map((slug) => {
++                      const product = getProduct(slug)
++                      return product ? <Link key={slug} href={productPath(product.slug)} className={textLinkClass}>{product.name}</Link> : null
++                    })}
++                  </dd>
++                </div>
++              ))}
++            </dl>
++            <EnquiryLink intent="rent" eventType="Wedding or private celebration" context="Event type: Wedding or private celebration" location="home-weddings" arrow={false} className={`${buttonClass} w-full sm:w-fit`}>
++              <MessageCircle className="size-4 shrink-0" aria-hidden="true" /> {whatsapp ? 'Get wedding quote on WhatsApp' : 'Get wedding quote'}
++            </EnquiryLink>
++            <div className="flex flex-wrap gap-x-5 gap-y-1">
++              <Link href="/rent#weddings" className={textLinkClass}>Wedding rental guide</Link>
++              <Link href="/blog/best-photo-booth-ideas-for-luxury-weddings" className={textLinkClass}>Luxury wedding booth ideas</Link>
++            </div>
++          </div>
+         </div>
+       </section>
+ 
+-      {/* Gallery */}
+-      <section className="bg-secondary/60">
+-        <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 lg:py-28">
+-          <div className="mb-14 flex flex-col gap-6">
+-            <p className="eyebrow">Moments we design for</p>
+-            <h2 className="max-w-3xl font-serif text-5xl leading-[1.05] text-balance md:text-7xl">
+-              Made for the moments between the moments.
+-            </h2>
+-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+-              Explore visual concepts for wedding celebrations, private parties
+-              and corporate experiences. Replace illustrative assets with
+-              genuine event photography as your portfolio grows.
+-            </p>
++      <section id="pricing" aria-labelledby="home-pricing" className="border-y border-border bg-card">
++        <div className={`${pageWidth} ${sectionSpace} grid gap-5 lg:grid-cols-[1.1fr_.9fr] lg:items-start lg:gap-14`}>
++          <div className="flex flex-col gap-3">
++            <h2 id="home-pricing" className={headingClass}>Photo booth rental pricing</h2>
++            <p className={bodyClass}>Choose your booth format and event city to request a personalised quote. Pricing depends on duration, setup, branding, prints or digital outputs, staffing and logistics. Online rates are not published yet.</p>
++            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
++              <CtaLink href={pricingPath()} prefetch={false} arrow={false} className={buttonClass} track={{ event: 'pricing_click', location: 'home-pricing', intent: 'rent' }}>Choose booth &amp; city <ArrowUpRight className="size-4" aria-hidden="true" /></CtaLink>
++              <Link href="/blog/photo-booth-rental-cost-in-india" className={textLinkClass}>Read the rental cost guide</Link>
++            </div>
+           </div>
+-
+-          <div className="grid gap-4 md:grid-cols-[1.75fr_1fr_1.25fr] md:grid-rows-[16rem_16rem_auto]">
+-            <MediaFrame
+-              image={images.galleryWedding}
+-              sizes="(min-width: 768px) 45vw, 100vw"
+-              className="group aspect-4/3 rounded-bl-[5rem] md:row-span-2 md:aspect-auto"
+-              imgClassName="transition-transform duration-700 group-hover:scale-[1.03]"
+-            />
+-            <MediaFrame
+-              image={images.galleryGarden}
+-              sizes="(min-width: 768px) 25vw, 100vw"
+-              className="group aspect-3/4 md:row-span-2 md:aspect-auto"
+-              imgClassName="transition-transform duration-700 group-hover:scale-[1.03]"
+-            />
+-            <MediaFrame
+-              image={images.galleryCorporate}
+-              sizes="(min-width: 768px) 30vw, 100vw"
+-              className="group aspect-3/2 md:aspect-auto"
+-              imgClassName="transition-transform duration-700 group-hover:scale-[1.03]"
+-            />
+-            <MediaFrame
+-              image={images.galleryFamily}
+-              sizes="(min-width: 768px) 30vw, 100vw"
+-              className="group aspect-3/2 md:aspect-auto"
+-              imgClassName="transition-transform duration-700 group-hover:scale-[1.03]"
+-            />
+-            <blockquote className="flex flex-col gap-4 bg-olive-deep px-8 py-10 text-background md:px-10">
+-              <p className="font-serif text-3xl leading-snug text-pretty">
+-                “The best photographs happen when nobody is trying too hard.”
+-              </p>
+-              <footer className="text-[11px] uppercase tracking-[0.22em]">
+-                The Indian Booths way
+-              </footer>
+-            </blockquote>
++          <div className="flex flex-col gap-3 rounded-lg border border-border bg-background p-4 md:p-6">
++            <h3 className={titleClass}>What to confirm in your quote</h3>
++            <ul className="grid gap-2">
++              {['Booth format and event duration', 'Artwork, printing and digital delivery', 'Venue access, transport and setup', 'Staffing and agreed inclusions'].map((item) => <li key={item} className="flex items-start gap-2 text-sm leading-relaxed"><Check className="mt-0.5 size-4 shrink-0 text-olive-deep" aria-hidden="true" /> {item}</li>)}
++            </ul>
++            <p className="text-xs leading-relaxed text-muted-foreground">Inclusions depend on the configuration confirmed for your event.</p>
+           </div>
+-
+-          <IllustrationNote className="mt-8 max-w-2xl" />
+         </div>
+       </section>
+ 
+-      {/* Locations */}
+-      <section id="locations">
+-        <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 lg:py-28">
+-          <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
+-            <div className="flex flex-col gap-6 lg:col-span-8">
++      {photos.length > 0 && (
++        <section aria-labelledby="home-portfolio" className="bg-card">
++          <div className={`${pageWidth} ${sectionSpace}`}>
++            <h2 id="home-portfolio" className={headingClass}>Experiences, installations &amp; details</h2>
++            <ul className="mt-6 grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 lg:grid-cols-3 md:gap-5">
++              {photos.map((image) => <li key={image.src}><MediaFrame image={image} sizes="(min-width: 1280px) 390px, (min-width: 1024px) 30vw, (min-width: 375px) calc(50vw - 22px), calc(100vw - 32px)" className="aspect-[4/5] rounded-lg" /></li>)}
++            </ul>
++          </div>
++        </section>
++      )}
++
++      <section id="locations" aria-labelledby="home-locations">
++        <div className={`${pageWidth} ${sectionSpace}`}>
++          <div className="mb-6 grid gap-3 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-12">
++            <div className="flex flex-col gap-3">
+               <p className="eyebrow">Across India</p>
+-              <h2 className="font-serif text-5xl leading-[1.05] text-balance md:text-7xl">
+-                Explore photo booths <em className="text-olive">by city.</em>
+-              </h2>
++              <h2 id="home-locations" className={headingClass}>Explore photo booth rentals by city</h2>
+             </div>
+-            <p className="text-sm leading-relaxed text-muted-foreground lg:col-span-4">
+-              Explore our listed service locations. Availability, travel
+-              arrangements and event coverage are confirmed for each enquiry.
+-            </p>
++            <p className={bodyClass}>Based in Delhi NCR, we take enquiries across our listed service locations and destination event markets. Availability and travel arrangements are confirmed for your event date and venue.</p>
+           </div>
+-
+-          <ul className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
++          <ul className="grid grid-cols-1 gap-2 min-[375px]:grid-cols-2 lg:grid-cols-3 md:gap-3">
+             {mainCities.map((city) => (
+-              <li key={city.slug} className="border-b border-r border-border">
+-                <Link
+-                  href={cityPath(city.slug)}
+-                  className="group flex items-center justify-between gap-6 px-7 py-8 transition-colors hover:bg-secondary/60"
+-                >
+-                  <span className="flex flex-col gap-2">
+-                    <span className="font-serif text-3xl">{city.name}</span>
+-                    <span className="text-xs text-muted-foreground">
+-                      {city.blurb}
+-                    </span>
++              <li key={city.slug} className="min-w-0">
++                <Link href={cityPath(city.slug)} prefetch={false} className="group flex h-full min-h-14 items-center justify-between gap-2 rounded-lg border border-border bg-card p-3 transition-colors hover:border-olive-deep md:p-5" data-track="city_card_click" data-track-location="home-locations" data-track-city={city.slug}>
++                  <span className="flex min-w-0 flex-col gap-1">
++                    <span className="font-sans text-base font-semibold leading-snug md:text-xl">{city.name}</span>
++                    <span className="text-xs leading-relaxed text-muted-foreground md:text-sm">{city.blurb}</span>
+                   </span>
+-                  <ArrowRight
+-                    className="size-5 shrink-0 transition-transform group-hover:translate-x-1"
+-                    strokeWidth={1.25}
+-                    aria-hidden="true"
+-                  />
++                  <ArrowUpRight className="size-4 shrink-0 text-olive-deep" aria-hidden="true" />
+                 </Link>
+               </li>
+             ))}
+           </ul>
+-
+-          <div className="mt-10 flex flex-col gap-6">
+-            <ul className="flex flex-wrap gap-x-6 text-sm text-muted-foreground">
+-              {otherCities.map((city) => (
+-                <li key={city.slug}>
+-                  <Link
+-                    href={cityPath(city.slug)}
+-                    className="inline-flex min-h-8 items-center underline-offset-4 hover:text-foreground hover:underline"
+-                  >
+-                    {city.name}
+-                  </Link>
+-                </li>
+-              ))}
++          {otherCities.length > 0 && (
++            <ul className="mt-4 flex flex-wrap gap-2">
++              {otherCities.map((city) => <li key={city.slug}><Link href={cityPath(city.slug)} prefetch={false} className="inline-flex min-h-11 items-center rounded-full border border-border px-3 text-sm transition-colors hover:border-olive-deep" data-track="city_card_click" data-track-location="home-locations" data-track-city={city.slug}>{city.name}</Link></li>)}
+             </ul>
+-            <TextLink href="/locations">Explore all {cities.length} locations</TextLink>
+-          </div>
++          )}
++          <Link href="/locations" className={`${textLinkClass} mt-3`}>Explore all locations</Link>
+         </div>
+       </section>
+ 
+-      {/* Why Indian Booths */}
+-      <section className="bg-secondary/60">
+-        <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:px-8 lg:grid-cols-12 lg:py-28">
+-          <div className="flex flex-col gap-6 lg:col-span-5">
++      <section aria-labelledby="home-approach" className="bg-olive-soft">
++        <div className={`${pageWidth} ${sectionSpace} grid gap-6 lg:grid-cols-[1fr_1.45fr] lg:gap-14`}>
++          <div className="flex flex-col gap-3">
+             <p className="eyebrow">The Indian Booths approach</p>
+-            <h2 className="font-serif text-5xl leading-[1.05] text-balance md:text-6xl">
+-              Considered, from first look to{' '}
+-              <em className="text-olive">final frame.</em>
+-            </h2>
++            <h2 id="home-approach" className={headingClass}>Designed around your event</h2>
++            <p className="text-base leading-relaxed text-foreground/80">From intimate celebrations to large-scale brand engagement, choose an experience for your audience and setting, with attention to the creative and operational details.</p>
++            <Link href="/about" className={textLinkClass}>Meet Indian Booths</Link>
+           </div>
++          <div className="grid gap-2 sm:grid-cols-2 md:gap-3">
++            {principles.map((item) => (
++              <article key={item.title} className="flex flex-col gap-2 rounded-lg border border-foreground/15 bg-background/75 p-4 md:p-6">
++                <h3 className={titleClass}>{item.title}</h3>
++                <p className="text-sm leading-relaxed text-muted-foreground">{item.text}</p>
++              </article>
++            ))}
++          </div>
++        </div>
++      </section>
+ 
+-          <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:col-span-7">
+-            <li className="flex flex-col gap-3 border-t border-foreground/15 pt-6">
+-              <h3 className="font-serif text-2xl md:text-3xl">
+-                {products.length} booth formats to explore
+-              </h3>
+-              <p className="text-sm leading-relaxed text-muted-foreground">
+-                Compare different photo booth experiences and find a format
+-                suited to your event or business.
+-              </p>
+-            </li>
+-            <li className="flex flex-col gap-3 border-t border-foreground/15 pt-6">
+-              <h3 className="font-serif text-2xl md:text-3xl">
+-                Rental and purchase options
+-              </h3>
+-              <p className="text-sm leading-relaxed text-muted-foreground">
+-                Explore a booth for a single occasion or equipment for a
+-                longer-term business opportunity.
+-              </p>
+-            </li>
+-            <li className="flex flex-col gap-3 border-t border-foreground/15 pt-6">
+-              <h3 className="font-serif text-2xl md:text-3xl">
+-                Experiences for events and brands
+-              </h3>
+-              <p className="text-sm leading-relaxed text-muted-foreground">
+-                Discover photo-led experiences for weddings, celebrations,
+-                exhibitions and corporate activations.
+-              </p>
+-            </li>
+-            <li className="flex flex-col gap-3 border-t border-foreground/15 pt-6">
+-              <h3 className="font-serif text-2xl md:text-3xl">
+-                {cities.length} listed locations
+-              </h3>
+-              <p className="text-sm leading-relaxed text-muted-foreground">
+-                Explore our city pages and enquire about availability and
+-                arrangements for your event.
+-              </p>
+-            </li>
+-            <li className="flex flex-col gap-3 border-t border-foreground/15 pt-6">
+-              <h3 className="font-serif text-2xl md:text-3xl">
+-                A straightforward enquiry
+-              </h3>
+-              <p className="text-sm leading-relaxed text-muted-foreground">
+-                Share your event or equipment requirements to start a
+-                conversation about the right setup.
+-              </p>
+-            </li>
+-            <li className="flex flex-col gap-3 border-t border-foreground/15 pt-6">
+-              <h3 className="font-serif text-2xl md:text-3xl">
+-                For people and businesses
+-              </h3>
+-              <p className="text-sm leading-relaxed text-muted-foreground">
+-                Find relevant options for couples, planners, venues,
+-                photographers and entrepreneurs.
+-              </p>
+-            </li>
+-          </ul>
++      {/* Equipment remains a separate journey, subordinate to event rental. */}
++      <section id="purchase" aria-labelledby="home-purchase" className="border-b border-border">
++        <div className={`${pageWidth} py-6 md:py-12`}>
++          <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 md:p-7 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
++            <div className="flex max-w-2xl min-w-0 flex-col gap-2">
++              <h2 id="home-purchase" className="font-sans text-xl font-semibold leading-snug md:font-serif md:text-3xl md:font-normal">Explore photo booths for sale</h2>
++              <p className="text-sm leading-relaxed text-muted-foreground">For photographers, event professionals, venues and entrepreneurs. Compare equipment, proposed configurations and optional upgrades for your business, and discuss the right setup before buying.</p>
++            </div>
++            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 lg:max-w-sm lg:justify-end">
++              <CtaLink href="/purchase" variant="purchase" arrow={false} className={buttonClass} track={{ event: 'explore_purchase_click', location: 'home-purchase', intent: 'purchase' }}>Explore purchase options</CtaLink>
++              <EnquiryLink as="text" intent="purchase" location="home-purchase" className="min-h-11 gap-2 border-b-0 pb-0 text-sm font-semibold normal-case tracking-normal underline underline-offset-4">Enquire to buy</EnquiryLink>
++              <Link href="/blog/how-to-start-a-photo-booth-business-in-india" className={textLinkClass}>Guide to starting a booth business</Link>
++            </div>
++          </div>
+         </div>
+       </section>
+ 
+-      {/* FAQ and final CTA */}
+-      <Faq items={homeFaqs} title="Photo booth questions, answered" />
+-      <FinalCta />
++      <Faq items={homeFaqs} title="Photo booth questions, answered" tone="band" compact />
++
++      <section aria-labelledby="home-quote" className="bg-foreground text-background">
++        <div className={`${pageWidth} ${sectionSpace} grid items-center gap-5 lg:grid-cols-[1.15fr_.85fr] lg:gap-16`}>
++          <div className="flex flex-col gap-3">
++            <h2 id="home-quote" className={headingClass}>Plan your next experience.</h2>
++            <p className="max-w-xl text-base leading-relaxed text-background/80">Share your event date, city and preferred booth. We’ll discuss your requirements, availability and a personalised quote.</p>
++          </div>
++          <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap lg:justify-end">
++            <EnquiryLink intent="rent" variant="light" location="home-final" arrow={false} className={buttonClass}><MessageCircle className="size-4 shrink-0" aria-hidden="true" /> {quoteLabel}</EnquiryLink>
++            <CtaLink href={pricingPath()} prefetch={false} variant="outline-light" arrow={false} className={buttonClass} track={{ event: 'pricing_click', location: 'home-final', intent: 'rent' }}>Check pricing</CtaLink>
++          </div>
++        </div>
++      </section>
++      <HomeMobileActions />
+     </>
+   )
+ }
+diff --git a/components/site/city-mobile-actions.tsx b/components/site/city-mobile-actions.tsx
+index 000b5284b7d3db35b4512ece1607e2ce8a778a40..baabae0400d8a0b7e5f91ca03b17b6e02956d658 100644
+--- a/components/site/city-mobile-actions.tsx
++++ b/components/site/city-mobile-actions.tsx
+@@ -3,38 +3,51 @@ import { CtaLink } from './cta'
+ import { resolveEnquiry } from './enquiry-link'
+ import { pricingPath } from '@/lib/pricing'
+ 
+-/** Contextual, server-rendered mobile conversion bar. No client state or extra requests. */
+-export function CityMobileActions({ city }: { city: { slug: string; name: string } }) {
++/** Homepage and city pages opt in to a contextual server-rendered conversion
++ * bar. No additional client state, third-party widgets or requests. */
++function MobileActions({ city }: { city?: { slug: string; name: string } }) {
+   const quote = resolveEnquiry({ intent: 'rent', city })
++  const location = city ? `city-mobile-bar:${city.slug}` : 'home-mobile-bar'
+   const buttonClass = 'min-h-12 min-w-0 gap-2 rounded-lg px-2 text-sm font-semibold normal-case leading-tight tracking-normal'
+   return (
+     <aside
+-      aria-label={`Quick actions for photo booth rental in ${city.name}`}
+-      data-city-mobile-actions=""
++      aria-label={city ? `Quick actions for photo booth rental in ${city.name}` : 'Quick actions for photo booth rental'}
++      data-mobile-actions=""
++      data-city-mobile-actions={city ? '' : undefined}
++      data-home-mobile-actions={city ? undefined : ''}
+       className="city-mobile-actions fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background md:hidden"
+     >
+       <div className="mx-auto grid max-w-xl grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2">
+         <CtaLink
+-          href={pricingPath({ city: city.slug })}
++          href={pricingPath({ city: city?.slug })}
++          prefetch={false}
+           variant="outline"
+           arrow={false}
+           className={buttonClass}
+-          track={{ event: 'pricing_click', location: `city-mobile-bar:${city.slug}`, city: city.slug, intent: 'rent' }}
++          track={{ event: 'pricing_click', location, city: city?.slug, intent: 'rent' }}
+         >
+           <IndianRupee className="size-4 shrink-0" aria-hidden="true" />
+-          Pricing<span className="sr-only"> in {city.name}</span>
++          Pricing{city && <span className="sr-only"> in {city.name}</span>}
+         </CtaLink>
+         <CtaLink
+           href={quote.href}
+           external={quote.external}
+           arrow={false}
+           className={buttonClass}
+-          track={{ event: quote.event, location: `city-mobile-bar:${city.slug}`, city: city.slug, intent: 'rent', channel: quote.external ? 'whatsapp' : 'form' }}
++          track={{ event: quote.event, location, city: city?.slug, intent: 'rent', channel: quote.external ? 'whatsapp' : 'form' }}
+         >
+           <MessageCircle className="size-4 shrink-0" aria-hidden="true" />
+-          {quote.external ? 'WhatsApp quote' : 'Get a quote'}<span className="sr-only"> for {city.name}</span>
++          {quote.external ? 'WhatsApp quote' : 'Get a quote'}{city && <span className="sr-only"> for {city.name}</span>}
+         </CtaLink>
+       </div>
+     </aside>
+   )
+ }
++
++export function CityMobileActions({ city }: { city: { slug: string; name: string } }) {
++  return <MobileActions city={city} />
++}
++
++export function HomeMobileActions() {
++  return <MobileActions />
++}
+diff --git a/components/site/cta.tsx b/components/site/cta.tsx
+index 9086d0982abceeb83f0244773369fece693fe2de..5c77b4e3e9011ac0344e0785bb895c5260743f85 100644
+--- a/components/site/cta.tsx
++++ b/components/site/cta.tsx
+@@ -26,6 +26,7 @@ export function CtaLink({
+   className,
+   track,
+   external = false,
++  prefetch,
+ }: {
+   href: string
+   children: React.ReactNode
+@@ -36,10 +37,12 @@ export function CtaLink({
+   track?: TrackProps
+   /** Opens in a new tab (used for WhatsApp links). */
+   external?: boolean
++  /** Disable automatic prefetch for conversion-only URLs where useful. */
++  prefetch?: boolean
+ }) {
+   const showArrow = arrow ?? variant !== 'outline'
+   const Tag = external ? 'a' : Link
+-  const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
++  const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : { prefetch }
+   return (
+     <Tag
+       href={href}
+diff --git a/components/site/footer.tsx b/components/site/footer.tsx
+index b8812418ba5195203f853f45d16037326df4e63e..83c46019e067311d8159611f5b8084399f23c88b 100644
+--- a/components/site/footer.tsx
++++ b/components/site/footer.tsx
+@@ -7,19 +7,36 @@ import { footerLinks } from '@/data/navigation'
+ import { getContactEmail, getSocialLinks, getTelUrl, getWhatsAppUrl, siteConfig } from '@/lib/site-config'
+ import { buildEnquiryMessage } from '@/lib/whatsapp'
+ 
+-function FooterList({ title, links }: { title: string; links: { href: string; label: string }[] }) {
++function FooterList({ title, links, collapsible = false }: { title: string; links: { href: string; label: string }[]; collapsible?: boolean }) {
++  const list = (
++    <ul className="flex flex-col text-sm">
++      {links.map((l) => (
++        <li key={l.href}>
++          <Link href={l.href} prefetch={false} className="inline-flex min-h-11 items-center text-foreground/80 underline-offset-4 hover:text-foreground hover:underline md:min-h-8">
++            {l.label}
++          </Link>
++        </li>
++      ))}
++    </ul>
++  )
++
++  // Native disclosures avoid JS and preserve a single server-rendered link list.
++  if (collapsible) {
++    return (
++      <details className="group rounded-md border border-border px-3 md:px-4">
++        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 font-sans text-sm font-semibold marker:content-none [&::-webkit-details-marker]:hidden">
++          {title}
++          <span aria-hidden="true" className="text-lg text-olive-deep transition-transform group-open:rotate-45">+</span>
++        </summary>
++        <div className="border-t border-border pb-2 pt-1">{list}</div>
++      </details>
++    )
++  }
++
+   return (
+-    <div className="flex flex-col gap-4">
+-      <h2 className="eyebrow">{title}</h2>
+-      <ul className="flex flex-col text-sm">
+-        {links.map((l) => (
+-          <li key={l.href}>
+-            <Link href={l.href} className="inline-flex min-h-8 items-center text-foreground/80 underline-offset-4 hover:text-foreground hover:underline">
+-              {l.label}
+-            </Link>
+-          </li>
+-        ))}
+-      </ul>
++    <div className="flex flex-col gap-1 md:gap-4">
++      <h2 className="font-sans text-sm font-semibold text-olive-deep md:uppercase md:tracking-[0.14em]">{title}</h2>
++      {list}
+     </div>
+   )
+ }
+@@ -31,9 +48,9 @@ export function Footer() {
+   const socials = getSocialLinks()
+ 
+   return (
+-    <footer className="mt-24 border-t border-border bg-card">
+-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 lg:grid-cols-12">
+-        <div className="flex flex-col gap-6 lg:col-span-4">
++    <footer className="mt-10 border-t border-border bg-card md:mt-24">
++      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-5 md:gap-12 md:px-8 md:py-16 lg:grid-cols-12">
++        <div className="flex min-w-0 flex-col gap-3 md:gap-6 lg:col-span-4">
+           <Logo />
+           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+             Photo booth experiences, rentals and equipment across India. Based in {siteConfig.baseLocation}.
+@@ -41,28 +58,28 @@ export function Footer() {
+           <ul className="flex flex-col text-sm">
+             {whatsapp && (
+               <li>
+-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center underline-offset-4 hover:underline" data-track="whatsapp_click" data-track-location="footer">
++                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center md:min-h-8 underline-offset-4 hover:underline" data-track="whatsapp_click" data-track-location="footer">
+                   WhatsApp us
+                 </a>
+               </li>
+             )}
+             {tel && (
+               <li>
+-                <a href={tel} className="inline-flex min-h-8 items-center underline-offset-4 hover:underline" data-track="phone_click" data-track-location="footer">
++                <a href={tel} className="inline-flex min-h-11 items-center md:min-h-8 underline-offset-4 hover:underline" data-track="phone_click" data-track-location="footer">
+                   Call us
+                 </a>
+               </li>
+             )}
+             {email && (
+               <li>
+-                <a href={`mailto:${email}`} className="inline-flex min-h-8 items-center underline-offset-4 hover:underline" data-track="email_click" data-track-location="footer">
++                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center md:min-h-8 underline-offset-4 hover:underline" data-track="email_click" data-track-location="footer">
+                   {email}
+                 </a>
+               </li>
+             )}
+             {!whatsapp && !tel && !email && (
+               <li>
+-                <Link href="/contact" className="inline-flex min-h-8 items-center underline-offset-4 hover:underline">
++                <Link href="/contact" className="inline-flex min-h-11 items-center md:min-h-8 underline-offset-4 hover:underline">
+                   Send an enquiry
+                 </Link>
+               </li>
+@@ -72,7 +89,7 @@ export function Footer() {
+             <ul className="flex flex-wrap gap-x-5 text-sm">
+               {socials.map((s) => (
+                 <li key={s.name}>
+-                  <a href={s.url} target="_blank" rel="noopener noreferrer me" className="inline-flex min-h-8 items-center text-olive-deep underline-offset-4 hover:underline" aria-label={`${siteConfig.name} on ${s.name}`}>
++                  <a href={s.url} target="_blank" rel="noopener noreferrer me" className="inline-flex min-h-11 items-center md:min-h-8 text-olive-deep underline-offset-4 hover:underline" aria-label={`${siteConfig.name} on ${s.name}`}>
+                     {s.name}
+                   </a>
+                 </li>
+@@ -81,15 +98,15 @@ export function Footer() {
+           )}
+         </div>
+ 
+-        <div className="grid gap-10 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
++        <div className="grid grid-cols-1 items-start gap-3 min-[375px]:grid-cols-2 md:gap-6 lg:col-span-8 lg:grid-cols-4">
+           <FooterList title="Explore" links={footerLinks.explore} />
+-          <FooterList title="Photo booths" links={products.map((p) => ({ href: productPath(p.slug), label: p.name }))} />
+-          <FooterList title="Locations" links={cities.map((c) => ({ href: cityPath(c.slug), label: c.name }))} />
+           <FooterList title="Company" links={footerLinks.company} />
++          <FooterList title="Photo booths" collapsible links={products.map((p) => ({ href: productPath(p.slug), label: p.name }))} />
++          <FooterList title="Locations" collapsible links={cities.map((c) => ({ href: cityPath(c.slug), label: c.name }))} />
+         </div>
+       </div>
+       <div className="border-t border-border">
+-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 md:px-8">
++        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 sm:px-5 md:px-8 md:py-6">
+           <IllustrationNote />
+           <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
+         </div>
+diff --git a/components/site/header.tsx b/components/site/header.tsx
+index 4a07a53cb85d1af6f5c92c9b49c43a215655ae96..2cb3ffe69f30f24ff457db417aa7078cf301970e 100644
+--- a/components/site/header.tsx
++++ b/components/site/header.tsx
+@@ -15,7 +15,7 @@ function ProductsPanel() {
+         <p className="eyebrow">Photo booths</p>
+ 
+         <p className="text-sm leading-relaxed text-muted-foreground">
+-          {products.length} formats, each available to rent or buy.
++          Explore photo booth experiences available to rent or buy.
+         </p>
+ 
+         <Link
+@@ -55,7 +55,7 @@ function LocationsPanel() {
+         <p className="eyebrow">Locations</p>
+ 
+         <p className="text-sm leading-relaxed text-muted-foreground">
+-          {cities.length} cities across India.
++          Explore our service locations across India.
+         </p>
+ 
+         <Link
+@@ -153,7 +153,10 @@ function MobileLinks() {
+         )
+       })}
+ 
+-      <div className="mt-8 flex flex-col gap-3 pb-6">
++      <div className="mt-6 flex flex-col gap-3 pb-6">
++        <Link href="/pricing" prefetch={false} className="inline-flex min-h-11 items-center justify-center rounded-md border border-border px-4 text-sm font-semibold text-foreground" data-track="pricing_click" data-track-location="mobile-menu" data-track-intent="rent">
++          Check pricing
++        </Link>
+         <EnquiryLink
+           intent="rent"
+           location="mobile-menu"
+diff --git a/components/site/media-frame.tsx b/components/site/media-frame.tsx
+index d5a572f7487dba35d58e247bcea6d56016bdc285..c0be35ff701c8ddbfa46fd16881aa4ced76a9720 100644
+--- a/components/site/media-frame.tsx
++++ b/components/site/media-frame.tsx
+@@ -50,7 +50,7 @@ export function MediaFrame({
+ export function IllustrationNote({ className }: { className?: string }) {
+   return (
+     <p className={cn('text-xs leading-relaxed text-muted-foreground', className)}>
+-      Images on this site are illustrations created for design purposes. They are not photographs of real events, and we will replace them with real photography.
++      Illustrations on this site are concept visuals, not photographs of real events.
+     </p>
+   )
+ }
+diff --git a/components/site/mobile-menu-client.tsx b/components/site/mobile-menu-client.tsx
+index 6d5012023d05d0e64e0e6ff8f6de7b64756c8f57..a07c1fa12a4076fedc8498af1c1fab528f8c5d1b 100644
+--- a/components/site/mobile-menu-client.tsx
++++ b/components/site/mobile-menu-client.tsx
+@@ -24,8 +24,31 @@ export function MobileMenuShell({
+ 
+     function onKeyDown(e: KeyboardEvent) {
+       if (e.key === 'Escape') {
++        e.preventDefault()
+         setOpen(false)
+         buttonRef.current?.focus()
++        return
++      }
++
++      if (e.key !== 'Tab') return
++      const visibleLinks = Array.from(
++        panelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary') ?? [],
++      ).filter((item) => item.getClientRects().length > 0 && !item.closest('[inert]'))
++
++      const focusable = [buttonRef.current, ...visibleLinks].filter(
++        (item): item is HTMLElement => Boolean(item),
++      )
++      const first = focusable[0]
++      const last = focusable[focusable.length - 1]
++      if (!first || !last) return
++
++      const active = document.activeElement
++      if (e.shiftKey && (active === first || !focusable.includes(active as HTMLElement))) {
++        e.preventDefault()
++        last.focus()
++      } else if (!e.shiftKey && (active === last || !focusable.includes(active as HTMLElement))) {
++        e.preventDefault()
++        first.focus()
+       }
+     }
+ 
+diff --git a/data/faqs.ts b/data/faqs.ts
+index 2475c06002e55cea52b860567d49111a4504fd9d..c4515da018092dbcd854e6d49f97e956112c6236 100644
+--- a/data/faqs.ts
++++ b/data/faqs.ts
+@@ -1,12 +1,13 @@
+ import type { Faq } from '@/types/product'
+ 
+ export const homeFaqs: Faq[] = [
+-  { q: 'What is Indian Booths?', a: 'Indian Booths is a photo booth discovery, rental and equipment platform for India. You can explore nine photo booth formats, enquire about renting one for an event, or ask about buying a booth.' },
+-  { q: 'Which photo booth formats do you offer?', a: 'Nine formats: magazine, vintage, instant, mirror, strip, magnet, 360, AI and DSLR photo booths. Each has its own page with how it works and proposed specifications.' },
+-  { q: 'Can I both rent and buy?', a: 'Yes. Every format is available through both journeys. Rental suits events; purchase suits entrepreneurs, photographers and event companies.' },
+-  { q: 'Which cities do you serve?', a: 'We take enquiries across 15 cities including Delhi, Noida, Gurugram, Mumbai, Bengaluru, Hyderabad, Pune, Jaipur and more. See the locations page for the full list.' },
+-  { q: 'How do I enquire?', a: 'Use the enquiry form on the contact page. It prepares a message you send to us on WhatsApp with your event or purchase details.' },
+-  { q: 'Do you publish prices?', a: 'Not on the website. Pricing depends on the format, date, duration, customisation and location, so we quote each enquiry individually.' },
++  { q: 'What is Indian Booths?', a: 'Indian Booths offers premium photo booth rentals and equipment across India, with interactive experiences for corporate events, brand activations, luxury weddings and private celebrations.' },
++  { q: 'Which photo booth formats do you offer?', a: 'Explore formats including magazine, vintage, instant, mirror, strip, magnet, 360, AI and DSLR photo booths. Each experience has its own page explaining how it works and its proposed specifications. See our complete catalogue for the latest options.' },
++  { q: 'Can I both rent and buy?', a: 'Yes. Rental is intended for events; purchase suits entrepreneurs, photographers and event companies. Configuration and availability are confirmed during your enquiry.' },
++  { q: 'Which cities do you serve?', a: 'We are based in Delhi NCR and take enquiries across our listed service locations, including Delhi, Noida, Gurugram, Faridabad, Mumbai, Jaipur, Udaipur, Pune, Bengaluru and Hyderabad. See the locations page for the current coverage and confirm your event date and venue with us.' },
++  { q: 'How do I enquire?', a: 'Use the WhatsApp quote button and share your preferred booth, city, event date, venue and guest requirements. You do not need to fill in an enquiry form to request a personalised quote.' },
++  { q: 'How much does photo booth rental cost in India?', a: 'Pricing depends on the format, date, duration, branding, deliverables and event location. Use Check pricing to select a booth and city, then request a personalised quote on WhatsApp. Online rates are not published yet.' },
++  { q: 'Can a photo booth be customised for a corporate event or wedding?', a: 'Discuss your brand guidelines, logo, colours, photo templates, booth presentation and output requirements with us. Customisation options are confirmed based on the chosen format and agreed configuration.' },
+ ]
+ 
+ export const rentFaqs: Faq[] = [
+diff --git a/data/navigation.ts b/data/navigation.ts
+index 6534b7e89309f29b18abf19ad3cb4bcaf20b91ab..1653d1b9b8611731079ee15a84bba23571f33da2 100644
+--- a/data/navigation.ts
++++ b/data/navigation.ts
+@@ -13,6 +13,7 @@ export const footerLinks = {
+   explore: [
+     { href: '/products', label: 'All photo booths' },
+     { href: '/rent', label: 'Rent a photo booth' },
++    { href: '/pricing', label: 'Rental pricing' },
+     { href: '/purchase', label: 'Buy a photo booth' },
+     { href: '/locations', label: 'Locations' },
+     { href: '/blog', label: 'Blog' },
+diff --git a/lib/site-config.ts b/lib/site-config.ts
+index 67561fbd5c30ea57fd9a3d52f7d7f0a471169374..93a4975a1eb4b9c0d4f3c47f5780e12678f7280e 100644
+--- a/lib/site-config.ts
++++ b/lib/site-config.ts
+@@ -2,16 +2,16 @@
+  * Central site configuration.
+  *
+  * Contact details, social URLs and analytics IDs are read from environment
+- * variables so they can be replaced without touching components. Until they
+- * are supplied, the helpers below return `null` and the UI hides or disables
+- * the related feature instead of rendering a broken link.
++ * variables so they can be replaced without touching components. Use the
++ * owner's confirmed business number when no deployment value is supplied;
++ * invalid explicit contact values are not used to generate links.
+  */
+ 
+-const PLACEHOLDER_PHONE = '9548558853'
+-const PLACEHOLDER_EMAIL = 'indianbooths@gmail.com'
++const DEFAULT_WHATSAPP_NUMBER = '919548558853'
++const DEFAULT_CONTACT_EMAIL = 'indianbooths@gmail.com'
+ 
+-const rawWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? PLACEHOLDER_PHONE
+-const rawEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? PLACEHOLDER_EMAIL
++const rawWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || DEFAULT_WHATSAPP_NUMBER
++const rawEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || DEFAULT_CONTACT_EMAIL
+ 
+ export const siteConfig = {
+   name: 'Indian Booths',
+@@ -20,10 +20,10 @@ export const siteConfig = {
+   language: 'en-IN',
+   tagline: 'Photo booth experiences, rentals and equipment across India',
+   description:
+-    'Indian Booths is a photo booth discovery, rental and equipment platform for India. Explore nine photo booth formats for weddings, corporate events and celebrations, or enquire about buying a booth.',
++    'Indian Booths offers premium photo booth rentals and equipment across India, with experiences for corporate events, brand activations, luxury weddings and celebrations.',
+   baseLocation: 'Delhi NCR',
+   contact: {
+-    whatsappNumber: rawWhatsApp,
++    whatsappNumber: normalizeWhatsAppNumber(rawWhatsApp),
+     email: rawEmail,
+   },
+   social: {
+@@ -59,14 +59,30 @@ export const siteConfig = {
+   },
+ } as const
+ 
+-/** Digits-only WhatsApp number, or `null` while it is still a placeholder. */
++/** Normalize Indian mobile inputs while respecting explicitly international numbers.
++ * Basic E.164 syntax only; this does not check whether a number has WhatsApp. */
++function normalizeWhatsAppNumber(value: string): string | null {
++  const trimmed = value.trim()
++  if (!/^\+?[\d\s().-]+$/.test(trimmed)) return null
++
++  let digits = trimmed.replace(/[^\d]/g, '')
++  const international = trimmed.startsWith('+') || digits.startsWith('00')
++  if (digits.startsWith('00')) digits = digits.slice(2)
++
++  if (!international) {
++    if (/^0[6-9]\d{9}$/.test(digits)) digits = digits.slice(1)
++    if (/^[6-9]\d{9}$/.test(digits)) digits = `91${digits}`
++  }
++  // India uses country code 91 and a ten-digit national number here.
++  if (digits.startsWith('91') && digits.length !== 12) return null
++  return /^[1-9]\d{7,14}$/.test(digits) ? digits : null
++}
++
+ export function getWhatsAppNumber(): string | null {
+-  const digits = rawWhatsApp.replace(/[^\d]/g, '')
+-  // E.164 allows up to 15 digits; anything shorter than 8 is not a usable number.
+-  return digits.length >= 8 && digits.length <= 15 ? digits : null
++  return siteConfig.contact.whatsappNumber
+ }
+ 
+-/** A working wa.me link, or `null` while the number is a placeholder. */
++/** A working wa.me link, or `null` when the number is invalid. */
+ export function getWhatsAppUrl(message?: string): string | null {
+   const number = getWhatsAppNumber()
+   if (!number) return null
+diff --git a/lib/structured-data.ts b/lib/structured-data.ts
+index 563ecef706907230ef4020b1df5ac02d18106baa..e375107508bc0740ca3872167d20ee6d70078b53 100644
+--- a/lib/structured-data.ts
++++ b/lib/structured-data.ts
+@@ -2,7 +2,7 @@ import type { BlogPost } from '@/types/blog'
+ import type { City } from '@/types/city'
+ import type { Product } from '@/types/product'
+ import { cityPath } from '@/data/cities'
+-import { absoluteUrl, getContactEmail, getSocialLinks, siteConfig } from './site-config'
++import { absoluteUrl, getContactEmail, getSocialLinks, getTelUrl, siteConfig } from './site-config'
+ 
+ export type JsonLdObject = Record<string, unknown>
+ 
+@@ -14,6 +14,7 @@ function imageUrl(src: string): string {
+ export function organizationSchema(): JsonLdObject {
+   const email = getContactEmail()
+   const sameAs = getSocialLinks().map((s) => s.url)
++  const telephone = getTelUrl()?.replace(/^tel:/, '')
+   return {
+     '@context': 'https://schema.org',
+     '@type': 'Organization',
+@@ -23,6 +24,7 @@ export function organizationSchema(): JsonLdObject {
+     logo: absoluteUrl(siteConfig.assets.logo),
+     description: siteConfig.description,
+     ...(email ? { email } : {}),
++    ...(telephone ? { telephone } : {}),
+     ...(sameAs.length ? { sameAs } : {}),
+   }
+ }
+@@ -81,6 +83,21 @@ export function articleSchema(post: BlogPost): JsonLdObject {
+ 
+ const SERVICE_TYPE = 'Photo booth rental and sales'
+ 
++/** Describe the homepage service without inventing prices, ratings or offices. */
++export function homeServiceSchema(): JsonLdObject {
++  return {
++    '@context': 'https://schema.org',
++    '@type': 'Service',
++    '@id': `${siteConfig.url}/#service`,
++    name: 'Indian Booths photo booth rentals and equipment',
++    description: siteConfig.description,
++    serviceType: SERVICE_TYPE,
++    url: siteConfig.url,
++    areaServed: { '@type': 'Country', name: 'India' },
++    provider: { '@id': `${siteConfig.url}/#organization` },
++  }
++}
++
+ /** Service for a product page. Describes the offering without claiming prices, ratings or availability. */
+ export function productServiceSchema(product: Product): JsonLdObject {
+   const url = absoluteUrl(`/${product.slug}`)

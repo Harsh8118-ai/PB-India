@@ -15,7 +15,7 @@ function ProductsPanel() {
         <p className="eyebrow">Photo booths</p>
 
         <p className="text-sm leading-relaxed text-muted-foreground">
-          {products.length} formats, each available to rent or buy.
+          Explore photo booth experiences available to rent or buy.
         </p>
 
         <Link
@@ -55,7 +55,7 @@ function LocationsPanel() {
         <p className="eyebrow">Locations</p>
 
         <p className="text-sm leading-relaxed text-muted-foreground">
-          {cities.length} cities across India.
+          Explore our service locations across India.
         </p>
 
         <Link
@@ -153,7 +153,10 @@ function MobileLinks() {
         )
       })}
 
-      <div className="mt-8 flex flex-col gap-3 pb-6">
+      <div className="mt-6 flex flex-col gap-3 pb-6">
+        <Link href="/pricing" prefetch={false} className="inline-flex min-h-11 items-center justify-center rounded-md border border-border px-4 text-sm font-semibold text-foreground" data-track="pricing_click" data-track-location="mobile-menu" data-track-intent="rent">
+          Check pricing
+        </Link>
         <EnquiryLink
           intent="rent"
           location="mobile-menu"

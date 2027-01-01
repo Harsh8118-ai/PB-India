@@ -26,6 +26,7 @@ export function CtaLink({
   className,
   track,
   external = false,
+  prefetch,
 }: {
   href: string
   children: React.ReactNode
@@ -36,10 +37,12 @@ export function CtaLink({
   track?: TrackProps
   /** Opens in a new tab (used for WhatsApp links). */
   external?: boolean
+  /** Disable automatic prefetch for conversion-only URLs where useful. */
+  prefetch?: boolean
 }) {
   const showArrow = arrow ?? variant !== 'outline'
   const Tag = external ? 'a' : Link
-  const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+  const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : { prefetch }
   return (
     <Tag
       href={href}

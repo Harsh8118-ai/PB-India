@@ -24,8 +24,31 @@ export function MobileMenuShell({
 
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
+        e.preventDefault()
         setOpen(false)
         buttonRef.current?.focus()
+        return
+      }
+
+      if (e.key !== 'Tab') return
+      const visibleLinks = Array.from(
+        panelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary') ?? [],
+      ).filter((item) => item.getClientRects().length > 0 && !item.closest('[inert]'))
+
+      const focusable = [buttonRef.current, ...visibleLinks].filter(
+        (item): item is HTMLElement => Boolean(item),
+      )
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (!first || !last) return
+
+      const active = document.activeElement
+      if (e.shiftKey && (active === first || !focusable.includes(active as HTMLElement))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (active === last || !focusable.includes(active as HTMLElement))) {
+        e.preventDefault()
+        first.focus()
       }
     }
 

@@ -50,7 +50,7 @@ export function MediaFrame({
 export function IllustrationNote({ className }: { className?: string }) {
   return (
     <p className={cn('text-xs leading-relaxed text-muted-foreground', className)}>
-      Images on this site are illustrations created for design purposes. They are not photographs of real events, and we will replace them with real photography.
+      Illustrations on this site are concept visuals, not photographs of real events.
     </p>
   )
 }

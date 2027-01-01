@@ -2,16 +2,16 @@
  * Central site configuration.
  *
  * Contact details, social URLs and analytics IDs are read from environment
- * variables so they can be replaced without touching components. Until they
- * are supplied, the helpers below return `null` and the UI hides or disables
- * the related feature instead of rendering a broken link.
+ * variables so they can be replaced without touching components. Use the
+ * owner's confirmed business number when no deployment value is supplied;
+ * invalid explicit contact values are not used to generate links.
  */
 
-const PLACEHOLDER_PHONE = '9548558853'
-const PLACEHOLDER_EMAIL = 'indianbooths@gmail.com'
+const DEFAULT_WHATSAPP_NUMBER = '919548558853'
+const DEFAULT_CONTACT_EMAIL = 'indianbooths@gmail.com'
 
-const rawWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? PLACEHOLDER_PHONE
-const rawEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? PLACEHOLDER_EMAIL
+const rawWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || DEFAULT_WHATSAPP_NUMBER
+const rawEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || DEFAULT_CONTACT_EMAIL
 
 export const siteConfig = {
   name: 'Indian Booths',
@@ -20,10 +20,10 @@ export const siteConfig = {
   language: 'en-IN',
   tagline: 'Photo booth experiences, rentals and equipment across India',
   description:
-    'Indian Booths is a photo booth discovery, rental and equipment platform for India. Explore nine photo booth formats for weddings, corporate events and celebrations, or enquire about buying a booth.',
+    'Indian Booths offers premium photo booth rentals and equipment across India, with experiences for corporate events, brand activations, luxury weddings and celebrations.',
   baseLocation: 'Delhi NCR',
   contact: {
-    whatsappNumber: rawWhatsApp,
+    whatsappNumber: normalizeWhatsAppNumber(rawWhatsApp),
     email: rawEmail,
   },
   social: {
@@ -59,14 +59,30 @@ export const siteConfig = {
   },
 } as const
 
-/** Digits-only WhatsApp number, or `null` while it is still a placeholder. */
-export function getWhatsAppNumber(): string | null {
-  const digits = rawWhatsApp.replace(/[^\d]/g, '')
-  // E.164 allows up to 15 digits; anything shorter than 8 is not a usable number.
-  return digits.length >= 8 && digits.length <= 15 ? digits : null
+/** Normalize Indian mobile inputs while respecting explicitly international numbers.
+ * Basic E.164 syntax only; this does not check whether a number has WhatsApp. */
+function normalizeWhatsAppNumber(value: string): string | null {
+  const trimmed = value.trim()
+  if (!/^\+?[\d\s().-]+$/.test(trimmed)) return null
+
+  let digits = trimmed.replace(/[^\d]/g, '')
+  const international = trimmed.startsWith('+') || digits.startsWith('00')
+  if (digits.startsWith('00')) digits = digits.slice(2)
+
+  if (!international) {
+    if (/^0[6-9]\d{9}$/.test(digits)) digits = digits.slice(1)
+    if (/^[6-9]\d{9}$/.test(digits)) digits = `91${digits}`
+  }
+  // India uses country code 91 and a ten-digit national number here.
+  if (digits.startsWith('91') && digits.length !== 12) return null
+  return /^[1-9]\d{7,14}$/.test(digits) ? digits : null
 }
 
-/** A working wa.me link, or `null` while the number is a placeholder. */
+export function getWhatsAppNumber(): string | null {
+  return siteConfig.contact.whatsappNumber
+}
+
+/** A working wa.me link, or `null` when the number is invalid. */
 export function getWhatsAppUrl(message?: string): string | null {
   const number = getWhatsAppNumber()
   if (!number) return null

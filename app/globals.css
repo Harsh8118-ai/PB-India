@@ -129,28 +129,29 @@
 
 
 /*
- * Opt-in mobile city conversion bar, only on pages rendering CityMobileActions.
+ * Opt-in mobile conversion bar for the homepage and custom city pages.
  * Uses the existing mobile-menu ID so the owner's latest Logo/Header edits
  * do not need to be overwritten. Keep the browser's default safe viewport.
  */
 @media (max-width: 767.98px) {
-  html:has([data-city-mobile-actions]) {
+  html:has([data-mobile-actions]) {
     scroll-padding-top: 4.75rem;
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   }
 
-  body:has([data-city-mobile-actions]) {
+  body:has([data-mobile-actions]) {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   }
 
-  body:has([data-city-mobile-actions]) header:has(#mobile-menu) > div:first-child {
+  body:has([data-mobile-actions]) header:has(#mobile-menu) > div:first-child {
     height: 4rem;
   }
 
-  body:has([data-city-mobile-actions]) #mobile-menu {
+  body:has([data-mobile-actions]) #mobile-menu {
     top: 4rem;
   }
 
-  body:has([data-city-mobile-actions]) [data-global-enquiry] {
+  body:has([data-mobile-actions]) [data-global-enquiry] {
     display: none;
   }
 
@@ -162,7 +163,28 @@
   }
 
   /* An open full-screen menu takes precedence over fixed conversion actions. */
-  body:has(#mobile-menu:not([inert])) [data-city-mobile-actions] {
+  body:has(#mobile-menu:not([inert])) [data-mobile-actions] {
     display: none;
+  }
+}
+
+/* Only the opt-in homepage removes the large gap after its final CTA. */
+body:has([data-home-mobile-actions]) > footer {
+  margin-top: 0;
+}
+
+/* Keep the current wordmark intact, but fit the menu at narrow phone widths. */
+@media (max-width: 359.98px) {
+  header a[href="/"] > img {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  header a[href="/"] svg[role="img"] {
+    height: 1rem;
+  }
+
+  header a[href="/"] > span > span {
+    letter-spacing: 0.16em;
   }
 }

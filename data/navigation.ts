@@ -13,6 +13,7 @@ export const footerLinks = {
   explore: [
     { href: '/products', label: 'All photo booths' },
     { href: '/rent', label: 'Rent a photo booth' },
+    { href: '/pricing', label: 'Rental pricing' },
     { href: '/purchase', label: 'Buy a photo booth' },
     { href: '/locations', label: 'Locations' },
     { href: '/blog', label: 'Blog' },
