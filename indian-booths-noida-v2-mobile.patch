@@ -1,0 +1,539 @@
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index d699aa7a506ef3411e8378662fafb630970ca984..e0fd56464f4596f4411465f2a69b444cdbb6f788 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -1,5 +1,7 @@
+ import type { ComponentType } from 'react'
+ import { DelhiLanding } from './custom/delhi/delhi-landing'
++import { noidaPage } from '@/data/noida-page'
++import type { CityExperienceContent } from '@/types/city-experience'
+ import type { City, CitySectionId, CitySlug } from '@/types/city'
+ 
+ type CityComponent = ComponentType<{ city: City }>
+@@ -7,6 +9,8 @@ type CityComponent = ComponentType<{ city: City }>
+ export interface CityExtension {
+   /** A bespoke landing page composed from shared site components. Route metadata stays shared. */
+   Page?: CityComponent
++  /** Opt in to the reusable rental-first layout with original city content. */
++  experience?: CityExperienceContent
+   /** Replaces the standard split hero for this city. */
+   Hero?: CityComponent
+   /** Extra components rendered straight after the named section ('hero' = after the hero). */
+@@ -29,4 +33,5 @@ export interface CityExtension {
+  */
+ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+   delhi: { Page: DelhiLanding },
++  noida: { experience: noidaPage },
+ }
+diff --git a/components/city-landing/city-landing.tsx b/components/city-landing/city-landing.tsx
+index ca37c1218c07c68f2ed09de817d85d3655001a45..bf91420f8dd5ef536aba52af39f8e1fc8af24c26 100644
+--- a/components/city-landing/city-landing.tsx
++++ b/components/city-landing/city-landing.tsx
+@@ -14,6 +14,7 @@ import { getEventType } from '@/data/events'
+ import { products, productPath } from '@/data/products'
+ import { crumbs } from '@/lib/breadcrumbs'
+ import { cityExtensions } from './city-extensions'
++import { ExperienceLanding } from './experience-landing'
+ 
+ const process = [
+   { title: 'Share your plan', text: 'Send your date, venue, event type and guest count, or tell us who you plan to serve if you are buying.' },
+@@ -39,6 +40,7 @@ const process = [
+ export function CityLanding({ city }: { city: City }) {
+   const extension = cityExtensions[city.slug]
+   if (extension?.Page) return <extension.Page city={city} />
++  if (extension?.experience) return <ExperienceLanding city={city} content={extension.experience} />
+ 
+   const cityRef = { slug: city.slug, name: city.name }
+   const events = city.eventSlugs.map(getEventType).filter((e): e is NonNullable<typeof e> => Boolean(e))
+diff --git a/components/city-landing/experience-landing.tsx b/components/city-landing/experience-landing.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..d194ed53f3ea01a91af83b3ded0c11aec8838d90
+--- /dev/null
++++ b/components/city-landing/experience-landing.tsx
+@@ -0,0 +1,303 @@
++import Link from 'next/link'
++import { ArrowDown, ArrowUpRight, Check, MapPin, MessageCircle } from 'lucide-react'
++import { Breadcrumbs } from '@/components/site/breadcrumbs'
++import { CityMobileActions } from '@/components/site/city-mobile-actions'
++import { CtaLink } from '@/components/site/cta'
++import { EnquiryLink, resolveEnquiry } from '@/components/site/enquiry-link'
++import { Faq } from '@/components/site/faq'
++import { MediaFrame } from '@/components/site/media-frame'
++import { getPost } from '@/data/blogs'
++import { cities, cityPath } from '@/data/cities'
++import { getProductOrThrow, products, productPath } from '@/data/products'
++import { crumbs } from '@/lib/breadcrumbs'
++import { pricingPath } from '@/lib/pricing'
++import type { City } from '@/types/city'
++import type { CityExperienceContent, CityExperienceEvent } from '@/types/city-experience'
++import type { Product, Step } from '@/types/product'
++
++const container = 'mx-auto max-w-7xl px-4 sm:px-5 md:px-8'
++const spacing = 'py-10 md:py-16 lg:py-24'
++const heading = 'font-serif text-[clamp(1.875rem,8vw,2.25rem)] leading-[1.12] text-balance md:text-5xl lg:text-6xl'
++const smallHeading = 'font-sans text-lg font-semibold leading-snug tracking-tight md:text-xl'
++const body = 'text-base leading-relaxed text-muted-foreground'
++const button = 'min-h-11 min-w-0 gap-2 rounded-lg px-3 text-sm font-semibold normal-case leading-snug tracking-normal'
++const actionLink = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline underline-offset-4'
++
++type CityRef = Pick<City, 'slug' | 'name'>
++
++function PricingButton({ city, product, location, light = false }: { city: CityRef; product?: Product; location: string; light?: boolean }) {
++  return (
++    <CtaLink href={pricingPath({ city: city.slug, booth: product?.slug })} prefetch={false}
++      variant={light ? 'outline-light' : 'outline'} arrow={false} className={button}
++      track={{ event: 'pricing_click', city: city.slug, booth: product?.slug, intent: 'rent', location }}>
++      Check pricing{product && <span className="sr-only"> for {product.name} in {city.name}</span>}
++    </CtaLink>
++  )
++}
++
++function QuoteButton({ city, product, location, eventType, light = false, compact = false }: { city: CityRef; product?: Product; location: string; eventType?: string; light?: boolean; compact?: boolean }) {
++  const quote = resolveEnquiry({ intent: 'rent', city, product, eventType })
++  return (
++    <EnquiryLink intent="rent" city={city} product={product} location={location}
++      eventType={eventType} context={eventType ? `Event type: ${eventType}` : undefined}
++      variant={light ? 'light' : 'primary'} arrow={false} className={button}>
++      <MessageCircle className="size-4 shrink-0" aria-hidden="true" />
++      {compact ? 'Get quote' : quote.external ? 'Get quote on WhatsApp' : 'Request a quote'}
++      {compact && product && <span className="sr-only"> for {product.name}{quote.external ? ' on WhatsApp' : ''}</span>}
++    </EnquiryLink>
++  )
++}
++
++function StepGrid({ items, dark = false }: { items: Step[]; dark?: boolean }) {
++  return (
++    <div className="grid gap-3 sm:grid-cols-2 md:gap-4">
++      {items.map(item => (
++        <div key={item.title} className={`rounded-lg border p-4 md:p-5 ${dark ? 'border-background/25' : 'border-border bg-card'}`}>
++          <h3 className={smallHeading}>{item.title}</h3>
++          <p className={`mt-2 text-sm leading-relaxed ${dark ? 'text-background/85' : 'text-muted-foreground'}`}>{item.text}</p>
++        </div>
++      ))}
++    </div>
++  )
++}
++
++function BoothCard({ product, city, note, fit, featured = false }: { product: Product; city: CityRef; note: string; fit?: string; featured?: boolean }) {
++  const location = `city-list:${city.slug}:${product.slug}`
++  return (
++    <article className="flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-card p-3 md:p-4">
++      <div className={`min-w-0 ${featured && product.image ? 'grid grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)] items-start gap-3 md:gap-4' : ''}`}>
++        {featured && product.image && (
++          <figure className="min-w-0">
++            <MediaFrame image={product.image} sizes="(min-width: 1280px) 220px, (min-width: 768px) 18vw, 32vw"
++              className="aspect-[4/5] rounded-lg" />
++            {product.image.kind === 'illustration' && <figcaption className="mt-1 text-center text-[11px] leading-tight text-muted-foreground">Illustration</figcaption>}
++          </figure>
++        )}
++        <div className="flex min-w-0 flex-col gap-2">
++          <h3 className={smallHeading}>
++            {product.name}
++          </h3>
++          {fit && <p className="text-xs font-semibold leading-relaxed text-olive-deep">{fit}</p>}
++          <p className="text-sm leading-relaxed text-muted-foreground">{note}</p>
++          <Link href={productPath(product.slug)} prefetch={false} className="inline-flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-olive-deep underline underline-offset-4" data-track="product_card_click" data-track-location={location} data-track-city={city.slug} data-track-booth={product.slug}>
++            View details<span className="sr-only"> about {product.name}</span><ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
++          </Link>
++        </div>
++      </div>
++      <div className="mt-auto grid grid-cols-2 gap-2">
++        <QuoteButton city={city} product={product} location={location} compact />
++        <PricingButton city={city} product={product} location={location} />
++      </div>
++    </article>
++  )
++}
++
++function EventSection({ event, city }: { event: CityExperienceEvent; city: CityRef }) {
++  const dark = event.id === 'corporate'
++  const recommended = event.recommendations.map(getProductOrThrow)
++  return (
++    <section id={event.id} aria-labelledby={`${event.id}-heading`} className={dark ? 'bg-foreground text-background' : 'border-b border-border'}>
++      <div className={`${container} ${spacing} grid gap-6 md:gap-10 lg:grid-cols-2 lg:items-start`}>
++        <div className="flex min-w-0 flex-col gap-4">
++          <h2 id={`${event.id}-heading`} className={heading}>{event.heading}</h2>
++          <p className={dark ? 'text-base leading-relaxed text-background/85' : body}>{event.description}</p>
++          <div className="flex flex-wrap gap-2" aria-label="Recommended experiences">
++            {recommended.map(product => (
++              <Link key={product.slug} href={productPath(product.slug)} prefetch={false}
++                className={`inline-flex min-h-11 items-center gap-1 rounded-lg border px-3 text-sm font-medium ${dark ? 'border-background/45 hover:bg-background/10' : 'border-border hover:bg-secondary'}`}>
++                {product.shortName}<span className="sr-only"> photo booth</span><ArrowUpRight className="size-3 shrink-0" aria-hidden="true" />
++              </Link>
++            ))}
++          </div>
++          <div className="grid gap-2 sm:flex sm:flex-wrap">
++            <QuoteButton city={city} eventType={event.eventType} location={`city-${event.id}:${city.slug}`} light={dark} />
++            <PricingButton city={city} location={`city-${event.id}:${city.slug}`} light={dark} />
++          </div>
++          {event.image && <MediaFrame image={event.image} showTag sizes="(min-width: 1280px) 585px, (min-width: 1024px) 45vw, calc(100vw - 32px)" className="aspect-[16/10] rounded-xl" />}
++        </div>
++        <StepGrid items={event.planning} dark={dark} />
++      </div>
++    </section>
++  )
++}
++
++/** Opt-in, data-driven city landing composition. Uses existing static city
++ * routes, SEO and analytics; no client-only components or extra requests
++ * beyond the existing shared site links and responsive media. */
++export function ExperienceLanding({ city, content }: { city: City; content: CityExperienceContent }) {
++  const cityRef = { slug: city.slug, name: city.name }
++  const featured = content.featured.map(item => ({ ...item, product: getProductOrThrow(item.slug) }))
++  const remaining = products.filter(product => !featured.some(item => item.slug === product.slug))
++  const noteFor = (product: Product) => city.productNotes.find(item => item.slug === product.slug)?.note ?? product.summary
++  const gallery = content.gallery.filter(image => image.kind === 'photo')
++  const nearby = city.nearby.flatMap(slug => cities.find(item => item.slug === slug) ?? [])
++  const guides = content.guideSlugs.flatMap(slug => getPost(slug) ?? [])
++  const heroImage = content.heroImage ?? city.image
++
++  return (
++    <>
++      <section aria-labelledby="city-experience-heading" className="border-b border-border">
++        <div className={`${container} grid gap-5 py-5 md:gap-8 md:py-12 ${heroImage ? 'lg:grid-cols-2 lg:items-center lg:gap-12' : ''}`}>
++          <div className="flex min-w-0 flex-col gap-3.5 md:gap-5">
++            <Breadcrumbs items={crumbs.city(city)} />
++            <h1 id="city-experience-heading" className="font-serif text-[clamp(2.25rem,9.5vw,3.25rem)] leading-[1.05] text-balance md:text-6xl xl:text-7xl">{content.heroHeading}</h1>
++            <p className={`${body} max-w-xl md:text-lg`}>{city.tagline}</p>
++            <div className="grid gap-2 sm:flex sm:flex-wrap">
++              <QuoteButton city={cityRef} location={`city-hero:${city.slug}`} />
++              <PricingButton city={cityRef} location={`city-hero:${city.slug}`} />
++            </div>
++            <a href="#booths" className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-olive-deep underline underline-offset-4">
++              Explore photo booths <ArrowDown className="size-4" aria-hidden="true" />
++            </a>
++            <p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
++              <MapPin className="size-4 shrink-0 text-olive-deep" aria-hidden="true" />
++              Serving {city.name}; event availability and venue logistics confirmed by enquiry.
++            </p>
++          </div>
++          {heroImage && <MediaFrame image={heroImage} showTag priority sizes="(min-width: 1280px) 590px, (min-width: 1024px) 46vw, calc(100vw - 32px)" className="aspect-[16/10] rounded-tl-[2.5rem] rounded-br-xl lg:aspect-[5/4] lg:rounded-tl-[6rem]" />}
++        </div>
++      </section>
++
++      <section aria-labelledby="city-event-heading" className="bg-card">
++        <div className={`${container} py-6 md:py-12`}>
++          <h2 id="city-event-heading" className="font-serif text-3xl md:text-4xl">What are you planning?</h2>
++          <div className="mt-4 grid gap-2 md:grid-cols-3 md:gap-3">
++            {content.events.map(event => (
++              <a key={event.id} href={`#${event.id}`} className="flex min-h-16 items-center justify-between gap-3 rounded-lg border border-border bg-background p-4 transition-colors hover:border-olive-deep">
++                <div className="min-w-0">
++                  <h3 className={smallHeading}>{event.navLabel}</h3>
++                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{event.navDescription}</p>
++                </div>
++                <ArrowUpRight className="size-4 shrink-0 text-olive-deep" aria-hidden="true" />
++              </a>
++            ))}
++          </div>
++        </div>
++      </section>
++
++      <section id="booths" aria-labelledby="city-booths-heading" className="bg-secondary/60">
++        <div className={`${container} ${spacing}`}>
++          <h2 id="city-booths-heading" className={heading}>Explore photo booths in {city.name}</h2>
++          <p className={`mt-3 max-w-2xl ${body}`}>{city.intro[1] ?? city.tagline}</p>
++          <div className="mt-6 grid gap-3 md:grid-cols-2 md:gap-5">
++            {featured.map(({ product, fit }) => <BoothCard key={product.slug} product={product} city={cityRef} note={noteFor(product)} fit={fit} featured />)}
++          </div>
++          {remaining.length > 0 && (
++            <>
++              <h3 className="mt-8 font-serif text-3xl md:mt-12 md:text-4xl">More photo booth experiences</h3>
++              <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
++                {remaining.map(product => <BoothCard key={product.slug} product={product} city={cityRef} note={noteFor(product)} />)}
++              </div>
++            </>
++          )}
++          <Link href="/products" prefetch={false} className={`mt-4 text-olive-deep ${actionLink}`}>View all photo booths <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
++        </div>
++      </section>
++
++      <section id="pricing" aria-labelledby="city-pricing-heading">
++        <div className={`${container} ${spacing} grid gap-6 lg:grid-cols-2 lg:gap-12`}>
++          <div className="flex flex-col gap-4">
++            <h2 id="city-pricing-heading" className={heading}>How much does a photo booth rental cost in {city.name}?</h2>
++            <p className={body}>{content.pricingIntro}</p>
++            <div className="grid gap-2 sm:flex sm:flex-wrap">
++              <PricingButton city={cityRef} location={`city-pricing:${city.slug}`} />
++              <QuoteButton city={cityRef} location={`city-pricing:${city.slug}`} />
++            </div>
++          </div>
++          <StepGrid items={content.pricingFactors} />
++        </div>
++      </section>
++
++      {content.events.map(event => <EventSection key={event.id} event={event} city={cityRef} />)}
++
++      <section aria-labelledby="city-principles-heading" className="bg-olive-soft">
++        <div className={`${container} ${spacing} grid gap-6 lg:grid-cols-2 lg:gap-12`}>
++          <h2 id="city-principles-heading" className={heading}>Designed around your event</h2>
++          <StepGrid items={content.principles} />
++        </div>
++      </section>
++
++      {gallery.length > 0 && (
++        <section aria-labelledby="city-gallery-heading" className="bg-card">
++          <div className={`${container} ${spacing}`}>
++            <h2 id="city-gallery-heading" className={heading}>Experiences and installations</h2>
++            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
++              {gallery.map(image => <MediaFrame key={image.src} image={image} sizes="(min-width: 1024px) 31vw, (min-width: 640px) 47vw, calc(100vw - 32px)" className="aspect-[4/3] rounded-xl" />)}
++            </div>
++          </div>
++        </section>
++      )}
++
++      <section id="service-areas" aria-labelledby="city-areas-heading">
++        <div className={`${container} ${spacing} grid gap-6 lg:grid-cols-2 lg:gap-12`}>
++          <div>
++            <h2 id="city-areas-heading" className={heading}>Photo booth services across {city.name}</h2>
++            <p className={`mt-3 ${body}`}>{city.intro[0]}</p>
++            <ul className="mt-5 divide-y divide-border border-y border-border">
++              {content.areas.map(area => (
++                <li key={area.name} className="flex items-start gap-3 py-3">
++                  <MapPin className="mt-0.5 size-4 shrink-0 text-olive-deep" aria-hidden="true" />
++                  <div>
++                    <h3 className="font-sans text-base font-semibold">{area.name}</h3>
++                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{area.context}</p>
++                  </div>
++                </li>
++              ))}
++            </ul>
++          </div>
++          <div className="self-start rounded-xl border border-border bg-card p-5 md:p-6">
++            <h3 className={smallHeading}>Before booking your venue setup</h3>
++            <ul className="mt-4 flex flex-col gap-3">
++              {city.venueSetup.map(item => (
++                <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-olive-deep" aria-hidden="true" />{item}</li>
++              ))}
++            </ul>
++            <p className="mt-4 border-t border-border pt-4 text-sm font-medium leading-relaxed">{city.bookingNote}</p>
++          </div>
++        </div>
++      </section>
++
++      <section className="border-y border-border bg-card" aria-labelledby="city-purchase-heading">
++        <div className={`${container} flex flex-col gap-4 py-7 md:py-10 lg:flex-row lg:items-center lg:justify-between`}>
++          <div className="max-w-3xl">
++            <h2 id="city-purchase-heading" className="font-sans text-xl font-semibold md:text-2xl">Looking to buy photo booth equipment?</h2>
++            <p className={`mt-2 ${body}`}>{content.purchaseDescription}</p>
++          </div>
++          <EnquiryLink intent="purchase" city={cityRef} location={`city-buy:${city.slug}`} variant="outline" arrow={false} className={`${button} self-start lg:shrink-0`}>Request purchase information</EnquiryLink>
++        </div>
++      </section>
++
++      <Faq items={city.faqs} title={`Frequently asked questions about photo booth rentals in ${city.name}`} tone="band" compact />
++
++      <section aria-label="Related locations and planning guides">
++        <div className={`${container} grid gap-7 py-8 md:grid-cols-2 md:py-14`}>
++          <div>
++            <h2 className="font-sans text-xl font-semibold">Nearby service locations</h2>
++            <ul className="mt-2 flex flex-wrap gap-2">
++              {nearby.map(item => <li key={item.slug}><Link href={cityPath(item.slug)} prefetch={false} className="inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm font-medium hover:bg-secondary">{item.name}</Link></li>)}
++            </ul>
++            <Link href="/locations" prefetch={false} className={`mt-2 text-olive-deep ${actionLink}`}>All service locations</Link>
++          </div>
++          <div>
++            <h2 className="font-sans text-xl font-semibold">Planning guides</h2>
++            <ul className="mt-2 divide-y divide-border">
++              {guides.map(post => <li key={post.slug}><Link href={`/blog/${post.slug}`} prefetch={false} className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm font-medium hover:underline">{post.title}<ArrowUpRight className="size-4 shrink-0 text-olive-deep" aria-hidden="true" /></Link></li>)}
++            </ul>
++          </div>
++        </div>
++      </section>
++
++      <section aria-labelledby="city-final-heading" className="bg-foreground text-background">
++        <div className={`${container} flex flex-col gap-4 py-10 md:py-16`}>
++          <h2 id="city-final-heading" className={heading}>Plan your next experience in {city.name}.</h2>
++          <p className="max-w-2xl text-base leading-relaxed text-background/85">Share your event date, venue, preferred booth and creative requirements. We will discuss availability and a quote suited to your event.</p>
++          <div className="grid gap-2 sm:flex sm:flex-wrap">
++            <QuoteButton city={cityRef} location={`city-final:${city.slug}`} light />
++            <PricingButton city={cityRef} location={`city-final:${city.slug}`} light />
++          </div>
++        </div>
++      </section>
++      <CityMobileActions city={cityRef} />
++    </>
++  )
++}
+diff --git a/data/cities.ts b/data/cities.ts
+index a6e2ca4c88c15d08d5046ebff7694e23b1438d4b..9ae37758dd3eaaf4d3d333d885332b5dad3f1c34 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -119,14 +119,15 @@ export const cities: City[] = [
+     name: 'Noida',
+     state: 'Uttar Pradesh',
+     seo: {
+-      title: 'Photo Booth Services in Noida: Rent or Buy',
+-      description: 'Rent or buy a photo booth in Noida for corporate events, expos, society celebrations and weddings. Compare formats and read local planning notes.',
++      title: 'Photo Booth Rental in Noida',
++      description: 'Explore premium photo booth rentals in Noida for corporate events, exhibitions, brand activations and luxury weddings. Compare booths and get a WhatsApp quote.',
++      image: images.galleryCorporate,
+     },
+-    tagline: 'Photo booths for Noida’s offices, expo halls and residential celebrations.',
++    tagline: 'Brand-led photo booth experiences for corporate events, exhibitions and luxury weddings in Noida. Choose your format and request a tailored quote on WhatsApp.',
+     blurb: 'Corporate campuses, expo halls and large housing societies',
+     intro: [
+-      'Noida sits on the edge of Delhi and has grown into a base for corporate offices, media businesses and large residential communities. Events here range from office annual days to society festivals and exhibition-hall activations.',
+-      'Indian Booths offers rental and purchase enquiries in Noida across nine booth formats. Share your venue and event type and we will help match a format to it.',
++      'From corporate offices and media businesses to banquet venues and residential communities, Noida has varied event settings. For trade shows in nearby Greater Noida, share the exhibition hall and stall details so we can discuss a suitable setup.',
++      'Indian Booths offers photo booth rental and equipment enquiries in Noida. Share your venue, event date and preferred experience to discuss a suitable configuration.',
+     ],
+     weddings: {
+       heading: 'Weddings and celebrations in Noida',
+@@ -150,7 +151,7 @@ export const cities: City[] = [
+         text: 'Large housing societies hold festivals and community celebrations, often in clubhouses or open grounds, where simple formats that all ages can use work best.',
+       },
+     ],
+-    eventSlugs: ['corporate-events', 'exhibitions', 'private-celebrations', 'weddings'],
++    eventSlugs: ['corporate-events', 'brand-activations', 'exhibitions', 'private-celebrations', 'weddings'],
+     venueSetup: [
+       'For exhibitions, request the exhibitor manual early; it sets power, space and branding rules.',
+       'Society clubhouses may have rules on noise, timings and vehicle entry, so confirm these with the committee.',
+@@ -193,6 +194,22 @@ export const cities: City[] = [
+       { slug: 'magnet-photo-booth', note: 'A distinctive giveaway for stalls and brand stands at trade events.' },
+     ],
+     faqs: [
++      {
++        q: 'How much does a photo booth rental cost in Noida?',
++        a: 'The quote depends on the chosen booth, event hours, location, guest count, artwork and print or digital deliverables. Select a booth and Noida in our pricing selector, or send your requirements on WhatsApp for an event-specific quotation.',
++      },
++      {
++        q: 'Which photo booth is suitable for a corporate event in Noida?',
++        a: 'A DSLR booth can suit formal portraits, a magazine booth can be designed for a branded gala or launch, and an instant booth can provide printed keepsakes. Share the schedule, venue and expected participation to discuss the right configuration.',
++      },
++      {
++        q: 'Can I customise a photo booth for my brand activation?',
++        a: 'Share your brand guidelines, campaign concept, artwork approvals and preferred output. We can discuss suitable branding and customisation for the selected format before confirming the configuration.',
++      },
++      {
++        q: 'Can I rent a magazine or mirror photo booth for a wedding in Noida?',
++        a: 'Yes, both formats are available for rental enquiries. Share the wedding date, venue and decor concept; we will discuss the setup, custom artwork and date-specific availability.',
++      },
+       {
+         q: 'Can I hire a photo booth for an expo in Greater Noida?',
+         a: 'You can enquire for exhibition use. Share the hall, stall size and exhibition dates, and we will suggest compact formats suited to stall activations.',
+diff --git a/data/noida-page.ts b/data/noida-page.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..dfb50a4fbff3153dcd892233948a8eff4902eed7
+--- /dev/null
++++ b/data/noida-page.ts
+@@ -0,0 +1,82 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Concept images are shared generic illustrations, never claimed as Noida
++ * work. Replace these slots with approved photos and add authentic gallery
++ * images when available. */
++export const noidaPage = {
++  heroHeading: 'Premium Photo Booth Rentals in Noida',
++  heroImage: images.galleryCorporate,
++  featured: [
++    { slug: 'magazine-photo-booth', fit: 'Brand launches · Gala portraits · Receptions' },
++    { slug: 'ai-photo-booth', fit: 'Campaigns · Technology events · Exhibitions' },
++    { slug: 'mirror-photo-booth', fit: 'Luxury receptions · Client hospitality' },
++    { slug: 'instant-photo-booth', fit: 'Trade events · Employee celebrations · Keepsakes' },
++  ],
++  events: [
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'Annual days, awards, client evenings and office celebrations.',
++      heading: 'Corporate photo booth experiences in Noida',
++      description: 'For office events in Sector 62, media-industry gatherings or client hospitality in Noida, the booth should fit the programme, not interrupt it. Consider quick portraits between sessions, a branded editorial frame at an awards night, or a staffed print station for an employee event.',
++      eventType: 'Corporate event',
++      recommendations: ['dslr-photo-booth', 'magazine-photo-booth', 'instant-photo-booth'],
++      planning: [
++        { title: 'Match the event schedule', text: 'Share session breaks, arrival peaks and the operating window so the setup can be planned around your programme.' },
++        { title: 'Keep the output on brand', text: 'Provide your logo, brand guidelines and approval contact for the proposed print or digital artwork.' },
++        { title: 'Coordinate building access', text: 'Confirm service lifts, security clearances, power points and setup or breakdown windows with your facilities team.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'Campaign experiences, product launches and exhibition stands.',
++      heading: 'Photo booths for brand activations and exhibitions',
++      description: 'Plan a memorable interaction at a Noida product launch or a trade exhibition in nearby Greater Noida. A campaign-specific AI portrait, branded magazine cover or compact instant-print station can give visitors something tangible to take away. Choose the format around the stall footprint and the creative brief.',
++      eventType: 'Brand activation or exhibition',
++      recommendations: ['ai-photo-booth', 'magnet-photo-booth', 'instant-photo-booth'],
++      planning: [
++        { title: 'Stall layout and approvals', text: 'Share the exhibitor manual, stand drawings, permitted signage, power allowance and access timings before the event.' },
++        { title: 'Visitor flow and print volume', text: 'Estimate participation for each exhibition day. Discuss queue space, consumables and whether a second station is appropriate.' },
++        { title: 'Agency and brand coordination', text: 'Tell us who approves the artwork, how the installation should be presented and whether your client needs white-label execution.' },
++      ],
++    },
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Reception portraits, engagement parties and private celebrations.',
++      heading: 'Luxury wedding photo booth rentals in Noida',
++      description: 'Choose a photo experience that complements your banquet decor, reception entrance or family celebration. A magazine cover can be designed around the couple, a mirror booth can complement a formal reception, and a vintage cabin or printed photo keepsake suits a more intimate gathering. For society clubhouses, confirm available floor space before selecting a format.',
++      eventType: 'Wedding or private celebration',
++      recommendations: ['mirror-photo-booth', 'magazine-photo-booth', 'vintage-photo-booth', 'strip-photo-booth'],
++      planning: [
++        { title: 'Reception and engagement', text: 'Plan the portrait style, wedding artwork and placement with your decorator or wedding planner.' },
++        { title: 'Sangeet and family functions', text: 'Allow for guest movement, lighting and queue space. Confirm a sheltered, level position for an outdoor setup.' },
++      ],
++      image: images.galleryWedding,
++    },
++  ],
++  pricingIntro: 'Rental pricing for a Noida event depends on the selected booth, time on site, guest participation and the approved creative configuration. For a multi-day expo or an office event with restricted load-in times, share the full schedule before requesting a quote.',
++  pricingFactors: [
++    { title: 'Format and event duration', text: 'Booth configuration, operating hours and whether the event runs across multiple days.' },
++    { title: 'Footfall and deliverables', text: 'Expected sessions, print quantity, digital output and the staffing plan.' },
++    { title: 'Custom branding', text: 'Artwork, campaign-specific designs, output templates and agreed enhancements.' },
++    { title: 'Venue logistics', text: 'Site access, stall rules, installation windows, transport and breakdown requirements.' },
++  ],
++  principles: [
++    { title: 'Brand-led design', text: 'Discuss artwork and output around your company identity, campaign or wedding aesthetic.' },
++    { title: 'Experience-led selection', text: 'Compare interaction styles and footprint rather than choosing equipment alone.' },
++    { title: 'Planned execution', text: 'Confirm the venue, crew requirements, setup times and deliverables before committing.' },
++    { title: 'Agency collaboration', text: 'Discuss your client approvals and white-label requirements during the enquiry.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'Sector 62', context: 'Office celebrations, conferences and employee events.' },
++    { name: 'Sector 18', context: 'Hospitality events, launches and private functions.' },
++    { name: 'Noida residential areas', context: 'Clubhouse gatherings, festivals and family celebrations.' },
++    { name: 'Greater Noida & Noida Extension', context: 'Nearby exhibition halls, banquets and residential events; confirm the exact venue when requesting a quote.' },
++  ],
++  purchaseDescription: 'For Noida-based event agencies, studios and equipment operators, explore booth configurations, printing and digital options, support requirements and the intended use before requesting a purchase quote.',
++  guideSlugs: ['how-to-choose-a-photo-booth-for-corporate-events', 'best-photo-booth-ideas-for-luxury-weddings', 'photo-booth-rental-cost-in-india'],
++} satisfies CityExperienceContent
+diff --git a/types/city-experience.ts b/types/city-experience.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..74ddb78e49e57784126287bf845c97e4403a9a2d
+--- /dev/null
++++ b/types/city-experience.ts
+@@ -0,0 +1,32 @@
++import type { ProductSlug, SiteImage, Step } from './product'
++
++export type CityExperienceEventId = 'corporate' | 'brand-activations' | 'weddings'
++
++export interface CityExperienceEvent {
++  id: CityExperienceEventId
++  navLabel: string
++  navDescription: string
++  heading: string
++  description: string
++  eventType: string
++  recommendations: ProductSlug[]
++  planning: Step[]
++  image?: SiteImage
++}
++
++/** Editorial content for a city that opts into the rental-first layout.
++ * Each city's event advice, featured booths, quote factors and venue notes
++ * must be written for its market, not mechanically substituted. */
++export interface CityExperienceContent {
++  heroHeading: string
++  heroImage?: SiteImage
++  featured: { slug: ProductSlug; fit: string }[]
++  events: CityExperienceEvent[]
++  pricingIntro: string
++  pricingFactors: Step[]
++  principles: Step[]
++  gallery: SiteImage[]
++  areas: { name: string; context: string }[]
++  purchaseDescription: string
++  guideSlugs: string[]
++}

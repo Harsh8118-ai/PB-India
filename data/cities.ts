@@ -119,14 +119,15 @@ export const cities: City[] = [
     name: 'Noida',
     state: 'Uttar Pradesh',
     seo: {
-      title: 'Photo Booth Services in Noida: Rent or Buy',
-      description: 'Rent or buy a photo booth in Noida for corporate events, expos, society celebrations and weddings. Compare formats and read local planning notes.',
+      title: 'Photo Booth Rental in Noida',
+      description: 'Explore premium photo booth rentals in Noida for corporate events, exhibitions, brand activations and luxury weddings. Compare booths and get a WhatsApp quote.',
+      image: images.galleryCorporate,
     },
-    tagline: 'Photo booths for Noida’s offices, expo halls and residential celebrations.',
+    tagline: 'Brand-led photo booth experiences for corporate events, exhibitions and luxury weddings in Noida. Choose your format and request a tailored quote on WhatsApp.',
     blurb: 'Corporate campuses, expo halls and large housing societies',
     intro: [
-      'Noida sits on the edge of Delhi and has grown into a base for corporate offices, media businesses and large residential communities. Events here range from office annual days to society festivals and exhibition-hall activations.',
-      'Indian Booths offers rental and purchase enquiries in Noida across nine booth formats. Share your venue and event type and we will help match a format to it.',
+      'From corporate offices and media businesses to banquet venues and residential communities, Noida has varied event settings. For trade shows in nearby Greater Noida, share the exhibition hall and stall details so we can discuss a suitable setup.',
+      'Indian Booths offers photo booth rental and equipment enquiries in Noida. Share your venue, event date and preferred experience to discuss a suitable configuration.',
     ],
     weddings: {
       heading: 'Weddings and celebrations in Noida',
@@ -150,7 +151,7 @@ export const cities: City[] = [
         text: 'Large housing societies hold festivals and community celebrations, often in clubhouses or open grounds, where simple formats that all ages can use work best.',
       },
     ],
-    eventSlugs: ['corporate-events', 'exhibitions', 'private-celebrations', 'weddings'],
+    eventSlugs: ['corporate-events', 'brand-activations', 'exhibitions', 'private-celebrations', 'weddings'],
     venueSetup: [
       'For exhibitions, request the exhibitor manual early; it sets power, space and branding rules.',
       'Society clubhouses may have rules on noise, timings and vehicle entry, so confirm these with the committee.',
@@ -193,6 +194,22 @@ export const cities: City[] = [
       { slug: 'magnet-photo-booth', note: 'A distinctive giveaway for stalls and brand stands at trade events.' },
     ],
     faqs: [
+      {
+        q: 'How much does a photo booth rental cost in Noida?',
+        a: 'The quote depends on the chosen booth, event hours, location, guest count, artwork and print or digital deliverables. Select a booth and Noida in our pricing selector, or send your requirements on WhatsApp for an event-specific quotation.',
+      },
+      {
+        q: 'Which photo booth is suitable for a corporate event in Noida?',
+        a: 'A DSLR booth can suit formal portraits, a magazine booth can be designed for a branded gala or launch, and an instant booth can provide printed keepsakes. Share the schedule, venue and expected participation to discuss the right configuration.',
+      },
+      {
+        q: 'Can I customise a photo booth for my brand activation?',
+        a: 'Share your brand guidelines, campaign concept, artwork approvals and preferred output. We can discuss suitable branding and customisation for the selected format before confirming the configuration.',
+      },
+      {
+        q: 'Can I rent a magazine or mirror photo booth for a wedding in Noida?',
+        a: 'Yes, both formats are available for rental enquiries. Share the wedding date, venue and decor concept; we will discuss the setup, custom artwork and date-specific availability.',
+      },
       {
         q: 'Can I hire a photo booth for an expo in Greater Noida?',
         a: 'You can enquire for exhibition use. Share the hall, stall size and exhibition dates, and we will suggest compact formats suited to stall activations.',

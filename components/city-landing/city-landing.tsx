@@ -14,6 +14,7 @@ import { getEventType } from '@/data/events'
 import { products, productPath } from '@/data/products'
 import { crumbs } from '@/lib/breadcrumbs'
 import { cityExtensions } from './city-extensions'
+import { ExperienceLanding } from './experience-landing'
 
 const process = [
   { title: 'Share your plan', text: 'Send your date, venue, event type and guest count, or tell us who you plan to serve if you are buying.' },
@@ -39,6 +40,7 @@ const process = [
 export function CityLanding({ city }: { city: City }) {
   const extension = cityExtensions[city.slug]
   if (extension?.Page) return <extension.Page city={city} />
+  if (extension?.experience) return <ExperienceLanding city={city} content={extension.experience} />
 
   const cityRef = { slug: city.slug, name: city.name }
   const events = city.eventSlugs.map(getEventType).filter((e): e is NonNullable<typeof e> => Boolean(e))

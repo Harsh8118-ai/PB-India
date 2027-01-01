@@ -1,5 +1,7 @@
 import type { ComponentType } from 'react'
 import { DelhiLanding } from './custom/delhi/delhi-landing'
+import { noidaPage } from '@/data/noida-page'
+import type { CityExperienceContent } from '@/types/city-experience'
 import type { City, CitySectionId, CitySlug } from '@/types/city'
 
 type CityComponent = ComponentType<{ city: City }>
@@ -7,6 +9,8 @@ type CityComponent = ComponentType<{ city: City }>
 export interface CityExtension {
   /** A bespoke landing page composed from shared site components. Route metadata stays shared. */
   Page?: CityComponent
+  /** Opt in to the reusable rental-first layout with original city content. */
+  experience?: CityExperienceContent
   /** Replaces the standard split hero for this city. */
   Hero?: CityComponent
   /** Extra components rendered straight after the named section ('hero' = after the hero). */
@@ -29,4 +33,5 @@ export interface CityExtension {
  */
 export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
   delhi: { Page: DelhiLanding },
+  noida: { experience: noidaPage },
 }
