@@ -1,0 +1,182 @@
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index e0fd56464f4596f4411465f2a69b444cdbb6f788..8ee55dcf8d6b8daa81d4882a8d8ee6cfe26b11c0 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -1,6 +1,7 @@
+ import type { ComponentType } from 'react'
+ import { DelhiLanding } from './custom/delhi/delhi-landing'
+ import { noidaPage } from '@/data/noida-page'
++import { gurugramPage } from '@/data/gurugram-page'
+ import type { CityExperienceContent } from '@/types/city-experience'
+ import type { City, CitySectionId, CitySlug } from '@/types/city'
+ 
+@@ -34,4 +35,5 @@ export interface CityExtension {
+ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+   delhi: { Page: DelhiLanding },
+   noida: { experience: noidaPage },
++  gurugram: { experience: gurugramPage },
+ }
+diff --git a/data/cities.ts b/data/cities.ts
+index 9ae37758dd3eaaf4d3d333d885332b5dad3f1c34..38b77f79b5a00738515405caf2c040f542ac5f65 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -240,14 +240,15 @@ export const cities: City[] = [
+     name: 'Gurugram',
+     state: 'Haryana',
+     seo: {
+-      title: 'Photo Booth Services in Gurugram: Rent or Buy',
+-      description: 'Rent or buy a photo booth in Gurugram for corporate events, hotel launches and celebrations. Compare formats and read local planning notes.',
++      title: 'Photo Booth Rental in Gurugram (Gurgaon)',
++      description: 'Premium photo booth rentals in Gurugram (Gurgaon) for corporate galas, brand launches and luxury weddings. Explore experiences and get a WhatsApp quote.',
++      image: images.rental,
+     },
+-    tagline: 'Photo booths for Gurugram’s corporate calendar, hotels and clubs.',
++    tagline: 'Editorial photo experiences for corporate events, premium launches and luxury weddings across Gurugram (Gurgaon). Compare formats and request a quote on WhatsApp.',
+     blurb: 'Corporate towers, hotels and offsites',
+     intro: [
+-      'Gurugram’s event life is shaped by its business community. Corporate towers, hotels and clubs host annual days, client evenings and launches, while weddings and private celebrations take place at banquet venues and farmhouses around the city.',
+-      'Indian Booths helps Gurugram hosts compare nine booth formats for rental, with purchase enquiries also open for event companies and entrepreneurs.',
++      'From business addresses around DLF Cyber City and Golf Course Road to hospitality venues and farmhouses near Sohna Road, event settings in Gurugram vary considerably. Share the actual venue address, operating hours and access rules so we can discuss a suitable rental configuration.',
++      'Indian Booths helps Gurugram organisers compare photo booth experiences for rental based on the audience, venue, creative brief and desired output. Equipment purchase enquiries are also welcome.',
+     ],
+     weddings: {
+       heading: 'Weddings and celebrations in Gurugram',
+@@ -282,7 +283,7 @@ export const cities: City[] = [
+       { slug: '360-photo-booth', note: 'Adds energy to annual days and launch parties.' },
+       {
+         slug: 'magazine-photo-booth',
+-        note: 'A branded cover suits client evenings and annual days, turning each attendee’s photo into shareable company content.',
++        note: 'An editorial cover with approved company artwork can give client evenings and gala portraits a distinctive branded look.',
+       },
+       { slug: 'mirror-photo-booth', note: 'A refined option for hotel ballroom receptions and formal dinners.' },
+       {
+@@ -307,13 +308,29 @@ export const cities: City[] = [
+       },
+       {
+         slug: 'magnet-photo-booth',
+-        note: 'A desk-and-fridge keepsake for company events, where a branded magnet outlasts a digital photo.',
++        note: 'A branded photo magnet offers a tangible keepsake for employee celebrations, client hospitality or a campaign stand.',
+       },
+     ],
+     faqs: [
++      {
++        q: 'What is the price of a photo booth rental in Gurugram?',
++        a: 'Rental pricing is tailored to the selected booth, event hours, venue, guest flow, artwork and print or digital deliverables. Use the pricing selector with your preferred booth and Gurugram, or request a quote on WhatsApp with the event details.',
++      },
++      {
++        q: 'Which photo booth is best for a corporate gala in Gurgaon?',
++        a: 'A magazine booth can suit a branded gala, a DSLR booth can provide studio-style portraits, and a 360 booth can add a video experience to a launch or annual day. Share the event format, audience and available space so we can discuss the configuration.',
++      },
++      {
++        q: 'Can I rent a booth for a luxury wedding or farmhouse reception in Gurugram?',
++        a: 'Yes, wedding and private-event rental enquiries are welcome. Provide the exact venue, date, layout and décor brief. For an outdoor or farmhouse setup, confirm shelter, surface, access and suitable power before finalising the booth.',
++      },
++      {
++        q: 'Can you coordinate with our event agency or corporate organiser?',
++        a: 'Share the event brief, venue contact, branding approvals and client-facing requirements. Agency coordination, agreed deliverables and white-label needs can be discussed before the quote is confirmed.',
++      },
+       {
+         q: 'Can a photo booth carry our company branding in Gurugram?',
+-        a: 'Yes. Overlays, templates and in some formats backdrops can carry your logo and brand colours. Send brand files with your enquiry so we can plan the design.',
++        a: 'We can discuss approved logos, overlays, print templates and compatible backdrop or cover designs for your selected configuration. Send brand files and artwork requirements with your enquiry.',
+       },
+       {
+         q: 'Can I rent for an offsite near Gurugram?',
+@@ -325,7 +342,7 @@ export const cities: City[] = [
+       },
+       {
+         q: 'Can a booth be set up in a hotel ballroom or club in Gurugram?',
+-        a: 'Usually yes, subject to the property’s rules. Hotels and clubs set loading-bay hours, lift limits and placement rules, so share the venue name and we will confirm which formats are practical.',
++        a: 'Hotel and club installations are subject to the property’s approval and access requirements. Share the venue, loading-bay hours, lift dimensions and placement plan to discuss which formats are practical.',
+       },
+       {
+         q: 'Which booths work for a client evening with a short window?',
+diff --git a/data/gurugram-page.ts b/data/gurugram-page.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..7ecf66ad59c23ef57e7322cfc16843ed4fac7536
+--- /dev/null
++++ b/data/gurugram-page.ts
+@@ -0,0 +1,83 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Original Gurugram content for the shared rental-first city experience.
++ * Existing generic concept imagery is labelled in the layout. Add only
++ * approved, authentic event photographs to the gallery. */
++export const gurugramPage = {
++  heroHeading: 'Premium Photo Booth Rentals in Gurugram',
++  heroImage: images.rental,
++  featured: [
++    { slug: 'magazine-photo-booth', fit: 'Corporate galas · Client events · Brand launches' },
++    { slug: 'dslr-photo-booth', fit: 'Awards nights · Executive portraits · Conferences' },
++    { slug: 'mirror-photo-booth', fit: 'Hotel ballroom receptions · Formal celebrations' },
++    { slug: '360-photo-booth', fit: 'Annual days · Launch parties · Sangeet' },
++  ],
++  events: [
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'Awards, conferences, employee engagement and leadership offsites.',
++      heading: 'Corporate photo booth rentals in Gurugram',
++      description: 'A client reception in a hotel ballroom, an employee annual day at a company campus and a leadership offsite all need different experiences. An editorial magazine booth can give a gala a distinctive brand identity, while a studio-style DSLR booth suits formal portraits. For a short networking window, consider a compact print or portrait station that accommodates the event schedule.',
++      eventType: 'Corporate event',
++      recommendations: ['magazine-photo-booth', 'dslr-photo-booth', 'instant-photo-booth', '360-photo-booth'],
++      planning: [
++        { title: 'Start with the audience', text: 'Tell us whether the experience is for employees, executives, clients or conference delegates, and what guests should take away.' },
++        { title: 'Coordinate with the organiser', text: 'Share the run of show, branding approver and agency or purchasing contact. Discuss the agreed scope and delivery requirements before confirmation.' },
++        { title: 'Plan around hotel or office access', text: 'Check security procedures, service-lift dimensions, loading-bay slots and where guests can queue without blocking the venue.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'Premium launches, media previews, retail and campaign events.',
++      heading: 'Branded photo experiences for launches and activations',
++      description: 'For a product reveal, retail activation or media preview in Gurugram, design the photo experience around the campaign rather than adding a generic backdrop. Consider a magazine cover with your launch artwork, an AI portrait concept aligned with the creative brief, or a 360 video experience where movement is part of the campaign. The selected configuration should fit the host space and expected visitor flow.',
++      eventType: 'Brand activation or product launch',
++      recommendations: ['magazine-photo-booth', 'ai-photo-booth', '360-photo-booth', 'magnet-photo-booth'],
++      planning: [
++        { title: 'Creative approvals', text: 'Provide approved brand assets, campaign colours, artwork references and any exclusions. Agree the proposed output before the event.' },
++        { title: 'Sharing and deliverables', text: 'Decide whether the priority is a printed keepsake, digital portrait or video. Confirm any connectivity, guest consent and asset delivery requirements as applicable.' },
++        { title: 'Agency and vendor coordination', text: 'Share the event producer’s brief, placement plan and client-facing requirements. Discuss white-label arrangements and branding boundaries in advance.' },
++      ],
++    },
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Hotel receptions, farmhouse weddings and private functions.',
++      heading: 'Luxury wedding photo booth rentals in Gurugram',
++      description: 'From formal receptions in hotel ballrooms to celebrations at farmhouses near Sohna Road, create a guest experience that works with your wedding aesthetic. A framed mirror suits a polished reception, a magazine cover makes a personal editorial portrait, and a vintage cabin can complement a garden setting. For an engagement or cocktail evening, printed keepsakes or a video experience may be a better fit, depending on the venue and guest flow.',
++      eventType: 'Wedding or private celebration',
++      recommendations: ['mirror-photo-booth', 'magazine-photo-booth', 'vintage-photo-booth', '360-photo-booth'],
++      planning: [
++        { title: 'Ballroom and banquet placement', text: 'Coordinate the booth position with your planner, photographer and décor team. Keep the reception entrance and guest circulation clear.' },
++        { title: 'Farmhouse and outdoor settings', text: 'Confirm the approach road, unloading point, level ground, sheltered space, reliable power and a weather contingency.' },
++        { title: 'Personalised wedding artwork', text: 'Share the couple’s names, dates, invitation aesthetic and preferred print or digital format for the proposed setup.' },
++      ],
++      image: images.galleryGarden,
++    },
++  ],
++  pricingIntro: 'A photo booth rental quote in Gurugram should reflect the experience, the event schedule and the venue. A hotel awards night with a short operating window, a branded multi-session conference and an outdoor wedding may each require a different setup. Share the exact location, event timing and desired output for a tailored quote.',
++  pricingFactors: [
++    { title: 'Experience and operating window', text: 'The selected booth, planned session length, event duration and any separate setup periods.' },
++    { title: 'Branding and production scope', text: 'Agreed artwork, custom covers or templates, print volume and requested digital deliverables.' },
++    { title: 'Guest participation', text: 'Expected attendance, peak arrival times and any operational requirements for a smooth queue.' },
++    { title: 'Access and installation', text: 'Hotel loading rules, office security clearance, transport, outdoor suitability and breakdown timing.' },
++  ],
++  principles: [
++    { title: 'Creative consistency', text: 'Plan the booth presentation and output around the brand guidelines or event design, not generic rental equipment.' },
++    { title: 'Format fit for the brief', text: 'Compare portrait quality, printed keepsakes and video interaction based on the audience and available space.' },
++    { title: 'Clear production scope', text: 'Discuss artwork approvals, event timings, deliverables and site instructions before finalising the configuration.' },
++    { title: 'Professional coordination', text: 'Align requirements with event agencies, venue teams and company organisers. Confirm execution details and availability with your quote.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'DLF Cyber City', context: 'Corporate offices, business gatherings, client events and employee celebrations.' },
++    { name: 'Golf Course Road', context: 'Executive hospitality, premium private functions and formal receptions.' },
++    { name: 'MG Road', context: 'Retail launches, hospitality gatherings and brand-led experiences.' },
++    { name: 'Sohna Road and nearby venues', context: 'Banquets, resort offsites and farmhouse celebrations; share the full venue location to confirm logistics.' },
++  ],
++  purchaseDescription: 'For event agencies, hospitality operators, studios and entrepreneurs in Gurugram, compare photo booth equipment configurations around your operating space, photography or printing workflow and intended commercial use. Request a purchase quote separately from event rental.',
++  guideSlugs: ['how-to-choose-a-photo-booth-for-corporate-events', 'photo-booth-rental-cost-in-india', 'best-photo-booth-ideas-for-luxury-weddings'],
++} satisfies CityExperienceContent

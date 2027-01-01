@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { DelhiLanding } from './custom/delhi/delhi-landing'
 import { noidaPage } from '@/data/noida-page'
+import { gurugramPage } from '@/data/gurugram-page'
 import type { CityExperienceContent } from '@/types/city-experience'
 import type { City, CitySectionId, CitySlug } from '@/types/city'
 
@@ -34,4 +35,5 @@ export interface CityExtension {
 export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
   delhi: { Page: DelhiLanding },
   noida: { experience: noidaPage },
+  gurugram: { experience: gurugramPage },
 }
