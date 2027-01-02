@@ -6,6 +6,7 @@ import { gurugramPage } from '@/data/gurugram-page'
 import { faridabadPage } from '@/data/faridabad-page'
 import { jaipurPage } from '@/data/jaipur-page'
 import { udaipurPage } from '@/data/udaipur-page'
+import { mumbaiPage } from '@/data/mumbai-page'
 import type { CityExperienceContent } from '@/types/city-experience'
 import type { City, CitySectionId, CitySlug } from '@/types/city'
 
@@ -44,4 +45,5 @@ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
   faridabad: { experience: faridabadPage },
   jaipur: { experience: jaipurPage },
   udaipur: { experience: udaipurPage },
+  mumbai: { experience: mumbaiPage },
 }

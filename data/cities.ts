@@ -899,22 +899,23 @@ export const cities: City[] = [
     name: 'Mumbai',
     state: 'Maharashtra',
     seo: {
-      title: 'Photo Booth Services in Mumbai: Rent or Buy',
-      description: 'Rent or buy a photo booth in Mumbai for launches, galas, weddings and corporate events. Compare formats and read planning notes for the city’s venues.',
+      title: 'Photo Booth Rental in Mumbai',
+      description: 'Hire premium photo booths in Mumbai for corporate events, brand activations and luxury weddings. Explore experiences, check pricing and request a WhatsApp quote.',
+      image: images.pMagazine,
     },
-    tagline: 'Photo booths for Mumbai’s launches, galas and celebrations.',
+    tagline: 'Editorial photo booth experiences for Mumbai’s corporate events, brand activations and luxury weddings.',
     blurb: 'Sea-facing venues, launches and gala evenings',
     intro: [
-      'Mumbai’s event scene mixes finance, film and fashion with large family celebrations. Hotels, clubs and sea-facing venues host launches, award nights and weddings, often in tight spaces and tight schedules.',
-      'Indian Booths helps Mumbai hosts choose among nine photo booth formats for rental, and handles purchase enquiries for entrepreneurs and event companies.',
+      'Explore photo booth rental for business events in BKC, studio or brand launches in Andheri, wedding celebrations in Juhu and formal gatherings in South Mumbai. Share the exact event address so that availability, transport, loading access and the proposed booth can be confirmed for your venue.',
+      'Indian Booths brings a rental-first approach to portrait experiences, personalised print keepsakes and campaign-led installations, with separate equipment purchase enquiries for studios and event businesses.',
     ],
     weddings: {
       heading: 'Weddings and celebrations in Mumbai',
-      text: 'Mumbai weddings and celebrations take place in hotel ballrooms, clubs and sea-facing venues, often in compact spaces. A mirror or magazine booth gives formal receptions a polished focal point, while instant and strip booths fit smaller halls. Share room dimensions early so the footprint can be planned with a queue.',
+      text: 'For a hotel reception, club celebration or sea-facing wedding, match the booth to the décor and guest circulation. A magazine cover or mirror portrait can complement a formal reception, while an instant-print station can suit an intimate function. Confirm safe placement and weather protection for outdoor locations.',
     },
     corporate: {
       heading: 'Corporate events in Mumbai',
-      text: 'Launches, award nights and gala dinners are central to Mumbai’s event calendar. Art-directed formats such as the magazine booth, polished DSLR portraits and AI portraits suit audiences used to high production values, and branded templates carry a campaign across social channels.',
+      text: 'For conferences, client galas, media launches and exhibition stands, choose a booth around the intended guest experience and approved creative. Discuss corporate artwork, throughput during programme breaks and on-site access with the organiser.',
     },
     localContext: [
       {
@@ -923,72 +924,89 @@ export const cities: City[] = [
       },
       {
         title: 'Tight spaces and tight schedules',
-        text: 'Venues in the city are often compact, with narrow setup windows and strict loading rules. Choosing a format that fits the space matters.',
+        text: 'Check the actual stand or room dimensions, lift clearance, loading window and guest queue space before selecting a format.',
       },
       {
         title: 'Monsoon season',
-        text: 'Heavy rain between June and September affects transport and outdoor events. Plan buffer time for equipment arrival and consider covered positions.',
+        text: 'Rain can disrupt transport and exterior installations. Agree a protected, dry venue position and an appropriate setup buffer in advance.',
       },
     ],
     eventSlugs: ['brand-activations', 'corporate-events', 'weddings', 'hospitality-events'],
     venueSetup: [
-      'Confirm loading-dock hours, lift sizes and any building rules with the venue before booking.',
-      'Residential buildings and clubs may have rules on timings and noise; check with the management.',
-      'In monsoon months, allow extra travel time on event day.',
+      'Confirm the full venue address, reserved loading window, service lift dimensions and required organiser or building passes.',
+      'For exhibition stands, share permitted floor space, display restrictions, power, network access and guest-queue layout.',
+      'For clubs, rooftops and hotel venues, check the approved placement, access route, power supply and breakdown window.',
+      'During monsoon or for exposed coastal locations, arrange sheltered installation, dry electrical access and a weather contingency.',
     ],
-    bookingNote: 'Venues in the city often have narrow load-in windows, so confirm loading times when you enquire.',
+    bookingNote: 'Share the exact venue, event date and run of show, together with venue-approved loading and access instructions, before confirming your Mumbai booking.',
     productNotes: [
       {
         slug: '360-photo-booth',
-        note: 'Best for larger venues and rooftops with floor space; confirm lift and loading access in advance.',
+        note: 'Movement-led video for launch parties or sangeet where the venue permits safe, level placement and clear space around the platform.',
       },
       {
         slug: 'magazine-photo-booth',
-        note: 'A cover-style frame gives galas and launches an art-directed, instantly recognisable keepsake.',
+        note: 'An editorial portrait experience for fashion previews, gala dinners and personalised wedding covers; discuss artwork and installation footprint.',
       },
-      { slug: 'mirror-photo-booth', note: 'A slim, elegant footprint that suits compact hotel and club spaces.' },
+      { slug: 'mirror-photo-booth', note: 'Full-length portraits for formal receptions or client hospitality; confirm the equipment footprint and guest standing space.' },
       {
         slug: 'vintage-photo-booth',
-        note: 'A distinctive set piece for hotel and club events, though the cabin needs more floor space than many Mumbai rooms offer.',
+        note: 'A characterful cabin for styled wedding celebrations or lifestyle events when loading access and floor space are suitable.',
       },
-      { slug: 'ai-photo-booth', note: 'A creative, shareable format for brand and technology launches.' },
+      { slug: 'ai-photo-booth', note: 'Interactive portrait concepts for campaign storytelling; discuss approved creative, sharing permissions and connectivity requirements.' },
       {
         slug: 'dslr-photo-booth',
-        note: 'Studio-quality portraits for award nights and fashion or lifestyle events.',
+        note: 'Controlled, studio-style portraits for conferences, client events, awards nights and fashion or beauty campaigns.',
       },
       {
         slug: 'instant-photo-booth',
-        note: 'A compact print station fits tight venues and gives guests a physical keepsake.',
+        note: 'A physical keepsake for networking breaks, welcome events or intimate receptions where a more compact print configuration is appropriate.',
       },
       {
         slug: 'strip-photo-booth',
-        note: 'A small footprint and quick sessions suit busy gala evenings and compact spaces.',
+        note: 'A familiar strip-print experience for social gatherings; discuss print capacity around the event’s busiest periods.',
       },
       {
         slug: 'magnet-photo-booth',
-        note: 'A souvenir format for brand stands and exhibitions, where a branded magnet travels home with visitors.',
+        note: 'A branded take-home magnet for retail or exhibition campaigns; agree artwork, output quantity and stand participation flow.',
       },
     ],
     faqs: [
       {
+        q: 'How much does a photo booth rental cost in Mumbai?',
+        a: 'Pricing depends on the format, operating hours, guest volume, artwork, output and venue logistics. Select Mumbai and your preferred booth on the pricing page, then request a tailored quote for your event.',
+      },
+      {
+        q: 'Do you offer corporate photo booths in BKC and South Mumbai?',
+        a: 'Yes, enquiries are welcome for conferences, awards evenings, client events and corporate hospitality in both areas. Share the property or exhibition hall, date, schedule and approved branding so we can confirm availability and arrangements.',
+      },
+      {
+        q: 'Can a photo booth be customised for a brand launch in Mumbai?',
+        a: 'Yes. Discuss approved campaign assets, the intended experience and guest deliverables before choosing a format. Magazine covers, portrait templates and AI concepts can be explored according to the brief and configuration.',
+      },
+      {
+        q: 'Which photo booth works for a luxury wedding in Mumbai?',
+        a: 'A personalised magazine cover or mirror booth can suit a formal reception. Consider instant or strip prints for smaller functions and vintage or video experiences where the venue has the required access and space.',
+      },
+      {
         q: 'Can a photo booth fit in a smaller Mumbai venue?',
-        a: 'Yes. Compact formats such as the instant, strip or mirror booth are often a better fit for smaller spaces. Share the venue dimensions and we will advise.',
+        a: 'Often, a compact portrait or print station can be considered. Share room measurements, guest standing space, access clearances and a floor plan before confirming the format.',
       },
       {
-        q: 'Do you offer booths for brand launches in Mumbai?',
-        a: 'Yes. Brand and launch events are common enquiries. Share your campaign goals, branding and expected footfall and we will suggest formats.',
+        q: 'What should I check for an exhibition or hotel load-in?',
+        a: 'Ask the organiser about loading slots, vehicle access, service-lift measurements, passes, power, stand dimensions and setup or breakdown deadlines. Share the instructions before booking.',
       },
       {
-        q: 'Can I buy a booth to start a rental business in Mumbai?',
-        a: 'Yes. Purchase enquiries are open. Tell us about your target events and budget range and we will outline configurations.',
+        q: 'Can I book a photo booth for a sea-facing or outdoor Mumbai event?',
+        a: 'Outdoor suitability depends on safe, level placement, protected equipment, power, wind and rain conditions, and venue approval. Arrange a covered or indoor alternative in case the planned position is unsuitable.',
       },
       {
-        q: 'What load-in details should I check for a Mumbai venue?',
-        a: 'Ask about loading-dock hours, lift dimensions, building rules on timings and the distance from the loading area to the event space. Share them with your enquiry so we can plan setup.',
+        q: 'Can Mumbai event agencies discuss white-label photo booth services?',
+        a: 'Yes. Share the agency brief, client-facing branding rules, media restrictions and delivery expectations. Any white-label arrangement is subject to the agreed scope and event availability.',
       },
       {
-        q: 'Which booths suit a gala or award night in Mumbai?',
-        a: 'Magazine, DSLR, mirror and AI booths suit formal evenings because they produce polished, brandable output. Tell us the guest count and branding and we will suggest a format.',
+        q: 'Can I buy a photo booth in Mumbai instead of renting?',
+        a: 'Yes, separate purchase enquiries are welcome. Share your intended commercial use, preferred workflow and equipment requirements for a configuration-specific quote.',
       },
     ],
     nearby: ['pune', 'ahmedabad'],
