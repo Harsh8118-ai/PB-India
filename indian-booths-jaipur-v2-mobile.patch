@@ -1,0 +1,192 @@
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index 422c659c6885614b610a26b5000323e8637b5a44..cf0dee4a1c47b0a91d5ff3319097c2f68de150e9 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -4,6 +4,7 @@ import { DelhiLanding } from './custom/delhi/delhi-landing'
+ import { noidaPage } from '@/data/noida-page'
+ import { gurugramPage } from '@/data/gurugram-page'
+ import { faridabadPage } from '@/data/faridabad-page'
++import { jaipurPage } from '@/data/jaipur-page'
+ import type { CityExperienceContent } from '@/types/city-experience'
+ import type { City, CitySectionId, CitySlug } from '@/types/city'
+ 
+@@ -40,4 +41,5 @@ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+   noida: { experience: noidaPage },
+   gurugram: { experience: gurugramPage },
+   faridabad: { experience: faridabadPage },
++  jaipur: { experience: jaipurPage },
+ }
+diff --git a/data/cities.ts b/data/cities.ts
+index 296d9dade40ad4a4174c8d4c9274152db374d744..2c410d84498fe363ea95d9bb059e3b8f3990dd10 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -452,14 +452,15 @@ export const cities: City[] = [
+     name: 'Jaipur',
+     state: 'Rajasthan',
+     seo: {
+-      title: 'Photo Booth Services in Jaipur: Rent or Buy',
+-      description: 'Rent or buy a photo booth in Jaipur for palace and heritage weddings, festivals and corporate events. Formats suited to heritage venues.',
++      title: 'Photo Booth Rental in Jaipur',
++      description: 'Premium photo booth rentals in Jaipur for destination weddings, heritage receptions, corporate galas and brand activations. Explore booths and get a quote.',
++      image: images.hero,
+     },
+-    tagline: 'Photo booths for Jaipur’s palaces, havelis and heritage celebrations.',
++    tagline: 'Editorial photo booth experiences for Jaipur destination weddings, heritage-inspired celebrations, corporate hospitality and premium brand events. Get a personalised quote on WhatsApp.',
+     blurb: 'Palace weddings, heritage courtyards and winter festivals',
+     intro: [
+-      'Jaipur is one of India’s best-known destinations for weddings and celebrations in heritage settings. Palaces, forts and havelis provide backdrops that few other cities can offer, and the winter months bring a full calendar of weddings, literary and cultural events.',
+-      'Indian Booths helps Jaipur hosts choose among nine photo booth formats, with attention to how a booth sits within a heritage setting. Rental and purchase enquiries are both open.',
++      'From heritage-inspired celebrations around Amer Road to hotel and banquet functions in C-Scheme, Vaishali Nagar and Malviya Nagar, Jaipur hosts varied event settings. Choose an experience that complements your venue while respecting its installation and access requirements.',
++      'Indian Booths offers rental enquiries for destination weddings, corporate hospitality and premium brand events in Jaipur. Compare the catalogue around your function schedule, venue character, guest experience and preferred output. Equipment purchase enquiries are also welcome.',
+     ],
+     weddings: {
+       heading: 'Weddings and celebrations in Jaipur',
+@@ -483,13 +484,13 @@ export const cities: City[] = [
+         text: 'The cooler months bring weddings, festivals and cultural gatherings, including the well-known literature festival, so winter dates are in high demand.',
+       },
+     ],
+-    eventSlugs: ['weddings', 'hospitality-events', 'brand-activations', 'private-celebrations'],
++    eventSlugs: ['weddings', 'corporate-events', 'hospitality-events', 'brand-activations', 'private-celebrations'],
+     venueSetup: [
+-      'Check with heritage venues about permitted equipment, floor protection and delivery routes well before the date.',
+-      'Outdoor courtyards are lovely but weather and dust can affect equipment, so ask about covered positions.',
+-      'For destination weddings, plan setup around guest arrival times across multiple functions.',
++      'Check heritage venue permissions, floor protection, prohibited attachments, approved power and delivery routes with the property before confirmation.',
++      'For outdoor courtyards and lawns, confirm stable ground, shelter, a weather alternative and dust protection with the organiser.',
++      'For destination weddings, send the function timetable, exact venues and any equipment relocation or separate setup requirements.',
+     ],
+-    bookingNote: 'Winter dates and festival weeks book up early; confirm your date as soon as the venue is fixed.',
++    bookingNote: 'Enquire once the venue and wedding or corporate schedule are fixed, particularly for winter celebrations and multiple functions. Event availability and destination logistics are confirmed in your quote.',
+     productNotes: [
+       {
+         slug: '360-photo-booth',
+@@ -509,11 +510,11 @@ export const cities: City[] = [
+       },
+       {
+         slug: 'ai-photo-booth',
+-        note: 'A modern counterpoint at festivals and launches in a city better known for heritage, and a talking point for younger guests.',
++        note: 'A creative digital portrait concept for a lifestyle launch, conference or approved cultural-event activation.',
+       },
+       {
+         slug: 'dslr-photo-booth',
+-        note: 'Studio-quality portraits capture palace-wedding outfits and jewellery in fine detail.',
++        note: 'Camera-led portraits for formal wedding outfits, jewellery details, delegate photography and gala recognition.',
+       },
+       {
+         slug: 'instant-photo-booth',
+@@ -529,9 +530,25 @@ export const cities: City[] = [
+       },
+     ],
+     faqs: [
++      {
++        q: 'How much does a photo booth rental cost in Jaipur?',
++        a: 'The quote depends on the chosen experience, event dates and hours, venue, guest participation, approved artwork, output and destination logistics. Select Jaipur and your booth in the pricing selector or request a tailored quote on WhatsApp.',
++      },
++      {
++        q: 'Can I book a photo booth for a multi-day destination wedding in Jaipur?',
++        a: 'Multi-function rental enquiries are welcome. Send the full wedding schedule, precise venue or venues and operating hours, and tell us whether the same or different experiences are needed for each function. Availability and logistics are discussed before confirmation.',
++      },
++      {
++        q: 'Can the magazine photo booth match our Jaipur wedding design?',
++        a: 'Share wedding stationery, the couple’s names, palette and planner references. We can discuss personalised cover artwork and compatible output options for the chosen setup, subject to the agreed design and configuration.',
++      },
++      {
++        q: 'Do you offer corporate and conference photo booth rentals in Jaipur?',
++        a: 'Yes, rental enquiries are welcome for hotel conferences, awards, incentive events and brand activations. Send the event schedule, audience, branding brief and venue to discuss the right experience and practical setup.',
++      },
+       {
+         q: 'Can a photo booth be set up in a palace or heritage venue in Jaipur?',
+-        a: 'Often yes, subject to the venue’s rules on access, flooring and power. Share the venue name and we will discuss which formats and placements are practical.',
++        a: 'Heritage installations are subject to the property’s approval and access, flooring, power and equipment rules. Share the exact venue and approved installation area so suitable formats and placements can be considered.',
+       },
+       {
+         q: 'Which booth works best for a Jaipur wedding?',
+diff --git a/data/jaipur-page.ts b/data/jaipur-page.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..9ee781dd137848bf36c9c0e91b63991e05ac1b01
+--- /dev/null
++++ b/data/jaipur-page.ts
+@@ -0,0 +1,83 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Destination-event editorial for Jaipur, using the shared city composition.
++ * Generic concept illustrations are not records of work at heritage venues.
++ * Only add verified photographs to the gallery. */
++export const jaipurPage = {
++  heroHeading: 'Premium Photo Booth Rentals in Jaipur',
++  heroImage: images.hero,
++  featured: [
++    { slug: 'magazine-photo-booth', fit: 'Destination weddings · Editorial reception portraits' },
++    { slug: 'vintage-photo-booth', fit: 'Haveli courtyards · Heritage wedding décor' },
++    { slug: 'mirror-photo-booth', fit: 'Palace-inspired receptions · Hotel ballrooms' },
++    { slug: '360-photo-booth', fit: 'Sangeet · Cocktail evenings · Gala entertainment' },
++  ],
++  events: [
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Destination weddings, heritage venues, receptions and multi-day functions.',
++      heading: 'Destination wedding photo booth rentals in Jaipur',
++      description: 'For a destination wedding in the Pink City, the photo booth should feel like part of the celebration’s visual identity, not a separate attraction. An editorial magazine frame can carry custom wedding artwork, a vintage cabin can complement a courtyard or heritage-inspired setting, and a framed mirror can suit an elegant ballroom reception. For a sangeet or cocktail evening, a 360 video experience is an option where the venue provides suitable equipment and guest clearances.',
++      eventType: 'Destination wedding or private celebration',
++      recommendations: ['magazine-photo-booth', 'vintage-photo-booth', 'mirror-photo-booth', '360-photo-booth', 'instant-photo-booth'],
++      planning: [
++        { title: 'Choose formats for each function', text: 'Discuss a printed keepsake for welcome celebrations or mehendi, editorial portraits for the reception and a video-led experience for the sangeet. Confirm whether the same setup remains in one space or moves between functions.' },
++        { title: 'Respect heritage venue rules', text: 'Coordinate with the venue before finalising the design. Confirm the approved installation area, equipment access, flooring protection, power and any restrictions on attaching décor to walls or historic surfaces.' },
++        { title: 'Create a cohesive wedding identity', text: 'Share wedding stationery, the couple’s names, the colour palette and planner references. Discuss cover artwork, print layouts and any digital output so they complement the wider event design.' },
++      ],
++      image: images.galleryGarden,
++    },
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'Incentive trips, conferences, awards and hotel hospitality.',
++      heading: 'Corporate photo booth experiences in Jaipur',
++      description: 'For a conference, incentive group, awards night or gala dinner at a Jaipur hotel or resort, plan an experience around the audience and the event programme. A DSLR booth can suit formal portraits of delegates or award recipients, while a branded magazine cover offers an editorial keepsake for a welcome reception or recognition gala. An instant-print setup can work for guests who have a short networking window.',
++      eventType: 'Corporate event, conference or incentive trip',
++      recommendations: ['dslr-photo-booth', 'magazine-photo-booth', 'instant-photo-booth'],
++      planning: [
++        { title: 'Plan around the delegate schedule', text: 'Share the welcome reception, conference breaks, dinner timings and expected participation. Discuss where a portrait or print station can fit without interrupting the programme.' },
++        { title: 'Align with the event producer', text: 'Provide approved company artwork, the campaign or awards identity, the organiser’s brief and the hotel contact. Confirm the creative proof and deliverables during enquiry.' },
++        { title: 'Coordinate destination logistics', text: 'Share the precise hotel or resort, loading arrangements, venue access hours and any separate locations or function dates before the quote is finalised.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'Premium lifestyle launches, cultural events and hospitality campaigns.',
++      heading: 'Photo-led brand activations and cultural events in Jaipur',
++      description: 'A lifestyle launch, hospitality campaign or approved cultural-event installation in Jaipur can use photography to translate a brand identity into a guest-facing interaction. Consider a magazine cover inspired by the campaign, a creative AI portrait concept, or a print or magnet keepsake for visitors. Choose materials and styling around the brief and venue rather than treating the heritage setting as the branding itself.',
++      eventType: 'Brand activation or cultural event',
++      recommendations: ['magazine-photo-booth', 'ai-photo-booth', 'instant-photo-booth', 'magnet-photo-booth'],
++      planning: [
++        { title: 'Agree the creative brief', text: 'Share approved artwork, styling references, the audience and the desired print or digital output. Discuss customisation that works with the selected format.' },
++        { title: 'Confirm the installation permissions', text: 'For public events, temporary stands or heritage properties, provide the organiser’s approval, display dimensions, safe power and access requirements.' },
++        { title: 'Plan the visitor experience', text: 'Discuss visitor flow, print quantities, sharing and guest consent requirements as applicable. Event agencies can raise client-facing branding and white-label needs before quotation.' },
++      ],
++    },
++  ],
++  pricingIntro: 'The price of a photo booth rental in Jaipur depends on the experience, function schedule and destination logistics. A single reception, a multi-day wedding across several spaces and a hotel conference have different operating hours, transport and artwork requirements. Share the exact venue and full schedule to discuss the configuration and receive a personalised quote.',
++  pricingFactors: [
++    { title: 'Functions and booth configuration', text: 'Selected experience, number and duration of functions, any venue changes and agreed operating hours.' },
++    { title: 'Guest output and staffing', text: 'Expected participation, print or digital deliverables, guest flow and the requested staffing plan.' },
++    { title: 'Wedding or campaign artwork', text: 'Approved covers, personalisation, print design, brand assets and agreed production requirements.' },
++    { title: 'Destination and venue logistics', text: 'Travel, loading access, installation windows, equipment protection and any agreed transport or relocation arrangements.' },
++  ],
++  principles: [
++    { title: 'Heritage-conscious presentation', text: 'Discuss styling, footprint and placement that complement the venue while meeting its access and protection requirements.' },
++    { title: 'Coordinated wedding design', text: 'Work from the planner’s creative brief and approved artwork so each proposed experience fits the wider celebration.' },
++    { title: 'Multi-function planning', text: 'Plan the booth around the actual function timetable and discuss any equipment moves or changes before confirmation.' },
++    { title: 'Clear destination arrangements', text: 'Confirm availability, creative requirements, logistics and the agreed deliverables for the exact property and dates.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'Amer Road and nearby heritage venues', context: 'Destination weddings, resort functions and courtyard celebrations; confirm the exact property’s installation rules.' },
++    { name: 'C-Scheme', context: 'Corporate hospitality, private functions and lifestyle brand events.' },
++    { name: 'Vaishali Nagar', context: 'Banquet celebrations, receptions and family functions.' },
++    { name: 'Malviya Nagar', context: 'Hotel events, business gatherings, retail launches and private celebrations.' },
++  ],
++  purchaseDescription: 'For Jaipur wedding planners, destination event agencies, photographers and hospitality operators, discuss purchase configurations around the intended venue types, output workflow, transport needs and support requirements. Equipment purchase enquiries are separate from destination event rentals.',
++  guideSlugs: ['best-photo-booth-ideas-for-luxury-weddings', 'photo-booth-rental-cost-in-india', 'how-to-choose-a-photo-booth-for-corporate-events'],
++} satisfies CityExperienceContent
