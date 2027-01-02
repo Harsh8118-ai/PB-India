@@ -7,7 +7,7 @@ import { breadcrumbListSchema } from '@/lib/structured-data'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Photo Booth Services by City Across India',
-  description: 'Photo booth rental and purchase enquiries in 15 Indian cities, from Delhi and Mumbai to Bengaluru, Hyderabad, Jaipur and Udaipur. Choose your city.',
+  description: 'Photo booth rental and purchase enquiries across Delhi NCR and Indian event destinations. Choose your city to explore experiences and request a quote.',
   path: '/locations',
 })
 

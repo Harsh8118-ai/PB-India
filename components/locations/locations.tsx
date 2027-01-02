@@ -8,9 +8,9 @@ import { crumbs } from '@/lib/breadcrumbs'
 import type { Faq as FaqItem } from '@/types/product'
 
 const faqs: FaqItem[] = [
-  { q: 'Which cities do you cover?', a: 'Rental and purchase enquiries are open for Delhi, Noida, Gurugram, Faridabad, Jaipur, Udaipur, Dehradun, Chandigarh, Mumbai, Pune, Bengaluru, Hyderabad, Ahmedabad, Gandhinagar and Bhopal.' },
-  { q: 'Is every booth available in every city?', a: 'All nine formats are offered for enquiry in each listed city. Availability for your date and venue is confirmed when you enquire.' },
-  { q: 'My city is not listed. Can I still enquire?', a: 'Yes. Choose “Other city” in the enquiry form and tell us your venue and date. We will confirm whether we can support it.' },
+  { q: 'Which cities do you cover?', a: 'Rental and purchase enquiries are open across the service cities listed above, with availability confirmed for your date and venue.' },
+  { q: 'Is every booth available in every city?', a: 'All catalogue formats are offered for enquiry in each listed city. Availability for your date and venue is confirmed when you enquire.' },
+  { q: 'My city is not listed. Can I still enquire?', a: 'Yes. Contact us with your event city, venue and date. We will confirm whether we can support it.' },
 ]
 
 /**
@@ -24,7 +24,7 @@ export function Locations() {
         eyebrow="Locations"
         title={
           <>
-            Photo booths in <em className="text-olive">fifteen cities</em>
+            Photo booths <em className="text-olive">across India</em>
           </>
         }
         intro={`Indian Booths is based in Delhi NCR and takes rental and purchase enquiries across India. Each city page covers local venue types, planning notes and the formats that suit them.`}

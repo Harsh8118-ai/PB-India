@@ -11,7 +11,7 @@ const faqs: FaqItem[] = [
   { q: 'How do I choose between photo booth formats?', a: 'Start with what you want guests to leave with: a printed keepsake, a video clip or a digital artwork. Then consider space, throughput and how much branding you need. The comparison table above and our guide to types of photo booths can help.' },
   { q: 'Are all formats available to rent and to buy?', a: 'Yes. Every format on this page is available through both a rental journey and a purchase journey.' },
   { q: 'Do the specifications reflect fixed hardware?', a: 'No. They are proposed standard configurations, with optional upgrades marked separately. Final hardware, dimensions and capacities are confirmed in your quote.' },
-  { q: 'Which cities do these booths cover?', a: 'Enquiries are open across fifteen cities. See the locations page for the list.' },
+  { q: 'Which cities do these booths cover?', a: 'Enquiries are open across our listed service locations. See the locations page for current coverage.' },
 ]
 
 const goals = [

@@ -1,0 +1,363 @@
+diff --git a/app/locations/page.tsx b/app/locations/page.tsx
+index 2db9d89291e70e2b208e53ff04fabc9ce91d2be6..777d9c68efb9d8e24f273237ba8815e233e960ea 100644
+--- a/app/locations/page.tsx
++++ b/app/locations/page.tsx
+@@ -7,7 +7,7 @@ import { breadcrumbListSchema } from '@/lib/structured-data'
+ 
+ export const metadata: Metadata = buildMetadata({
+   title: 'Photo Booth Services by City Across India',
+-  description: 'Photo booth rental and purchase enquiries in 15 Indian cities, from Delhi and Mumbai to Bengaluru, Hyderabad, Jaipur and Udaipur. Choose your city.',
++  description: 'Photo booth rental and purchase enquiries across Delhi NCR and Indian event destinations. Choose your city to explore experiences and request a quote.',
+   path: '/locations',
+ })
+ 
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index 8ee55dcf8d6b8daa81d4882a8d8ee6cfe26b11c0..18d7181b7f1dbef19599cab2948fa610915a2949 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -1,3 +1,4 @@
++import { ghaziabadPage } from '@/data/ghaziabad-page'
+ import type { ComponentType } from 'react'
+ import { DelhiLanding } from './custom/delhi/delhi-landing'
+ import { noidaPage } from '@/data/noida-page'
+@@ -33,6 +34,7 @@ export interface CityExtension {
+  * `data/cities.ts`, which needs no code at all.
+  */
+ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
++  ghaziabad: { experience: ghaziabadPage },
+   delhi: { Page: DelhiLanding },
+   noida: { experience: noidaPage },
+   gurugram: { experience: gurugramPage },
+diff --git a/components/city-landing/city-landing.tsx b/components/city-landing/city-landing.tsx
+index bf91420f8dd5ef536aba52af39f8e1fc8af24c26..ad71231c3a6fdaddeac5efd23fc6f8ba105100ae 100644
+--- a/components/city-landing/city-landing.tsx
++++ b/components/city-landing/city-landing.tsx
+@@ -24,7 +24,7 @@ const process = [
+ ]
+ 
+ /**
+- * City landing page, used for all 15 cities.
++ * Default city landing page for locations without a custom experience.
+  *
+  * One component, driven entirely by the city record in `data/cities.ts`, so a new
+  * city needs no code. All standard sections are static Server Component code
+diff --git a/components/locations/locations.tsx b/components/locations/locations.tsx
+index ec1b8d5ba69c6792c85fecbbb96136eae858ce52..2205adbea5328a3fe5d3f3bd419cfc0ace858c9d 100644
+--- a/components/locations/locations.tsx
++++ b/components/locations/locations.tsx
+@@ -8,9 +8,9 @@ import { crumbs } from '@/lib/breadcrumbs'
+ import type { Faq as FaqItem } from '@/types/product'
+ 
+ const faqs: FaqItem[] = [
+-  { q: 'Which cities do you cover?', a: 'Rental and purchase enquiries are open for Delhi, Noida, Gurugram, Faridabad, Jaipur, Udaipur, Dehradun, Chandigarh, Mumbai, Pune, Bengaluru, Hyderabad, Ahmedabad, Gandhinagar and Bhopal.' },
+-  { q: 'Is every booth available in every city?', a: 'All nine formats are offered for enquiry in each listed city. Availability for your date and venue is confirmed when you enquire.' },
+-  { q: 'My city is not listed. Can I still enquire?', a: 'Yes. Choose “Other city” in the enquiry form and tell us your venue and date. We will confirm whether we can support it.' },
++  { q: 'Which cities do you cover?', a: 'Rental and purchase enquiries are open across the service cities listed above, with availability confirmed for your date and venue.' },
++  { q: 'Is every booth available in every city?', a: 'All catalogue formats are offered for enquiry in each listed city. Availability for your date and venue is confirmed when you enquire.' },
++  { q: 'My city is not listed. Can I still enquire?', a: 'Yes. Contact us with your event city, venue and date. We will confirm whether we can support it.' },
+ ]
+ 
+ /**
+@@ -24,7 +24,7 @@ export function Locations() {
+         eyebrow="Locations"
+         title={
+           <>
+-            Photo booths in <em className="text-olive">fifteen cities</em>
++            Photo booths <em className="text-olive">across India</em>
+           </>
+         }
+         intro={`Indian Booths is based in Delhi NCR and takes rental and purchase enquiries across India. Each city page covers local venue types, planning notes and the formats that suit them.`}
+diff --git a/components/products-landing/products-landing.tsx b/components/products-landing/products-landing.tsx
+index cbea66afc67ae67ac5185e3d93e3e2ec8b96dcf1..26484d04c5f865342c3eaa88c4965436a9cb9873 100644
+--- a/components/products-landing/products-landing.tsx
++++ b/components/products-landing/products-landing.tsx
+@@ -11,7 +11,7 @@ const faqs: FaqItem[] = [
+   { q: 'How do I choose between photo booth formats?', a: 'Start with what you want guests to leave with: a printed keepsake, a video clip or a digital artwork. Then consider space, throughput and how much branding you need. The comparison table above and our guide to types of photo booths can help.' },
+   { q: 'Are all formats available to rent and to buy?', a: 'Yes. Every format on this page is available through both a rental journey and a purchase journey.' },
+   { q: 'Do the specifications reflect fixed hardware?', a: 'No. They are proposed standard configurations, with optional upgrades marked separately. Final hardware, dimensions and capacities are confirmed in your quote.' },
+-  { q: 'Which cities do these booths cover?', a: 'Enquiries are open across fifteen cities. See the locations page for the list.' },
++  { q: 'Which cities do these booths cover?', a: 'Enquiries are open across our listed service locations. See the locations page for current coverage.' },
+ ]
+ 
+ const goals = [
+diff --git a/components/rent/rent.tsx b/components/rent/rent.tsx
+index 3875d6d61f17097d68cf6a9e86084c8231b0133c..248d9aba7ed754953fc696c9220bfc6a054b9ede 100644
+--- a/components/rent/rent.tsx
++++ b/components/rent/rent.tsx
+@@ -28,7 +28,7 @@ export function Rent() {
+       <PageHero
+         eyebrow="For events · Rent a booth"
+         title="Rental experiences"
+-        intro="Choose the occasion, explore the booths that suit it and send an enquiry with your event details. Every format is available across our fifteen cities, with date-specific availability confirmed when you enquire."
++        intro="Choose the occasion, explore the booths that suit it and send an enquiry with your event details. Explore rental formats across our listed service locations, with date-specific availability confirmed when you enquire."
+         crumbs={crumbs.rent}
+       >
+         <EnquiryLink intent="rent" className="self-start" location="rent-hero">
+diff --git a/data/cities.ts b/data/cities.ts
+index 38b77f79b5a00738515405caf2c040f542ac5f65..639d3648757c4cad233fc4e03428cae810ac8a86 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -13,7 +13,7 @@ import { images } from './images'
+  *    date-specific availability confirmed at enquiry.
+  *  - Every section below is written per city so pages are not interchangeable.
+  *
+- * `productNotes` holds one note for each of the nine booths (display order).
++ * `productNotes` holds city-specific notes for the catalogue (display order).
+  */
+ export const cities: City[] = [
+   {
+@@ -110,7 +110,7 @@ export const cities: City[] = [
+         a: 'Yes, purchase enquiries are accepted for our nine existing formats. Tell us whether you are adding to an event business or beginning a new venture so we can discuss the configuration, optional upgrades and quote.',
+       },
+     ],
+-    nearby: ['noida', 'gurugram', 'faridabad'],
++    nearby: ['noida', 'gurugram', 'ghaziabad', 'faridabad'],
+     areas: ['South Delhi', 'Aerocity', 'Central Delhi', 'West Delhi', 'Dwarka'],
+     image: images.delhiHero,
+   },
+@@ -231,7 +231,7 @@ export const cities: City[] = [
+         a: 'Print-based formats use media at a rate that depends on footfall, so share your expected visitor numbers. We plan media for each day and can suggest a second printer or station if queues are likely.',
+       },
+     ],
+-    nearby: ['delhi', 'gurugram', 'faridabad'],
++    nearby: ['delhi', 'ghaziabad', 'gurugram', 'faridabad'],
+     areas: ['Sector 18', 'Sector 62', 'Greater Noida', 'Noida Extension'],
+     image: null,
+   },
+@@ -353,6 +353,100 @@ export const cities: City[] = [
+     areas: ['Golf Course Road', 'DLF Cyber City', 'Sohna Road', 'MG Road'],
+     image: null,
+   },
++  {
++    slug: 'ghaziabad',
++    name: 'Ghaziabad',
++    state: 'Uttar Pradesh',
++    seo: {
++      title: 'Photo Booth Rental in Ghaziabad',
++      description: 'Premium photo booth rentals in Ghaziabad for luxury weddings, corporate events, brand activations and private celebrations. Explore booths and get a WhatsApp quote.',
++      image: images.galleryFamily,
++    },
++    tagline: 'Premium photo experiences for banquet weddings, company events and brand activations across Ghaziabad. Compare formats and request your personalised quote on WhatsApp.',
++    blurb: 'Banquet weddings, corporate events and residential celebrations',
++    intro: [
++      'Plan photo booth rentals around your specific Ghaziabad event, whether it is a reception in Vaishali, a clubhouse function in Indirapuram or Raj Nagar Extension, or a company gathering around Sahibabad. Share the exact venue, timing and access requirements when you enquire.',
++      'Indian Booths offers rental and equipment purchase enquiries for Ghaziabad. Compare booth experiences around the guest profile, creative direction, desired keepsake and available event space.',
++    ],
++    weddings: {
++      heading: 'Luxury wedding photo booth rentals in Ghaziabad',
++      text: 'Wedding and private-event enquiries include formal banquet receptions, engagements, sangeet evenings and residential celebrations. Choose a mirror, magazine or vintage setup around the décor, or personalised prints for an event where guests want a keepsake.',
++    },
++    corporate: {
++      heading: 'Corporate photo booth rentals and brand activations in Ghaziabad',
++      text: 'For company celebrations, dealer meetings and retail campaigns, discuss brand-approved artwork, portrait style, printed or digital deliverables and the event programme. Confirm the designated installation space and permissions with the organiser.',
++    },
++    localContext: [
++      {
++        title: 'Banquets and private functions',
++        text: 'Discuss the booth placement, wedding artwork, venue access and guest circulation with the planner before confirming a format.',
++      },
++      {
++        title: 'Residential clubhouses',
++        text: 'For society and family events, confirm management permission, lift or vehicle access, suitable power, event timing and available floor space.',
++      },
++      {
++        title: 'Business and retail events',
++        text: 'For corporate gatherings and brand activations, agree the installation area, operating schedule, branding approvals and guest workflow with your organiser.',
++      },
++    ],
++    eventSlugs: ['weddings', 'corporate-events', 'brand-activations', 'private-celebrations', 'exhibitions'],
++    venueSetup: [
++      'For banquet halls, share the access route, lift dimensions, power provision and available booth footprint before booking.',
++      'For residential society events, confirm clubhouse or common-area permission, security entry and permitted setup and breakdown timings.',
++      'For company and retail events, provide approved artwork, the venue contact and installation or display restrictions.',
++      'Share a sheltered, level position and weather alternative for any outdoor event.',
++    ],
++    bookingNote: 'Send your date, exact Ghaziabad venue, expected guest count, function schedule and the booth experience you prefer. Availability and event requirements are confirmed in your quote.',
++    productNotes: [
++      { slug: '360-photo-booth', note: 'Video-led guest interaction for sangeet evenings, launches and company celebrations, subject to venue clearances.' },
++      { slug: 'magazine-photo-booth', note: 'Personalised editorial covers for banquet receptions, recognition evenings and brand-led Ghaziabad events.' },
++      { slug: 'mirror-photo-booth', note: 'A refined portrait experience for formal engagement functions and elegant banquet receptions.' },
++      { slug: 'vintage-photo-booth', note: 'A classic cabin for celebrations where the photo booth should complement the décor.' },
++      { slug: 'ai-photo-booth', note: 'Creative portraits for company campaigns, product launches and interactive retail events; confirm the supported configuration.' },
++      { slug: 'dslr-photo-booth', note: 'Camera-led portraits suitable for business gatherings, company recognition and formal guest photography.' },
++      { slug: 'instant-photo-booth', note: 'Physical photo keepsakes for clubhouse functions, company events and retail giveaways.' },
++      { slug: 'strip-photo-booth', note: 'A multi-frame print format for informal gatherings, engagement functions and family celebrations.' },
++      { slug: 'magnet-photo-booth', note: 'A personalised photo magnet for brand promotions, celebration souvenirs and company events.' },
++    ],
++    faqs: [
++      {
++        q: 'How much does a photo booth rental cost in Ghaziabad?',
++        a: 'The quote depends on the booth format, event duration, venue, guest participation, artwork and output requirements. Select Ghaziabad and your preferred experience in the pricing selector or send your event requirements on WhatsApp for a tailored quotation.',
++      },
++      {
++        q: 'Which photo booth is suitable for a luxury wedding in Ghaziabad?',
++        a: 'A mirror or magazine booth can complement a formal banquet reception, while a vintage or instant-print setup may suit an engagement or family function. For a sangeet, consider a 360 booth if the venue can provide the required clearances.',
++      },
++      {
++        q: 'Can I rent a photo booth for a society event in Indirapuram or Raj Nagar Extension?',
++        a: 'Residential and private-event enquiries are welcome. Share the clubhouse or event venue, management permissions, timing, guest count and available space so a suitable setup can be discussed.',
++      },
++      {
++        q: 'Do you take corporate event enquiries near Sahibabad?',
++        a: 'Yes, enquiries are open for company gatherings, awards, dealer meetings and brand activations. Share your designated event space, access requirements, event schedule and branding brief to confirm feasibility.',
++      },
++      {
++        q: 'Can a photo booth be customised for our wedding or brand?',
++        a: 'Discuss personalised covers, approved company logos, artwork and compatible print or digital templates with us. The final customisation options depend on the selected format and agreed configuration.',
++      },
++      {
++        q: 'Can I hire a booth for a mall or showroom activation in Ghaziabad?',
++        a: 'Retail and promotional event enquiries are welcome, subject to the property’s permission and practical setup requirements. Provide the approved display area, event dates, expected visitor flow and desired output.',
++      },
++      {
++        q: 'Can I purchase photo booth equipment in Ghaziabad?',
++        a: 'Equipment purchase enquiries are welcome from agencies, photographers, venues and entrepreneurs. Share your intended use, available space and preferred workflow to discuss a configuration and separate purchase quotation.',
++      },
++      {
++        q: 'Do you cover nearby Noida and Delhi as well?',
++        a: 'Rental enquiries are open across our listed Delhi NCR locations. Share the exact venue if you are planning functions across different cities, so event availability, transport and installation requirements can be confirmed.',
++      },
++    ],
++    nearby: ['delhi', 'noida', 'gurugram', 'faridabad'],
++    areas: ['Indirapuram', 'Vaishali', 'Raj Nagar Extension', 'Sahibabad'],
++    image: null,
++  },
+   {
+     slug: 'jaipur',
+     name: 'Jaipur',
+diff --git a/data/faqs.ts b/data/faqs.ts
+index c4515da018092dbcd854e6d49f97e956112c6236..1f50ad959ad0746eff3ae078d4f5ac94bb897f87 100644
+--- a/data/faqs.ts
++++ b/data/faqs.ts
+@@ -4,7 +4,7 @@ export const homeFaqs: Faq[] = [
+   { q: 'What is Indian Booths?', a: 'Indian Booths offers premium photo booth rentals and equipment across India, with interactive experiences for corporate events, brand activations, luxury weddings and private celebrations.' },
+   { q: 'Which photo booth formats do you offer?', a: 'Explore formats including magazine, vintage, instant, mirror, strip, magnet, 360, AI and DSLR photo booths. Each experience has its own page explaining how it works and its proposed specifications. See our complete catalogue for the latest options.' },
+   { q: 'Can I both rent and buy?', a: 'Yes. Rental is intended for events; purchase suits entrepreneurs, photographers and event companies. Configuration and availability are confirmed during your enquiry.' },
+-  { q: 'Which cities do you serve?', a: 'We are based in Delhi NCR and take enquiries across our listed service locations, including Delhi, Noida, Gurugram, Faridabad, Mumbai, Jaipur, Udaipur, Pune, Bengaluru and Hyderabad. See the locations page for the current coverage and confirm your event date and venue with us.' },
++  { q: 'Which cities do you serve?', a: 'We are based in Delhi NCR and take enquiries across our listed service locations, including Delhi, Noida, Gurugram, Ghaziabad, Faridabad, Mumbai, Jaipur, Udaipur, Pune, Bengaluru and Hyderabad. See the locations page for the current coverage and confirm your event date and venue with us.' },
+   { q: 'How do I enquire?', a: 'Use the WhatsApp quote button and share your preferred booth, city, event date, venue and guest requirements. You do not need to fill in an enquiry form to request a personalised quote.' },
+   { q: 'How much does photo booth rental cost in India?', a: 'Pricing depends on the format, date, duration, branding, deliverables and event location. Use Check pricing to select a booth and city, then request a personalised quote on WhatsApp. Online rates are not published yet.' },
+   { q: 'Can a photo booth be customised for a corporate event or wedding?', a: 'Discuss your brand guidelines, logo, colours, photo templates, booth presentation and output requirements with us. Customisation options are confirmed based on the chosen format and agreed configuration.' },
+diff --git a/data/ghaziabad-page.ts b/data/ghaziabad-page.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..5c61a72b485413465fb3974958bab8cc33523781
+--- /dev/null
++++ b/data/ghaziabad-page.ts
+@@ -0,0 +1,83 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Ghaziabad's own event-market guidance for the shared city experience.
++ * Concept illustrations are labelled by the layout; add only approved,
++ * authentic event photography to the gallery. */
++export const ghaziabadPage = {
++  heroHeading: 'Premium Photo Booth Rentals in Ghaziabad',
++  heroImage: images.galleryFamily,
++  featured: [
++    { slug: 'magazine-photo-booth', fit: 'Luxury receptions · Company celebrations · Launches' },
++    { slug: 'mirror-photo-booth', fit: 'Banquet weddings · Engagement portraits' },
++    { slug: 'instant-photo-booth', fit: 'Society events · Branded prints · Family keepsakes' },
++    { slug: 'vintage-photo-booth', fit: 'Wedding décor · Private celebrations' },
++  ],
++  events: [
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'Employee celebrations, business gatherings, dealer conferences and annual days.',
++      heading: 'Corporate photo booth rentals in Ghaziabad',
++      description: 'For a company recognition evening, business conference or staff celebration around Ghaziabad and Sahibabad, choose an experience that fits the programme and your brand. A DSLR booth can provide formal portraits, a magazine frame can reflect an achievement theme or company identity, and an instant-print station can give employees and guests a keepsake to take home.',
++      eventType: 'Corporate event or company celebration',
++      recommendations: ['dslr-photo-booth', 'magazine-photo-booth', 'instant-photo-booth', 'strip-photo-booth'],
++      planning: [
++        { title: 'Fit the company programme', text: 'Share the agenda, expected guest groups, event timing and planned portrait sessions so the booth can complement rather than interrupt the function.' },
++        { title: 'Confirm company artwork', text: 'Discuss approved logos, recognition or campaign themes and whether the output will be individual portraits, team photos or branded prints.' },
++        { title: 'Coordinate site and hospitality access', text: 'For an office, hotel or industrial campus, share the designated event space, security permissions, power and agreed delivery and set-up window.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'Retail launches, showroom events, community campaigns and exhibitions.',
++      heading: 'Photo booths for retail and brand activations in Ghaziabad',
++      description: 'Whether the campaign is a showroom opening, a retail promotion in a shopping destination or an exhibition stand, plan the photo experience around a clear audience action and brand identity. Instant prints and photo magnets can support take-home giveaways, while an editorial magazine frame or an AI portrait concept can be developed around the creative brief.',
++      eventType: 'Brand activation or retail launch',
++      recommendations: ['instant-photo-booth', 'magnet-photo-booth', 'magazine-photo-booth', 'ai-photo-booth'],
++      planning: [
++        { title: 'Confirm placement and permissions', text: 'Share the display footprint, property or mall approvals, approach routes and permitted installation hours, especially where the event operates in a shared public space.' },
++        { title: 'Plan the visitor interaction', text: 'Decide whether the experience is a quick portrait, branded giveaway or creative digital interaction. Keep space for the queue clear of the storefront and other guests.' },
++        { title: 'Agree the deliverables', text: 'Discuss artwork approval, expected print volumes, digital sharing and guest consent requirements as applicable to the campaign. Agencies can raise white-label needs during enquiry.' },
++      ],
++    },
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Banquet receptions, engagement evenings, sangeet and family celebrations.',
++      heading: 'Luxury wedding photo booth rentals in Ghaziabad',
++      description: 'From a banquet reception to a more intimate engagement celebration in Indirapuram, Vaishali or Raj Nagar Extension, a photo booth can become part of the wedding décor and the guest experience. A magazine cover can be personalised around the couple, an interactive mirror suits formal reception portraits, and a vintage or print-based format gives families a physical keepsake. A movement-led 360 experience is an option for a sangeet where the venue provides suitable clearances.',
++      eventType: 'Wedding or private celebration',
++      recommendations: ['mirror-photo-booth', 'magazine-photo-booth', 'vintage-photo-booth', 'instant-photo-booth', '360-photo-booth'],
++      planning: [
++        { title: 'Choose the experience per function', text: 'Discuss a polished portrait setup for the reception and simpler prints for the engagement or a movement-led experience for the sangeet, depending on the guest profile.' },
++        { title: 'Coordinate artwork with the décor', text: 'Share invitation colours, names, layout preferences and planner references to discuss a personalised cover or print design.' },
++        { title: 'Prepare the banquet or clubhouse', text: 'Confirm lift and entry access, floor space, power, arrival timing and a clear guest circulation route. For outdoor or lawn functions, discuss shelter and a weather alternative.' },
++      ],
++      image: images.galleryWedding,
++    },
++  ],
++  pricingIntro: 'Photo booth rental prices in Ghaziabad depend on the experience and the event requirements. A banquet reception, a residential clubhouse celebration and a retail activation have different operating hours, footprints and output expectations. Select your preferred booth and location or share your venue and date on WhatsApp for a personalised quote.',
++  pricingFactors: [
++    { title: 'Booth and event hours', text: 'The requested format, event schedule and any separate function or installation periods.' },
++    { title: 'Guest profile and output', text: 'Expected participation, session flow, print quantities, digital delivery and the agreed staffing requirements.' },
++    { title: 'Personalisation and branding', text: 'Custom wedding covers, company logos, approved campaign assets and requested output options.' },
++    { title: 'Venue and access requirements', text: 'Banquet or clubhouse rules, mall permissions, load-in access, travel and the agreed electrical arrangements.' },
++  ],
++  principles: [
++    { title: 'Presentation that fits your occasion', text: 'Choose the booth design around a formal reception, intimate family gathering or premium brand experience.' },
++    { title: 'Clear creative approvals', text: 'Discuss the couple’s aesthetic or company brand identity and confirm approved artwork before the event.' },
++    { title: 'Thoughtful placement', text: 'Plan equipment footprint, guest access and circulation with the organiser, particularly at shared residential and retail venues.' },
++    { title: 'Confirmed scope and availability', text: 'Agree event timing, configuration, output and venue arrangements during the quotation process.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'Indirapuram', context: 'Private functions, clubhouse events and weddings.' },
++    { name: 'Vaishali', context: 'Banquet celebrations, hospitality gatherings and local retail events.' },
++    { name: 'Raj Nagar Extension', context: 'Residential society events, engagements and family functions.' },
++    { name: 'Sahibabad', context: 'Business events, dealer meetings, company annual days and approved venue installations.' },
++  ],
++  purchaseDescription: 'For Ghaziabad-based event planners, photographers and agency operators, discuss equipment configurations based on your event market, available operating space, output workflow and support requirements. A purchase quote is separate from an event rental enquiry.',
++  guideSlugs: ['best-photo-booth-ideas-for-luxury-weddings', 'photo-booth-rental-cost-in-india', 'how-to-choose-a-photo-booth-for-corporate-events'],
++} satisfies CityExperienceContent
+diff --git a/next.config.mjs b/next.config.mjs
+index 0f4279cbca0731927cae9e590dedebbab0140900..745c6e4439c87358aed6ba56318cf7a198ee8a88 100644
+--- a/next.config.mjs
++++ b/next.config.mjs
+@@ -1,7 +1,7 @@
+ /** @type {import('next').NextConfig} */
+ 
+ const CITY_PREFIX = 'photo-booth-services-in-'
+-const citySlugs = ['delhi', 'noida', 'gurugram', 'jaipur', 'udaipur', 'dehradun', 'chandigarh', 'mumbai', 'bengaluru', 'ahmedabad', 'gandhinagar', 'pune', 'bhopal', 'faridabad', 'hyderabad']
++const citySlugs = ['delhi', 'noida', 'gurugram', 'ghaziabad', 'jaipur', 'udaipur', 'dehradun', 'chandigarh', 'mumbai', 'bengaluru', 'ahmedabad', 'gandhinagar', 'pune', 'bhopal', 'faridabad', 'hyderabad']
+ const productSlugs = ['360-photo-booth', 'ai-photo-booth', 'dslr-photo-booth', 'magazine-photo-booth', 'vintage-photo-booth', 'instant-photo-booth', 'mirror-photo-booth', 'strip-photo-booth', 'magnet-photo-booth']
+ 
+ // Booth pages from the previous "Photo Booth India" site.
+diff --git a/types/city.ts b/types/city.ts
+index ffe22736a5666495b336f1f5d37cafd57dd9c291..34774b75e4c970c49d02ea40c8b0193b0a65887c 100644
+--- a/types/city.ts
++++ b/types/city.ts
+@@ -4,6 +4,7 @@ export type CitySlug =
+   | 'delhi'
+   | 'noida'
+   | 'gurugram'
++  | 'ghaziabad'
+   | 'jaipur'
+   | 'udaipur'
+   | 'dehradun'
+@@ -70,7 +71,7 @@ export interface City {
+   venueSetup: string[]
+   /** City-specific line shown in the booking process. */
+   bookingNote: string
+-  /** One city-specific note for each of the nine booths. */
++  /** City-specific product notes; newly added formats can use their catalogue summary. */
+   productNotes: { slug: ProductSlug; note: string }[]
+   faqs: Faq[]
+   nearby: CitySlug[]

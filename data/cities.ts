@@ -13,7 +13,7 @@ import { images } from './images'
  *    date-specific availability confirmed at enquiry.
  *  - Every section below is written per city so pages are not interchangeable.
  *
- * `productNotes` holds one note for each of the nine booths (display order).
+ * `productNotes` holds city-specific notes for the catalogue (display order).
  */
 export const cities: City[] = [
   {
@@ -110,7 +110,7 @@ export const cities: City[] = [
         a: 'Yes, purchase enquiries are accepted for our nine existing formats. Tell us whether you are adding to an event business or beginning a new venture so we can discuss the configuration, optional upgrades and quote.',
       },
     ],
-    nearby: ['noida', 'gurugram', 'faridabad'],
+    nearby: ['noida', 'gurugram', 'ghaziabad', 'faridabad'],
     areas: ['South Delhi', 'Aerocity', 'Central Delhi', 'West Delhi', 'Dwarka'],
     image: images.delhiHero,
   },
@@ -231,7 +231,7 @@ export const cities: City[] = [
         a: 'Print-based formats use media at a rate that depends on footfall, so share your expected visitor numbers. We plan media for each day and can suggest a second printer or station if queues are likely.',
       },
     ],
-    nearby: ['delhi', 'gurugram', 'faridabad'],
+    nearby: ['delhi', 'ghaziabad', 'gurugram', 'faridabad'],
     areas: ['Sector 18', 'Sector 62', 'Greater Noida', 'Noida Extension'],
     image: null,
   },
@@ -351,6 +351,100 @@ export const cities: City[] = [
     ],
     nearby: ['delhi', 'noida', 'faridabad'],
     areas: ['Golf Course Road', 'DLF Cyber City', 'Sohna Road', 'MG Road'],
+    image: null,
+  },
+  {
+    slug: 'ghaziabad',
+    name: 'Ghaziabad',
+    state: 'Uttar Pradesh',
+    seo: {
+      title: 'Photo Booth Rental in Ghaziabad',
+      description: 'Premium photo booth rentals in Ghaziabad for luxury weddings, corporate events, brand activations and private celebrations. Explore booths and get a WhatsApp quote.',
+      image: images.galleryFamily,
+    },
+    tagline: 'Premium photo experiences for banquet weddings, company events and brand activations across Ghaziabad. Compare formats and request your personalised quote on WhatsApp.',
+    blurb: 'Banquet weddings, corporate events and residential celebrations',
+    intro: [
+      'Plan photo booth rentals around your specific Ghaziabad event, whether it is a reception in Vaishali, a clubhouse function in Indirapuram or Raj Nagar Extension, or a company gathering around Sahibabad. Share the exact venue, timing and access requirements when you enquire.',
+      'Indian Booths offers rental and equipment purchase enquiries for Ghaziabad. Compare booth experiences around the guest profile, creative direction, desired keepsake and available event space.',
+    ],
+    weddings: {
+      heading: 'Luxury wedding photo booth rentals in Ghaziabad',
+      text: 'Wedding and private-event enquiries include formal banquet receptions, engagements, sangeet evenings and residential celebrations. Choose a mirror, magazine or vintage setup around the décor, or personalised prints for an event where guests want a keepsake.',
+    },
+    corporate: {
+      heading: 'Corporate photo booth rentals and brand activations in Ghaziabad',
+      text: 'For company celebrations, dealer meetings and retail campaigns, discuss brand-approved artwork, portrait style, printed or digital deliverables and the event programme. Confirm the designated installation space and permissions with the organiser.',
+    },
+    localContext: [
+      {
+        title: 'Banquets and private functions',
+        text: 'Discuss the booth placement, wedding artwork, venue access and guest circulation with the planner before confirming a format.',
+      },
+      {
+        title: 'Residential clubhouses',
+        text: 'For society and family events, confirm management permission, lift or vehicle access, suitable power, event timing and available floor space.',
+      },
+      {
+        title: 'Business and retail events',
+        text: 'For corporate gatherings and brand activations, agree the installation area, operating schedule, branding approvals and guest workflow with your organiser.',
+      },
+    ],
+    eventSlugs: ['weddings', 'corporate-events', 'brand-activations', 'private-celebrations', 'exhibitions'],
+    venueSetup: [
+      'For banquet halls, share the access route, lift dimensions, power provision and available booth footprint before booking.',
+      'For residential society events, confirm clubhouse or common-area permission, security entry and permitted setup and breakdown timings.',
+      'For company and retail events, provide approved artwork, the venue contact and installation or display restrictions.',
+      'Share a sheltered, level position and weather alternative for any outdoor event.',
+    ],
+    bookingNote: 'Send your date, exact Ghaziabad venue, expected guest count, function schedule and the booth experience you prefer. Availability and event requirements are confirmed in your quote.',
+    productNotes: [
+      { slug: '360-photo-booth', note: 'Video-led guest interaction for sangeet evenings, launches and company celebrations, subject to venue clearances.' },
+      { slug: 'magazine-photo-booth', note: 'Personalised editorial covers for banquet receptions, recognition evenings and brand-led Ghaziabad events.' },
+      { slug: 'mirror-photo-booth', note: 'A refined portrait experience for formal engagement functions and elegant banquet receptions.' },
+      { slug: 'vintage-photo-booth', note: 'A classic cabin for celebrations where the photo booth should complement the décor.' },
+      { slug: 'ai-photo-booth', note: 'Creative portraits for company campaigns, product launches and interactive retail events; confirm the supported configuration.' },
+      { slug: 'dslr-photo-booth', note: 'Camera-led portraits suitable for business gatherings, company recognition and formal guest photography.' },
+      { slug: 'instant-photo-booth', note: 'Physical photo keepsakes for clubhouse functions, company events and retail giveaways.' },
+      { slug: 'strip-photo-booth', note: 'A multi-frame print format for informal gatherings, engagement functions and family celebrations.' },
+      { slug: 'magnet-photo-booth', note: 'A personalised photo magnet for brand promotions, celebration souvenirs and company events.' },
+    ],
+    faqs: [
+      {
+        q: 'How much does a photo booth rental cost in Ghaziabad?',
+        a: 'The quote depends on the booth format, event duration, venue, guest participation, artwork and output requirements. Select Ghaziabad and your preferred experience in the pricing selector or send your event requirements on WhatsApp for a tailored quotation.',
+      },
+      {
+        q: 'Which photo booth is suitable for a luxury wedding in Ghaziabad?',
+        a: 'A mirror or magazine booth can complement a formal banquet reception, while a vintage or instant-print setup may suit an engagement or family function. For a sangeet, consider a 360 booth if the venue can provide the required clearances.',
+      },
+      {
+        q: 'Can I rent a photo booth for a society event in Indirapuram or Raj Nagar Extension?',
+        a: 'Residential and private-event enquiries are welcome. Share the clubhouse or event venue, management permissions, timing, guest count and available space so a suitable setup can be discussed.',
+      },
+      {
+        q: 'Do you take corporate event enquiries near Sahibabad?',
+        a: 'Yes, enquiries are open for company gatherings, awards, dealer meetings and brand activations. Share your designated event space, access requirements, event schedule and branding brief to confirm feasibility.',
+      },
+      {
+        q: 'Can a photo booth be customised for our wedding or brand?',
+        a: 'Discuss personalised covers, approved company logos, artwork and compatible print or digital templates with us. The final customisation options depend on the selected format and agreed configuration.',
+      },
+      {
+        q: 'Can I hire a booth for a mall or showroom activation in Ghaziabad?',
+        a: 'Retail and promotional event enquiries are welcome, subject to the property’s permission and practical setup requirements. Provide the approved display area, event dates, expected visitor flow and desired output.',
+      },
+      {
+        q: 'Can I purchase photo booth equipment in Ghaziabad?',
+        a: 'Equipment purchase enquiries are welcome from agencies, photographers, venues and entrepreneurs. Share your intended use, available space and preferred workflow to discuss a configuration and separate purchase quotation.',
+      },
+      {
+        q: 'Do you cover nearby Noida and Delhi as well?',
+        a: 'Rental enquiries are open across our listed Delhi NCR locations. Share the exact venue if you are planning functions across different cities, so event availability, transport and installation requirements can be confirmed.',
+      },
+    ],
+    nearby: ['delhi', 'noida', 'gurugram', 'faridabad'],
+    areas: ['Indirapuram', 'Vaishali', 'Raj Nagar Extension', 'Sahibabad'],
     image: null,
   },
   {
@@ -1344,14 +1438,15 @@ export const cities: City[] = [
     name: 'Faridabad',
     state: 'Haryana',
     seo: {
-      title: 'Photo Booth Services in Faridabad: Rent or Buy',
-      description: 'Rent or buy a photo booth in Faridabad for industrial events, crafts fairs, weddings and celebrations. Compare formats and read local planning notes.',
+      title: 'Photo Booth Rental in Faridabad',
+      description: 'Premium photo booth rentals in Faridabad for company events, dealer meets, exhibitions and luxury weddings. Compare experiences and get a WhatsApp quote.',
+      image: images.intro,
     },
-    tagline: 'Photo booths for Faridabad’s industry, fairs and family celebrations.',
+    tagline: 'Premium photo experiences for company recognition events, brand activations and luxury weddings in Faridabad. Explore your options and request a personalised quote on WhatsApp.',
     blurb: 'Industrial firms, crafts fairs and family celebrations',
     intro: [
-      'Faridabad is an industrial city in the Delhi region, bordering the capital. Manufacturing and trading firms host annual days and dealer events, while families hold weddings and celebrations in banquet halls across the city.',
-      'The city is also known for the annual Surajkund crafts fair held nearby. Indian Booths offers rental and purchase enquiries in Faridabad across nine photo booth formats.',
+      'Faridabad’s manufacturing and trading businesses, city banquet venues and event settings around Surajkund Road call for different experiences. Share the exact venue, schedule and access requirements when planning a photo booth rental.',
+      'Indian Booths offers photo booth rental enquiries for Faridabad corporate events, exhibitions and weddings. Compare the experiences based on your guests, available space and preferred output; equipment purchase enquiries are also welcome.',
     ],
     weddings: {
       heading: 'Weddings and celebrations in Faridabad',
@@ -1359,7 +1454,7 @@ export const cities: City[] = [
     },
     corporate: {
       heading: 'Corporate and industrial events in Faridabad',
-      text: 'Manufacturing and trading firms host annual days, dealer meets and awards, and the nearby crafts fair draws large crowds each winter. DSLR and magazine booths suit awards and dealer meets, while instant and magnet booths work well as stall activations.',
+      text: 'Manufacturing and trading firms host annual days, dealer meets and awards. DSLR and magazine booths suit recognition portraits, while instant and magnet booths can provide take-home keepsakes at approved exhibition stalls.',
     },
     localContext: [
       {
@@ -1368,18 +1463,18 @@ export const cities: City[] = [
       },
       {
         title: 'Crafts fairs and exhibitions',
-        text: 'The nearby Surajkund crafts fair draws large crowds each winter. Stall activations need compact footprints and clear branding.',
+        text: 'For fairs and exhibitions around Surajkund, stall activations need suitable footprints, approved branding and the organiser’s consent.',
       },
       {
         title: 'Weddings and community events',
         text: 'Banquet halls and community spaces host weddings and festivals, often with large guest lists and mixed age groups.',
       },
     ],
-    eventSlugs: ['corporate-events', 'exhibitions', 'weddings', 'private-celebrations'],
+    eventSlugs: ['corporate-events', 'brand-activations', 'exhibitions', 'weddings', 'private-celebrations'],
     venueSetup: [
       'For fairs and exhibitions, request organiser guidelines on space, power and branding early.',
       'Factory or industrial venues may need safety inductions; share requirements ahead of the date.',
-      'Faridabad is close to Delhi, so events across both can be planned together.',
+      'For banquet venues and industrial campuses, confirm the unloading point, access permissions, designated event area and suitable power before confirming the format.',
     ],
     bookingNote: 'For factory or fair venues, share safety requirements or organiser guidelines with your enquiry.',
     productNotes: [
@@ -1397,19 +1492,35 @@ export const cities: City[] = [
       { slug: 'dslr-photo-booth', note: 'High-quality portraits for company awards and annual days.' },
       {
         slug: 'instant-photo-booth',
-        note: 'Printed photographs suit dealer meets and exhibition stalls where a keepsake brings people back.',
+        note: 'Printed photographs offer a tangible keepsake for dealer meets, family celebrations and approved exhibition stalls.',
       },
       { slug: 'strip-photo-booth', note: 'A simple, familiar format for weddings and community events.' },
       { slug: 'magnet-photo-booth', note: 'A distinctive giveaway for fairs and brand stands.' },
     ],
     faqs: [
       {
+        q: 'How much does a photo booth rental cost in Faridabad?',
+        a: 'The quotation depends on the chosen booth, event hours, venue, estimated participation, custom artwork and print or digital outputs. Choose Faridabad and your preferred booth in the pricing selector, or share your event requirements on WhatsApp for a tailored quote.',
+      },
+      {
+        q: 'Which photo booth is suitable for a luxury wedding in Faridabad?',
+        a: 'A mirror booth can complement a formal banquet reception, a magazine booth can create personalised editorial portraits, and a vintage or strip booth can suit the décor or keepsake preferences. Share the venue and schedule to discuss availability and the appropriate setup.',
+      },
+      {
+        q: 'Can you customise the booth for a company dealer meet or product launch?',
+        a: 'We can discuss logo artwork, brand colours, approved covers and compatible print or digital templates for the selected experience. Share your creative brief and approval contact before the event configuration is confirmed.',
+      },
+      {
+        q: 'Can I request photo booth equipment for purchase in Faridabad?',
+        a: 'Yes, equipment purchase enquiries are welcome. Describe the intended event work, required output and operating space to discuss suitable configurations and a separate purchase quote.',
+      },
+      {
         q: 'Can a photo booth be placed at a trade fair near Faridabad?',
-        a: 'You can enquire for fair and exhibition use. Share the event, stall size and dates, and we will suggest compact formats.',
+        a: 'Rental enquiries for fairs and exhibitions are welcome, subject to organiser approval and site requirements. Share the stall size, event dates and expected visitor flow to discuss appropriate formats.',
       },
       {
         q: 'Do you handle events at factories or industrial sites?',
-        a: 'Rental enquiries include corporate and industrial events. Mention any safety or access requirements when you enquire.',
+        a: 'Corporate and industrial event enquiries are welcome for designated event spaces, subject to venue permission, access and safety requirements. Discuss the site in advance so a suitable setup can be considered.',
       },
       {
         q: 'Is Faridabad covered with Delhi?',
@@ -1421,7 +1532,7 @@ export const cities: City[] = [
       },
       {
         q: 'Which booth suits a mixed-age community celebration in Faridabad?',
-        a: 'Simple formats like strip, instant or magnet booths suit all ages. Share the venue, guest count and event length and we will advise on queue flow and print media.',
+        a: 'Print-based experiences such as strip, instant or magnet booths may suit a mixed-age gathering. Share the guest profile, venue access and event length to discuss accessible placement, guest flow and print quantities.',
       },
     ],
     nearby: ['delhi', 'noida', 'gurugram'],

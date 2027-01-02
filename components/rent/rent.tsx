@@ -28,7 +28,7 @@ export function Rent() {
       <PageHero
         eyebrow="For events · Rent a booth"
         title="Rental experiences"
-        intro="Choose the occasion, explore the booths that suit it and send an enquiry with your event details. Every format is available across our fifteen cities, with date-specific availability confirmed when you enquire."
+        intro="Choose the occasion, explore the booths that suit it and send an enquiry with your event details. Explore rental formats across our listed service locations, with date-specific availability confirmed when you enquire."
         crumbs={crumbs.rent}
       >
         <EnquiryLink intent="rent" className="self-start" location="rent-hero">

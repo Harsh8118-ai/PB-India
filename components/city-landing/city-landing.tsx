@@ -24,7 +24,7 @@ const process = [
 ]
 
 /**
- * City landing page, used for all 15 cities.
+ * Default city landing page for locations without a custom experience.
  *
  * One component, driven entirely by the city record in `data/cities.ts`, so a new
  * city needs no code. All standard sections are static Server Component code

@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 
 const CITY_PREFIX = 'photo-booth-services-in-'
-const citySlugs = ['delhi', 'noida', 'gurugram', 'jaipur', 'udaipur', 'dehradun', 'chandigarh', 'mumbai', 'bengaluru', 'ahmedabad', 'gandhinagar', 'pune', 'bhopal', 'faridabad', 'hyderabad']
+const citySlugs = ['delhi', 'noida', 'gurugram', 'ghaziabad', 'jaipur', 'udaipur', 'dehradun', 'chandigarh', 'mumbai', 'bengaluru', 'ahmedabad', 'gandhinagar', 'pune', 'bhopal', 'faridabad', 'hyderabad']
 const productSlugs = ['360-photo-booth', 'ai-photo-booth', 'dslr-photo-booth', 'magazine-photo-booth', 'vintage-photo-booth', 'instant-photo-booth', 'mirror-photo-booth', 'strip-photo-booth', 'magnet-photo-booth']
 
 // Booth pages from the previous "Photo Booth India" site.

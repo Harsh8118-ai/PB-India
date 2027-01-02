@@ -4,6 +4,7 @@ export type CitySlug =
   | 'delhi'
   | 'noida'
   | 'gurugram'
+  | 'ghaziabad'
   | 'jaipur'
   | 'udaipur'
   | 'dehradun'
@@ -70,7 +71,7 @@ export interface City {
   venueSetup: string[]
   /** City-specific line shown in the booking process. */
   bookingNote: string
-  /** One city-specific note for each of the nine booths. */
+  /** City-specific product notes; newly added formats can use their catalogue summary. */
   productNotes: { slug: ProductSlug; note: string }[]
   faqs: Faq[]
   nearby: CitySlug[]
