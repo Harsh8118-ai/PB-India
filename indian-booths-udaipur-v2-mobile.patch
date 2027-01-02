@@ -1,0 +1,214 @@
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index cf0dee4a1c47b0a91d5ff3319097c2f68de150e9..a204456a00687fbdf21b026ed000e7585449d14f 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -5,6 +5,7 @@ import { noidaPage } from '@/data/noida-page'
+ import { gurugramPage } from '@/data/gurugram-page'
+ import { faridabadPage } from '@/data/faridabad-page'
+ import { jaipurPage } from '@/data/jaipur-page'
++import { udaipurPage } from '@/data/udaipur-page'
+ import type { CityExperienceContent } from '@/types/city-experience'
+ import type { City, CitySectionId, CitySlug } from '@/types/city'
+ 
+@@ -42,4 +43,5 @@ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+   gurugram: { experience: gurugramPage },
+   faridabad: { experience: faridabadPage },
+   jaipur: { experience: jaipurPage },
++  udaipur: { experience: udaipurPage },
+ }
+diff --git a/data/cities.ts b/data/cities.ts
+index 2c410d84498fe363ea95d9bb059e3b8f3990dd10..eeabcc0acd475d576b308a3c722454f307601d4a 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -576,14 +576,15 @@ export const cities: City[] = [
+     name: 'Udaipur',
+     state: 'Rajasthan',
+     seo: {
+-      title: 'Photo Booth Services in Udaipur: Rent or Buy',
+-      description: 'Rent or buy a photo booth in Udaipur for lakeside and palace destination weddings. Compare formats and read planning notes for the city’s venues.',
++      title: 'Photo Booth Rental in Udaipur',
++      description: 'Premium photo booth rentals in Udaipur for lakeside destination weddings, palace receptions, corporate retreats and luxury brand events. Get a tailored quote.',
++      image: images.galleryWedding,
+     },
+-    tagline: 'Photo booths for Udaipur’s lakeside palaces and destination weddings.',
++    tagline: 'Editorial photo experiences for Udaipur destination weddings, lake-view receptions, corporate retreats and premium hospitality events. Request a personalised quote on WhatsApp.',
+     blurb: 'Lake-view palaces and multi-day destination weddings',
+     intro: [
+-      'Udaipur is known for its lakes and palace hotels, and has become a favourite for destination weddings. Celebrations here are often multi-day affairs for guests who have travelled in, held in settings where the scenery is part of the event.',
+-      'Indian Booths helps Udaipur hosts weigh nine photo booth formats, with rental and purchase enquiries open. Because venues here can be hard to reach, logistics are part of the planning from the start.',
++      'From lake-view celebrations around Lake Pichola and Fateh Sagar to banquet functions in Hiran Magri, Udaipur has varied event settings. Confirm each property’s approved installation space and access route before finalising the photo booth format.',
++      'Indian Booths offers photo booth rental enquiries for Udaipur destination weddings, corporate hospitality and brand experiences. Compare the setup around your function schedule, venue access, creative brief and desired keepsake. Equipment purchase enquiries are also welcome.',
+     ],
+     weddings: {
+       heading: 'Weddings and celebrations in Udaipur',
+@@ -607,17 +608,17 @@ export const cities: City[] = [
+         text: 'Heritage and hotel properties often have rules on equipment, timings and power. Confirm these with the venue and your planner early.',
+       },
+     ],
+-    eventSlugs: ['weddings', 'hospitality-events', 'private-celebrations', 'brand-activations'],
++    eventSlugs: ['weddings', 'corporate-events', 'hospitality-events', 'private-celebrations', 'brand-activations'],
+     venueSetup: [
+-      'Ask the venue how equipment reaches the site, including stairs, jetties and vehicle limits.',
+-      'Larger booths may be impractical at island or hilltop venues; choose compact formats where access is limited.',
+-      'Allow extra time for setup, as moving equipment into heritage properties is rarely quick.',
++      'Confirm the authorised unloading point, equipment route, lift or stair dimensions and any venue-managed transfer requirements.',
++      'For restricted-access properties, discuss transportability and the approved footprint before selecting any larger equipment. Confirm venue permission and practical feasibility.',
++      'Agree the setup and breakdown windows with each property. For terraces or waterfront venues, confirm sheltered, level ground, safe power and suitable clearance away from water.',
+     ],
+-    bookingNote: 'Because venues can be hard to reach, share the venue name and access route with your enquiry.',
++    bookingNote: 'Share the precise property, function dates and operating hours, authorised access route and any transfers between locations. Venue permissions, availability and destination logistics are confirmed during enquiry.',
+     productNotes: [
+       {
+         slug: '360-photo-booth',
+-        note: 'Best kept for open terraces or large halls where there is space for the platform; check venue access first.',
++        note: 'A movement-led option for suitable halls or approved outdoor spaces, with level flooring, equipment access and sufficient guest clearances.',
+       },
+       {
+         slug: 'magazine-photo-booth',
+@@ -625,7 +626,7 @@ export const cities: City[] = [
+       },
+       {
+         slug: 'mirror-photo-booth',
+-        note: 'An elegant, framed unit for palace ballrooms, handled carefully on arrival.',
++        note: 'A framed portrait experience for formal ballroom receptions, subject to property access and the agreed installation area.',
+       },
+       {
+         slug: 'vintage-photo-booth',
+@@ -633,7 +634,7 @@ export const cities: City[] = [
+       },
+       {
+         slug: 'ai-photo-booth',
+-        note: 'A novelty for welcome evenings; confirm connectivity at the venue, since lakeside and heritage properties vary.',
++        note: 'A creative digital portrait option for retreats or brand showcases; confirm supported effects and any connectivity requirements.',
+       },
+       {
+         slug: 'dslr-photo-booth',
+@@ -650,13 +651,29 @@ export const cities: City[] = [
+       },
+     ],
+     faqs: [
++      {
++        q: 'How much does a photo booth rental cost in Udaipur?',
++        a: 'Pricing depends on the booth, event dates and operating hours, exact venue, access and transport requirements, artwork, guest participation and desired outputs. Select Udaipur and your booth in the pricing selector or request a tailored quote on WhatsApp.',
++      },
++      {
++        q: 'Can I book photo booths for several functions of an Udaipur destination wedding?',
++        a: 'Multi-function wedding enquiries are welcome. Send the dates, venues, welcome party, mehendi, sangeet and reception timings, and preferred experience for each function. We will discuss the arrangements and confirm feasibility and availability for your schedule.',
++      },
++      {
++        q: 'Can the booth carry our destination wedding artwork?',
++        a: 'Share the wedding stationery, couple’s names, palette and approved artwork references. We can discuss a personalised magazine cover, print template or compatible digital output, subject to the selected format and agreed design.',
++      },
++      {
++        q: 'Do you offer corporate retreat and hospitality-event photo booth rentals in Udaipur?',
++        a: 'Yes, rental enquiries are welcome for retreats, incentive groups, hotel conferences, recognition dinners and brand activations. Share the itinerary, event venue, guest profile and branding brief so the configuration and logistics can be discussed.',
++      },
+       {
+         q: 'Can you set up at a lake-view or island venue?',
+-        a: 'It depends on access. Share the venue name and how equipment will be moved in, and we will confirm which formats are practical.',
++        a: 'Lake-view, island and heritage venue installations are subject to property approval and safe, authorised equipment access. Share the precise venue, approved installation area and transfer constraints so practical formats can be considered.',
+       },
+       {
+         q: 'Which booth suits an Udaipur destination wedding?',
+-        a: 'Formats that sit well in heritage settings, such as the vintage, mirror or magazine booth, are popular choices. A compact instant photo booth also gives travelling guests a printed keepsake.',
++        a: 'A magazine or mirror booth can suit a formal reception, a vintage cabin may complement a heritage-inspired setting where access permits, and an instant or strip booth can offer travelling guests a printed keepsake. Confirm the chosen property and function first.',
+       },
+       {
+         q: 'Can I buy a booth if I plan weddings in Udaipur?',
+@@ -668,7 +685,7 @@ export const cities: City[] = [
+       },
+       {
+         q: 'Which booths are easiest to place at a hard-to-reach Udaipur venue?',
+-        a: 'Compact formats such as instant, strip, magnet and DSLR setups are easier to carry and place than a 360 platform or a cabin. Share how equipment will reach the site and we will advise.',
++        a: 'Consider smaller configurations such as instant, strip, magnet or DSLR experiences where access is limited, subject to their actual dimensions, equipment requirements and venue permissions. Share the installation route before selecting a format.',
+       },
+     ],
+     nearby: ['jaipur', 'ahmedabad'],
+diff --git a/data/udaipur-page.ts b/data/udaipur-page.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..11528a9e825baf3c69e6ca56e4639050d216aed8
+--- /dev/null
++++ b/data/udaipur-page.ts
+@@ -0,0 +1,82 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Udaipur-specific destination-event editorial. Generic concept media is
++ * labelled by the shared layout; no claim of previous palace or lake venues.
++ * Add only approved genuine event photographs to the gallery. */
++export const udaipurPage = {
++  heroHeading: 'Premium Photo Booth Rentals in Udaipur',
++  heroImage: images.galleryWedding,
++  featured: [
++    { slug: 'magazine-photo-booth', fit: 'Destination receptions · Personalised editorial covers' },
++    { slug: 'mirror-photo-booth', fit: 'Palace-inspired ballrooms · Formal guest portraits' },
++    { slug: 'dslr-photo-booth', fit: 'Welcome dinners · Studio-style portraits · Gala events' },
++    { slug: 'instant-photo-booth', fit: 'Mehendi · Travelling guests · Printed keepsakes' },
++  ],
++  events: [
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Lake-view receptions, destination celebrations and multi-day wedding functions.',
++      heading: 'Luxury destination wedding photo booth rentals in Udaipur',
++      description: 'For an Udaipur destination wedding, a photo experience can give travelling guests a personal keepsake of the celebration without competing with the setting. Consider a personalised magazine portrait at the reception, an elegant mirror experience in a formal ballroom, or a compact instant-print station for a welcome dinner or mehendi. A vintage cabin can complement a courtyard where access permits, while a 360 video booth needs a suitable, level installation area and sufficient clearances.',
++      eventType: 'Destination wedding or private celebration',
++      recommendations: ['magazine-photo-booth', 'mirror-photo-booth', 'instant-photo-booth', 'vintage-photo-booth', 'dslr-photo-booth'],
++      planning: [
++        { title: 'Design for the guest journey', text: 'Share the welcome event, daytime ceremonies, sangeet and reception schedule. Decide which function needs portraits, printed keepsakes or video, rather than assuming one format fits every venue.' },
++        { title: 'Check waterfront and heritage access', text: 'Confirm whether the approved space is reached by vehicle, service lift, stairs or a venue-managed transfer. Share clearance, weight and access restrictions with the planner before selecting a larger format.' },
++        { title: 'Plan personal keepsakes', text: 'Discuss wedding stationery, names, cover artwork and print layouts. Agree how guests will receive prints or digital files across the functions, including any requested delivery requirements.' },
++      ],
++      image: images.galleryGarden,
++    },
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'Leadership retreats, incentive travel, hotel conferences and gala dinners.',
++      heading: 'Corporate hospitality and photo booth experiences in Udaipur',
++      description: 'For a leadership retreat, incentive trip or recognition gala at an Udaipur hotel or resort, the booth should support the programme and hospitality experience. Studio-style DSLR portraits can suit formal delegate or team photography, a branded magazine cover can reflect an awards theme, and an instant-print setup can offer a welcome-evening souvenir when space or session time is limited.',
++      eventType: 'Corporate retreat, conference or incentive event',
++      recommendations: ['dslr-photo-booth', 'magazine-photo-booth', 'instant-photo-booth', 'mirror-photo-booth'],
++      planning: [
++        { title: 'Fit the retreat itinerary', text: 'Share delegate arrivals, meetings, excursions and dinner timings. Decide when the booth should operate and how guests will circulate during social or networking periods.' },
++        { title: 'Preserve the hospitality aesthetic', text: 'Provide approved company artwork, recognition themes and the hotel’s styling requirements. Discuss an output and setup that complement the property rather than obstruct its spaces.' },
++        { title: 'Coordinate the destination crew', text: 'Share the exact property, producer and venue contact, service access windows and any transfer arrangements. Confirm the agreed scope, configuration and schedule before committing.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'Luxury hospitality campaigns, lifestyle showcases and intimate brand launches.',
++      heading: 'Photo-led brand activations and hospitality campaigns in Udaipur',
++      description: 'For a lifestyle showcase, hospitality promotion or curated brand launch, design the experience around the campaign story and the guest setting. An editorial magazine cover or controlled portrait setup can carry a visual identity, while instant photographs or magnets offer a portable reminder for visiting guests. AI or video experiences can be discussed where the venue and required connectivity or equipment clearances are suitable.',
++      eventType: 'Brand activation or hospitality campaign',
++      recommendations: ['magazine-photo-booth', 'dslr-photo-booth', 'magnet-photo-booth', 'ai-photo-booth'],
++      planning: [
++        { title: 'Agree the campaign identity', text: 'Share approved brand assets, styling references and the target audience. Discuss the cover, template or creative portrait concept before confirming the chosen format.' },
++        { title: 'Confirm the approved location', text: 'For a terrace, heritage interior or waterfront setting, confirm property permissions, sheltered space, suitable power, equipment access and safe guest circulation.' },
++        { title: 'Agree guest output and delivery', text: 'Discuss print quantities, digital sharing, connectivity and consent requirements as applicable. Agencies can raise client-facing presentation and white-label requirements during enquiry.' },
++      ],
++    },
++  ],
++  pricingIntro: 'The cost of a photo booth rental in Udaipur reflects the chosen experience, the destination schedule and the venue’s access arrangements. A single hotel reception, several wedding functions at different sites and a compact welcome-evening print setup each have a different scope. Send the exact property, dates, operating hours and desired output for a tailored quotation.',
++  pricingFactors: [
++    { title: 'Function schedule and format', text: 'Selected booth, event dates, operating windows, separate functions and any requested equipment changes.' },
++    { title: 'Destination access and transport', text: 'Approved loading points, transfer requirements, installation constraints, travel and any agreed relocation between venues.' },
++    { title: 'Guest participation and keepsakes', text: 'Expected session flow, print quantities or digital deliverables, and the staffing or operating requirements agreed for the event.' },
++    { title: 'Personalisation and production', text: 'Wedding stationery, approved brand artwork, cover design, output templates and any requested configuration changes.' },
++  ],
++  principles: [
++    { title: 'Considered venue fit', text: 'Discuss the footprint, equipment access and styling around the actual hotel, heritage or waterfront setting.' },
++    { title: 'Meaningful destination keepsakes', text: 'Choose the output around the guest experience, from portable printed portraits to personal editorial covers.' },
++    { title: 'Creative consistency across functions', text: 'Plan approved artwork and the experience around the wedding planner’s or event producer’s brief and timetable.' },
++    { title: 'Clear destination coordination', text: 'Confirm logistics, venue permissions, availability and deliverables before the quotation is finalised.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'Lake Pichola and nearby venues', context: 'Lake-view receptions, destination wedding functions and hospitality gatherings; confirm the property’s approved equipment access.' },
++    { name: 'Fateh Sagar and surrounding venues', context: 'Resort celebrations, private events and hospitality functions; discuss outdoor setup and weather alternatives where applicable.' },
++    { name: 'Hiran Magri', context: 'Banquet celebrations, local corporate events and private gatherings.' },
++  ],
++  purchaseDescription: 'For wedding planners, destination-production agencies, photographers and hospitality businesses in Udaipur, compare equipment options around transportability, venue access, print or digital workflow and intended event usage. Request a separate purchase quote for your configuration and support requirements.',
++  guideSlugs: ['best-photo-booth-ideas-for-luxury-weddings', 'photo-booth-rental-cost-in-india', 'how-to-choose-a-photo-booth-for-corporate-events'],
++} satisfies CityExperienceContent

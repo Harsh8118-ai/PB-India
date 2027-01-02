@@ -576,14 +576,15 @@ export const cities: City[] = [
     name: 'Udaipur',
     state: 'Rajasthan',
     seo: {
-      title: 'Photo Booth Services in Udaipur: Rent or Buy',
-      description: 'Rent or buy a photo booth in Udaipur for lakeside and palace destination weddings. Compare formats and read planning notes for the city’s venues.',
+      title: 'Photo Booth Rental in Udaipur',
+      description: 'Premium photo booth rentals in Udaipur for lakeside destination weddings, palace receptions, corporate retreats and luxury brand events. Get a tailored quote.',
+      image: images.galleryWedding,
     },
-    tagline: 'Photo booths for Udaipur’s lakeside palaces and destination weddings.',
+    tagline: 'Editorial photo experiences for Udaipur destination weddings, lake-view receptions, corporate retreats and premium hospitality events. Request a personalised quote on WhatsApp.',
     blurb: 'Lake-view palaces and multi-day destination weddings',
     intro: [
-      'Udaipur is known for its lakes and palace hotels, and has become a favourite for destination weddings. Celebrations here are often multi-day affairs for guests who have travelled in, held in settings where the scenery is part of the event.',
-      'Indian Booths helps Udaipur hosts weigh nine photo booth formats, with rental and purchase enquiries open. Because venues here can be hard to reach, logistics are part of the planning from the start.',
+      'From lake-view celebrations around Lake Pichola and Fateh Sagar to banquet functions in Hiran Magri, Udaipur has varied event settings. Confirm each property’s approved installation space and access route before finalising the photo booth format.',
+      'Indian Booths offers photo booth rental enquiries for Udaipur destination weddings, corporate hospitality and brand experiences. Compare the setup around your function schedule, venue access, creative brief and desired keepsake. Equipment purchase enquiries are also welcome.',
     ],
     weddings: {
       heading: 'Weddings and celebrations in Udaipur',
@@ -607,17 +608,17 @@ export const cities: City[] = [
         text: 'Heritage and hotel properties often have rules on equipment, timings and power. Confirm these with the venue and your planner early.',
       },
     ],
-    eventSlugs: ['weddings', 'hospitality-events', 'private-celebrations', 'brand-activations'],
+    eventSlugs: ['weddings', 'corporate-events', 'hospitality-events', 'private-celebrations', 'brand-activations'],
     venueSetup: [
-      'Ask the venue how equipment reaches the site, including stairs, jetties and vehicle limits.',
-      'Larger booths may be impractical at island or hilltop venues; choose compact formats where access is limited.',
-      'Allow extra time for setup, as moving equipment into heritage properties is rarely quick.',
+      'Confirm the authorised unloading point, equipment route, lift or stair dimensions and any venue-managed transfer requirements.',
+      'For restricted-access properties, discuss transportability and the approved footprint before selecting any larger equipment. Confirm venue permission and practical feasibility.',
+      'Agree the setup and breakdown windows with each property. For terraces or waterfront venues, confirm sheltered, level ground, safe power and suitable clearance away from water.',
     ],
-    bookingNote: 'Because venues can be hard to reach, share the venue name and access route with your enquiry.',
+    bookingNote: 'Share the precise property, function dates and operating hours, authorised access route and any transfers between locations. Venue permissions, availability and destination logistics are confirmed during enquiry.',
     productNotes: [
       {
         slug: '360-photo-booth',
-        note: 'Best kept for open terraces or large halls where there is space for the platform; check venue access first.',
+        note: 'A movement-led option for suitable halls or approved outdoor spaces, with level flooring, equipment access and sufficient guest clearances.',
       },
       {
         slug: 'magazine-photo-booth',
@@ -625,7 +626,7 @@ export const cities: City[] = [
       },
       {
         slug: 'mirror-photo-booth',
-        note: 'An elegant, framed unit for palace ballrooms, handled carefully on arrival.',
+        note: 'A framed portrait experience for formal ballroom receptions, subject to property access and the agreed installation area.',
       },
       {
         slug: 'vintage-photo-booth',
@@ -633,7 +634,7 @@ export const cities: City[] = [
       },
       {
         slug: 'ai-photo-booth',
-        note: 'A novelty for welcome evenings; confirm connectivity at the venue, since lakeside and heritage properties vary.',
+        note: 'A creative digital portrait option for retreats or brand showcases; confirm supported effects and any connectivity requirements.',
       },
       {
         slug: 'dslr-photo-booth',
@@ -651,12 +652,28 @@ export const cities: City[] = [
     ],
     faqs: [
       {
+        q: 'How much does a photo booth rental cost in Udaipur?',
+        a: 'Pricing depends on the booth, event dates and operating hours, exact venue, access and transport requirements, artwork, guest participation and desired outputs. Select Udaipur and your booth in the pricing selector or request a tailored quote on WhatsApp.',
+      },
+      {
+        q: 'Can I book photo booths for several functions of an Udaipur destination wedding?',
+        a: 'Multi-function wedding enquiries are welcome. Send the dates, venues, welcome party, mehendi, sangeet and reception timings, and preferred experience for each function. We will discuss the arrangements and confirm feasibility and availability for your schedule.',
+      },
+      {
+        q: 'Can the booth carry our destination wedding artwork?',
+        a: 'Share the wedding stationery, couple’s names, palette and approved artwork references. We can discuss a personalised magazine cover, print template or compatible digital output, subject to the selected format and agreed design.',
+      },
+      {
+        q: 'Do you offer corporate retreat and hospitality-event photo booth rentals in Udaipur?',
+        a: 'Yes, rental enquiries are welcome for retreats, incentive groups, hotel conferences, recognition dinners and brand activations. Share the itinerary, event venue, guest profile and branding brief so the configuration and logistics can be discussed.',
+      },
+      {
         q: 'Can you set up at a lake-view or island venue?',
-        a: 'It depends on access. Share the venue name and how equipment will be moved in, and we will confirm which formats are practical.',
+        a: 'Lake-view, island and heritage venue installations are subject to property approval and safe, authorised equipment access. Share the precise venue, approved installation area and transfer constraints so practical formats can be considered.',
       },
       {
         q: 'Which booth suits an Udaipur destination wedding?',
-        a: 'Formats that sit well in heritage settings, such as the vintage, mirror or magazine booth, are popular choices. A compact instant photo booth also gives travelling guests a printed keepsake.',
+        a: 'A magazine or mirror booth can suit a formal reception, a vintage cabin may complement a heritage-inspired setting where access permits, and an instant or strip booth can offer travelling guests a printed keepsake. Confirm the chosen property and function first.',
       },
       {
         q: 'Can I buy a booth if I plan weddings in Udaipur?',
@@ -668,7 +685,7 @@ export const cities: City[] = [
       },
       {
         q: 'Which booths are easiest to place at a hard-to-reach Udaipur venue?',
-        a: 'Compact formats such as instant, strip, magnet and DSLR setups are easier to carry and place than a 360 platform or a cabin. Share how equipment will reach the site and we will advise.',
+        a: 'Consider smaller configurations such as instant, strip, magnet or DSLR experiences where access is limited, subject to their actual dimensions, equipment requirements and venue permissions. Share the installation route before selecting a format.',
       },
     ],
     nearby: ['jaipur', 'ahmedabad'],
