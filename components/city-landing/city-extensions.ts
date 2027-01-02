@@ -1,12 +1,20 @@
 import { ghaziabadPage } from '@/data/ghaziabad-page'
+import { bengaluruPage } from '@/data/bengaluru-page'
 import type { ComponentType } from 'react'
 import { DelhiLanding } from './custom/delhi/delhi-landing'
+import { chandigarhPage } from '@/data/chandigarh-page'
 import { noidaPage } from '@/data/noida-page'
+import { bhopalPage } from '@/data/bhopal-page'
 import { gurugramPage } from '@/data/gurugram-page'
+import { gandhinagarPage } from '@/data/gandhinagar-page'
 import { faridabadPage } from '@/data/faridabad-page'
+import { hyderabadPage } from '@/data/hyderabad-page'
 import { jaipurPage } from '@/data/jaipur-page'
+import { ahmedabadPage } from '@/data/ahmedabad-page'
 import { udaipurPage } from '@/data/udaipur-page'
+import { dehradunPage } from '@/data/dehradun-page'
 import { mumbaiPage } from '@/data/mumbai-page'
+import { punePage } from '@/data/pune-page'
 import type { CityExperienceContent } from '@/types/city-experience'
 import type { City, CitySectionId, CitySlug } from '@/types/city'
 
@@ -39,11 +47,19 @@ export interface CityExtension {
  */
 export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
   ghaziabad: { experience: ghaziabadPage },
+  bengaluru: { experience: bengaluruPage },
   delhi: { Page: DelhiLanding },
+  chandigarh: { experience: chandigarhPage },
   noida: { experience: noidaPage },
+  bhopal: { experience: bhopalPage },
   gurugram: { experience: gurugramPage },
+  gandhinagar: { experience: gandhinagarPage },
   faridabad: { experience: faridabadPage },
+  hyderabad: { experience: hyderabadPage },
   jaipur: { experience: jaipurPage },
+  ahmedabad: { experience: ahmedabadPage },
   udaipur: { experience: udaipurPage },
+  dehradun: { experience: dehradunPage },
   mumbai: { experience: mumbaiPage },
+  pune: { experience: punePage },
 }

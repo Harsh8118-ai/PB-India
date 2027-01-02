@@ -1,0 +1,259 @@
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index e80b7a3..f0ea170 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -4,6 +4,7 @@ import { DelhiLanding } from './custom/delhi/delhi-landing'
+ import { noidaPage } from '@/data/noida-page'
+ import { gurugramPage } from '@/data/gurugram-page'
+ import { faridabadPage } from '@/data/faridabad-page'
++import { hyderabadPage } from '@/data/hyderabad-page'
+ import { jaipurPage } from '@/data/jaipur-page'
+ import { udaipurPage } from '@/data/udaipur-page'
+ import { mumbaiPage } from '@/data/mumbai-page'
+@@ -43,6 +44,7 @@ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+   noida: { experience: noidaPage },
+   gurugram: { experience: gurugramPage },
+   faridabad: { experience: faridabadPage },
++  hyderabad: { experience: hyderabadPage },
+   jaipur: { experience: jaipurPage },
+   udaipur: { experience: udaipurPage },
+   mumbai: { experience: mumbaiPage },
+diff --git a/data/cities.ts b/data/cities.ts
+index 45467a3..a978c6b 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -1596,90 +1596,108 @@ export const cities: City[] = [
+     name: 'Hyderabad',
+     state: 'Telangana',
+     seo: {
+-      title: 'Photo Booth Services in Hyderabad: Rent or Buy',
+-      description: 'Rent or buy a photo booth in Hyderabad for tech launches, heritage weddings, convention events and celebrations. Compare formats and local notes.',
++      title: 'Photo Booth Rental in Hyderabad',
++      description: 'Hire premium photo booths in Hyderabad for corporate conventions, brand activations and luxury weddings. Explore experiences, pricing and WhatsApp quotes.',
++      image: images.galleryCorporate,
+     },
+-    tagline: 'Photo booths for Hyderabad’s tech events, heritage venues and weddings.',
+-    blurb: 'Tech campuses, convention centres and heritage venues',
++    tagline: 'Premium photo booth experiences for Hyderabad’s conventions, brand campaigns and luxury wedding celebrations.',
++    blurb: 'Business conventions, brand launches and grand receptions',
+     intro: [
+-      'Hyderabad combines a major technology district with a long cultural history. Product launches and conferences take place alongside lavish weddings, held in convention centres, hotels and heritage-style venues.',
+-      'Indian Booths offers rental and purchase enquiries in Hyderabad across nine photo booth formats, for hosts, planners and entrepreneurs.',
++      'Explore photo booth rentals for conventions and technology events in HITEC City, company gatherings in Gachibowli, hotel receptions in Banjara Hills and private or brand-led celebrations in Jubilee Hills. Share the exact venue, hall and event date so availability and setup requirements can be confirmed.',
++      'Indian Booths offers event rental enquiries for editorial portraits, interactive campaigns and personalised wedding keepsakes, with separate equipment purchase options for event professionals.',
+     ],
+     weddings: {
+       heading: 'Weddings and celebrations in Hyderabad',
+-      text: 'Weddings in Hyderabad are often grand and traditional, held in convention centres, hotel ballrooms and heritage-style venues. A mirror or magazine booth suits formal receptions, a vintage cabin sits well with heritage-style settings under cover, and a 360 booth adds energy to sangeet evenings.',
++      text: 'For formal ballroom receptions, heritage-inspired celebrations or private family functions, consider a magazine cover, mirror portrait or vintage cabin where the venue permits it. Share the function programme and any guest photography or sharing preferences with the planner.',
+     },
+     corporate: {
+       heading: 'Corporate events in Hyderabad',
+-      text: 'Hyderabad’s technology district and convention venues host launches, conferences and company celebrations. AI and 360 booths suit technology audiences, DSLR booths suit conferences and award nights, and branded templates carry campaigns across social channels.',
++      text: 'For technology conferences, convention exhibitions, awards and client galas, select the format around the desired guest output and operating schedule. Discuss approved corporate artwork, peak participation periods and organiser guidelines before confirming the configuration.',
+     },
+     localContext: [
+       {
+-        title: 'A technology and business hub',
+-        text: 'The city’s technology district hosts launches, conferences and company celebrations that benefit from shareable, brandable formats.',
++        title: 'Convention halls and exhibition stands',
++        text: 'Check the venue’s supplier access arrangements, allocated footprint, load-in schedule, power requirements and visitor circulation.',
+       },
+       {
+-        title: 'Convention and hotel venues',
+-        text: 'Large convention centres and hotels host big events with set rules on access and power. Plan setup with the venue team early.',
++        title: 'Corporate campuses and brand showcases',
++        text: 'Coordinate photography permissions, identity approvals, session timing and any connectivity or data-handling requirements with the event organiser.',
+       },
+       {
+-        title: 'Weddings with a heritage flavour',
+-        text: 'Weddings here are often grand and traditional, with venues ranging from modern ballrooms to heritage-style properties.',
++        title: 'Ballroom and heritage-inspired receptions',
++        text: 'Match the photographic experience to the wedding layout, event programme and family preferences, including any restrictions on photography or sharing.',
+       },
+     ],
+-    eventSlugs: ['weddings', 'corporate-events', 'brand-activations', 'hospitality-events'],
++    eventSlugs: ['corporate-events', 'brand-activations', 'weddings', 'hospitality-events'],
+     venueSetup: [
+-      'Convention venues typically have organiser guidelines on power, rigging and branding; request them early.',
+-      'Hotels may restrict loading times and routes; confirm before choosing a larger format.',
+-      'For tech events relying on cloud processing or live sharing, check venue connectivity in advance.',
++      'For conventions and exhibitions, provide the hall and stand plan, organiser instructions, access or supplier passes, permitted power and load-in or dismantling slots.',
++      'For office and hotel events, confirm supplier entrance, lift clearance, approved photography locations and space for guest participation.',
++      'For interactive or digital sharing formats, discuss venue connectivity, guest consent, network access and any supported fallback workflow.',
++      'For outdoor or heritage-style venues, confirm sheltered and level placement, safe power, permitted equipment access and any venue-specific styling restrictions.',
+     ],
+-    bookingNote: 'For convention venues, send the organiser guidelines and hall details with your enquiry.',
++    bookingNote: 'Share the exact venue or convention hall, event date, schedule, guest volume and organiser guidelines for your Hyderabad photo booth rental enquiry.',
+     productNotes: [
+-      { slug: '360-photo-booth', note: 'Adds energy to sangeet nights and brand parties.' },
+-      { slug: 'magazine-photo-booth', note: 'A custom cover fits grand weddings and gala dinners.' },
++      { slug: '360-photo-booth', note: 'Movement-led video for sangeet, gala parties or brand showcases where the venue allows level flooring and safe operating clearances.' },
++      { slug: 'magazine-photo-booth', note: 'Editorial cover portraits for grand receptions, awards evenings and business conventions; discuss artwork and installation footprint.' },
+       {
+         slug: 'mirror-photo-booth',
+-        note: 'An elegant, interactive piece for formal receptions in hotels and ballrooms.',
++        note: 'Elegant full-length portraits for ballroom weddings, client dinners and formal hospitality events; confirm placement and guest standing space.',
+       },
+       {
+         slug: 'vintage-photo-booth',
+-        note: 'A classic cabin suits heritage-style venues and garden receptions, preferably under cover.',
++        note: 'A styled cabin for heritage-inspired wedding celebrations or curated events, subject to suitable access and a protected position.',
+       },
+-      { slug: 'ai-photo-booth', note: 'A creative format for launches and technology events.' },
++      { slug: 'ai-photo-booth', note: 'Interactive portrait concepts for product demonstrations and technology exhibitions; agree creative, technical and guest-sharing requirements.' },
+       {
+         slug: 'dslr-photo-booth',
+-        note: 'Polished portraits for convention events, award nights and weddings across the city.',
++        note: 'Studio-style portraits for convention delegates, award ceremonies, company events and formal receptions.',
+       },
+       {
+         slug: 'instant-photo-booth',
+-        note: 'Printed keepsakes suit large weddings and convention events where guests want something to take home.',
++        note: 'Print keepsakes for family gatherings, conference breaks and wedding functions where guests want a physical souvenir.',
+       },
+       {
+         slug: 'strip-photo-booth',
+-        note: 'A quick, familiar format that handles big guest lists and mixed age groups.',
++        note: 'A classic strip-print experience for company celebrations and family functions; discuss print capacity for peak participation.',
+       },
+-      { slug: 'magnet-photo-booth', note: 'A branded takeaway for exhibitions, trade shows and tech-park events.' },
++      { slug: 'magnet-photo-booth', note: 'A portable branded souvenir for trade exhibitions and sponsored visitor experiences; agree artwork and output quantities.' },
+     ],
+     faqs: [
+       {
+-        q: 'Can I hire a photo booth for a tech launch in Hyderabad?',
+-        a: 'Yes. The AI and 360 formats are popular for launches. Share your branding and audience and we will suggest a format.',
++        q: 'How much does a photo booth rental cost in Hyderabad?',
++        a: 'The quotation depends on the chosen format, operating hours, guest volume, approved creative, deliverables and venue logistics. Select Hyderabad and your preferred booth on the pricing page, then share your event brief for a tailored quote.',
++      },
++      {
++        q: 'Can I hire a photo booth for a convention or business conference in Hyderabad?',
++        a: 'Yes, enquiries are welcome for conferences, exhibitions, awards and business gatherings. Share the hall or stand location, event dates, delegate programme, guest count and organiser requirements to discuss the setup.',
++      },
++      {
++        q: 'Do you cover events in HITEC City and Gachibowli?',
++        a: 'Yes, rental enquiries are welcome for events in both areas, as well as Banjara Hills and Jubilee Hills. Provide the full venue address, date and access arrangements so availability and logistics can be confirmed.',
++      },
++      {
++        q: 'Can a Hyderabad photo booth be branded for a product launch or exhibition?',
++        a: 'Yes. Share your approved campaign assets, stand plan, audience and desired output. A magazine cover, DSLR portrait, AI concept or branded print keepsake can be discussed based on the configuration and venue.',
++      },
++      {
++        q: 'Which photo booth suits a luxury wedding or walima reception in Hyderabad?',
++        a: 'Consider a mirror or personalised magazine portrait for a formal reception, a vintage cabin where the venue allows it, or a print-based experience for smaller functions. Share the schedule, guest preferences and any photography or privacy requirements.',
+       },
+       {
+-        q: 'Do you serve heritage-style venues in Hyderabad?',
+-        a: 'Yes, subject to venue rules. Share the venue name and we will discuss which formats and placements are practical.',
++        q: 'What should I check before booking a photo booth for a Hyderabad convention venue?',
++        a: 'Ask for organiser instructions covering allocated floor space, supplier passes, loading windows, approved power, branding limitations and breakdown deadlines. Share those details with the event date and preferred format.',
+       },
+       {
+-        q: 'Can I buy a photo booth in Hyderabad?',
+-        a: 'Yes. Purchase enquiries are open for all formats. Tell us about your plans and we will outline configurations.',
++        q: 'Can an AI photo booth support live sharing at my Hyderabad event?',
++        a: 'Discuss the selected configuration, venue connectivity, network permissions and guest consent in advance. Live sharing or later file delivery depends on the setup and the agreed workflow.',
+       },
+       {
+-        q: 'What should I check at a Hyderabad convention venue?',
+-        a: 'Organiser guidelines usually cover power, rigging, branding and access times. Share them so we can confirm footprint and setup.',
++        q: 'Can Hyderabad agencies discuss white-label booth services?',
++        a: 'Yes. Share the agency brief, approved client-facing brand assets, photo and sharing permissions and requested deliverables. Any white-label arrangement is subject to the agreed scope and availability.',
+       },
+       {
+-        q: 'Which booth is best for a large Hyderabad wedding?',
+-        a: 'It depends on the function. Mirror and magazine booths suit receptions, a 360 booth suits music-led nights and print-based booths suit family functions. Send your schedule and guest numbers for a suggested plan.',
++        q: 'Can I buy photo booth equipment in Hyderabad instead of renting?',
++        a: 'Yes, purchase enquiries are handled separately. Describe your target events, preferred output, transport needs and support requirements for a configuration-specific quotation.',
+       },
+     ],
+     nearby: ['bengaluru', 'pune'],
+diff --git a/data/hyderabad-page.ts b/data/hyderabad-page.ts
+new file mode 100644
+index 0000000..86039db
+--- /dev/null
++++ b/data/hyderabad-page.ts
+@@ -0,0 +1,82 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Hyderabad-specific rental editorial. Concept images remain labelled by
++ * the shared layout; populate the gallery only with approved event photos. */
++export const hyderabadPage = {
++  heroHeading: 'Premium Photo Booth Rentals in Hyderabad',
++  heroImage: images.galleryCorporate,
++  featured: [
++    { slug: 'magazine-photo-booth', fit: 'Business galas · Editorial portraits · Grand receptions' },
++    { slug: 'dslr-photo-booth', fit: 'Convention delegates · Recognition events · Formal portraits' },
++    { slug: 'ai-photo-booth', fit: 'Technology exhibitions · Interactive product launches' },
++    { slug: 'mirror-photo-booth', fit: 'Luxury ballroom weddings · Elegant private gatherings' },
++  ],
++  events: [
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'Technology and business conferences, convention events, awards and company celebrations.',
++      heading: 'Corporate photo booth rentals for Hyderabad conventions and business events',
++      description: 'A delegate conference in HITEC City, a company recognition evening in Gachibowli and a client gala in a hotel ballroom each have a different photography brief. For formal delegate portraits and awards, consider a DSLR experience with an agreed visual treatment. An editorial magazine booth can carry the summit identity or company milestone, while a compact print setup can provide a souvenir during a networking interval. Choose operating hours around the actual convention timetable, not just the overall event duration.',
++      eventType: 'Corporate conference, convention or awards event',
++      recommendations: ['dslr-photo-booth', 'magazine-photo-booth', 'instant-photo-booth', 'mirror-photo-booth'],
++      planning: [
++        { title: 'Confirm the organiser’s hall guidelines', text: 'Share the hall and allocated space, exhibitor or supplier pass requirements, service access, approved power and any restrictions on installation or photography. Confirm the dismantling schedule with the venue team.' },
++        { title: 'Manage delegate flow', text: 'Identify registration peaks, networking breaks, meal periods and evening sessions. Discuss portrait or print capacity around those intervals so participation does not interfere with the conference programme.' },
++        { title: 'Align corporate output approvals', text: 'Agree the template, approved logos, intended audience and asset delivery requirements with the communications or event team. Confirm any exclusions for confidential or restricted areas.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'Product showcases, technology exhibitions, consumer campaigns and sponsored experiences.',
++      heading: 'Branded photo booth experiences for Hyderabad launches and exhibitions',
++      description: 'For a technology exhibition, a consumer product reveal or a sponsored experience at a business convention, the photographic concept should support the campaign message. Consider an AI portrait experience built around approved creative, a magazine cover with the campaign identity, or a DSLR portrait setup for a consistent photographic look. Printed magnets can be considered when a tangible takeaway is more relevant than immediate social sharing. Confirm the booth and queue fit within the approved event space.',
++      eventType: 'Brand activation, product launch or trade exhibition',
++      recommendations: ['ai-photo-booth', 'magazine-photo-booth', 'dslr-photo-booth', 'magnet-photo-booth'],
++      planning: [
++        { title: 'Coordinate the exhibition stand', text: 'Share the stand drawing, sponsored artwork boundaries and adjacent demonstration space. Confirm the permitted footprint, visitor entry and exit, power points and load-in slots with the organiser.' },
++        { title: 'Test the proposed digital workflow', text: 'If the format depends on network access, cloud processing or live sharing, agree venue connectivity and any fallback supported by the configuration. Clarify guest consent and approved delivery channels.' },
++        { title: 'Confirm campaign deliverables', text: 'Agree the artwork approval process, output quantities, branding restrictions and asset handover. Agencies can discuss white-label presentation and the client-facing brief in advance.' },
++      ],
++    },
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Grand convention-hall receptions, heritage-inspired weddings and private family functions.',
++      heading: 'Luxury wedding photo booth rentals in Hyderabad',
++      description: 'For a grand ballroom reception, a heritage-inspired celebration or an intimate family function, select a booth that works with the wedding design and guest preferences. A personalised magazine cover can celebrate the couple, a mirror booth can complement formal portraits, and a vintage cabin can add character where access and placement allow. Consider printed keepsakes for a smaller gathering or a 360 video experience for a music-led function with suitable clearances. For a nikah or walima reception, discuss the family’s photography and sharing preferences with the planner.',
++      eventType: 'Luxury wedding, reception or private family celebration',
++      recommendations: ['magazine-photo-booth', 'mirror-photo-booth', 'vintage-photo-booth', 'instant-photo-booth', '360-photo-booth'],
++      planning: [
++        { title: 'Plan around the wedding functions', text: 'Share separate function timings, guest counts and venue layouts. Agree where the booth belongs relative to the stage, family photography, arrival flow and dining areas.' },
++        { title: 'Respect venue and family preferences', text: 'Confirm approved photography locations, privacy and sharing requirements, styling rules and equipment access. Heritage-style interiors or outdoor spaces may require a more compact or sheltered setup.' },
++        { title: 'Personalise the celebration keepsake', text: 'Share names, dates and approved wedding stationery. Agree portrait framing, print design and any requested digital handover, with the couple’s or planner’s approval.' },
++      ],
++      image: images.galleryWedding,
++    },
++  ],
++  pricingIntro: 'The cost of renting a photo booth in Hyderabad depends on the chosen experience, operating periods, creative requirements and the venue. A two-day exhibition with restricted loading slots, a hotel awards evening and a large wedding reception each have different guest-output and production needs. Share the actual event address, programme and preferred experience to discuss a tailored quotation.',
++  pricingFactors: [
++    { title: 'Programme and visitor volume', text: 'Selected format, event dates, operating sessions, peak delegate or guest participation and the agreed staffing plan.' },
++    { title: 'Creative and campaign requirements', text: 'Custom cover artwork, approved company identity, wedding templates, portrait style and any requested interactive configuration.' },
++    { title: 'Print or digital outputs', text: 'Expected print quantities, permitted sharing, agreed file-delivery needs and guest participation workflow.' },
++    { title: 'Hall and property logistics', text: 'Organiser passes, power, venue loading and breakdown slots, equipment footprint, transport and any relocation between functions.' },
++  ],
++  principles: [
++    { title: 'Convention-ready planning', text: 'Choose the setup around the actual hall, stand or ballroom and coordinate approved access and operating periods with the organiser.' },
++    { title: 'A considered brand experience', text: 'Align approved visuals, portrait style and guest output with the company or wedding creative brief.' },
++    { title: 'Guest and organiser preferences', text: 'Discuss photography, consent, sharing and workflow requirements before finalising the proposed experience.' },
++    { title: 'Clear production scope', text: 'Confirm the location, expected participation, installation requirements, deliverables and availability before agreeing the booking.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'HITEC City', context: 'Technology conferences, business gatherings and exhibitions; share the organiser’s hall and supplier access instructions.' },
++    { name: 'Gachibowli', context: 'Corporate campus events, recognition programmes and company celebrations; confirm building access and photography requirements.' },
++    { name: 'Banjara Hills', context: 'Formal hotel events, wedding receptions and premium hospitality; discuss the ballroom layout and loading arrangements.' },
++    { name: 'Jubilee Hills', context: 'Lifestyle campaigns, private celebrations and curated brand experiences; confirm the approved installation space.' },
++  ],
++  purchaseDescription: 'For Hyderabad convention suppliers, event agencies, photographers and studio operators, compare equipment configurations around the expected event mix, transport, desired print or portrait workflow and support requirements. Request a separate equipment purchase quote rather than applying an event rental price to equipment.',
++  guideSlugs: ['how-to-choose-a-photo-booth-for-corporate-events', 'photo-booth-rental-cost-in-india', 'best-photo-booth-ideas-for-luxury-weddings'],
++} satisfies CityExperienceContent

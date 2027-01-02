@@ -1,0 +1,249 @@
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index e80b7a3..6b39e87 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -5,2 +5,3 @@ import { noidaPage } from '@/data/noida-page'
+ import { gurugramPage } from '@/data/gurugram-page'
++import { gandhinagarPage } from '@/data/gandhinagar-page'
+ import { faridabadPage } from '@/data/faridabad-page'
+@@ -44,2 +45,3 @@ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+   gurugram: { experience: gurugramPage },
++  gandhinagar: { experience: gandhinagarPage },
+   faridabad: { experience: faridabadPage },
+diff --git a/data/cities.ts b/data/cities.ts
+index 45467a3..89229dd 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -1205,93 +1205,102 @@ export const cities: City[] = [
+     name: 'Gandhinagar',
+     state: 'Gujarat',
+     seo: {
+-      title: 'Photo Booth Services in Gandhinagar: Rent or Buy',
+-      description: 'Rent or buy a photo booth in Gandhinagar for convention, institutional, corporate and wedding events. Compare formats and read planning notes.',
++      title: 'Photo Booth Rental in Gandhinagar',
++      description: 'Hire premium photo booths in Gandhinagar for GIFT City events, conventions, exhibitions and luxury weddings. Compare booths and request a WhatsApp quote.',
++      image: images.galleryCorporate,
+     },
+-    tagline: 'Photo booths for Gandhinagar’s conventions, institutions and celebrations.',
+-    blurb: 'Convention events, institutions and planned-city celebrations',
++    tagline: 'Premium photo booth experiences for Gandhinagar’s business summits, institutional events, exhibitions and luxury receptions.',
++    blurb: 'Financial-services gatherings, summits and elegant receptions',
+     intro: [
+-      'Gandhinagar is Gujarat’s planned capital, close to Ahmedabad, with a mix of government offices, institutions and newer business districts. Its convention facilities host large summits and exhibitions, and families in the city hold weddings and community events.',
+-      'Indian Booths offers rental and purchase enquiries in Gandhinagar across nine photo booth formats. Because the city is close to Ahmedabad, events across both can be planned together.',
++      'Explore photo booth rentals for a corporate gathering in GIFT City, a company event in Infocity, an institutional ceremony in Sector 11 or a wedding celebration in Kudasan. Share the precise event venue and programme so access, setup and availability can be confirmed.',
++      'Indian Booths offers event rental enquiries for editorial portraits, interactive campaigns and personalised printed keepsakes. Equipment purchases are handled separately for event and photography professionals.',
+     ],
+     weddings: {
+       heading: 'Weddings and celebrations in Gandhinagar',
+-      text: 'Weddings and family celebrations in Gandhinagar take place in banquet venues and community halls in a planned, spacious city. A magazine or mirror booth suits formal receptions, a vintage cabin works where space allows, and strip or instant booths suit family functions.',
++      text: 'For a formal banquet reception, garden wedding or private family function, discuss the format around the venue, guest experience and creative design. A mirror or magazine portrait can suit a formal celebration, with a vintage or instant-print experience considered where space and access allow.',
+     },
+     corporate: {
+       heading: 'Convention and institutional events in Gandhinagar',
+-      text: 'Conventions, summits, institutional ceremonies and business-district events shape Gandhinagar’s calendar. DSLR, instant and AI booths suit delegate-style events with quick sessions, and magnet booths work as take-home souvenirs for exhibitions.',
++      text: 'For business summits, financial-services events, institutional ceremonies and exhibitions, match the output to the delegate programme and approved event identity. Confirm organiser permissions, participation peaks, supplier access and delivery requirements.',
+     },
+     localContext: [
+       {
+-        title: 'Convention and summit events',
+-        text: 'The city’s large convention venues host summits and exhibitions. Activations here need compact footprints, fast sessions and awareness of venue rules.',
++        title: 'Financial-services and business events',
++        text: 'For client receptions, business forums or leadership gatherings, select the guest portrait or keepsake around the programme and any photography restrictions.',
+       },
+       {
+-        title: 'Institutional and academic gatherings',
+-        text: 'Government offices, universities and institutes hold ceremonies and cultural events, where simple, reliable formats suit large audiences.',
++        title: 'Exhibitions and institutional programmes',
++        text: 'Confirm the approved stand or room allocation, supplier permissions, sponsor artwork, event operating windows and the applicable guest-sharing workflow.',
+       },
+       {
+-        title: 'Close to Ahmedabad',
+-        text: 'The two cities are about half an hour apart, which makes it practical to plan events and logistics across both.',
++        title: 'Gandhinagar and Ahmedabad event logistics',
++        text: 'If functions span both cities, share the precise properties and schedules separately. Confirm transport, access and any requested equipment moves before booking.',
+       },
+     ],
+     eventSlugs: ['corporate-events', 'exhibitions', 'weddings', 'private-celebrations'],
+     venueSetup: [
+-      'For convention venues, request the exhibitor or organiser guidelines early; they set power, space and branding rules.',
+-      'Government and institutional events may have security and entry procedures; share names and vehicle details in advance.',
+-      'Large delegate numbers call for quick sessions; plan queue flow and printing capacity.',
++      'For institutional and corporate properties, provide organiser-approved supplier access requirements, permitted capture areas, power arrangements and the precise event programme.',
++      'For multi-day exhibitions, share stand dimensions, organiser rules, permitted branding, visitor-flow plan, loading slots and daily operating periods.',
++      'For digital or cloud-dependent experiences, confirm suitable connectivity, guest permissions and any supported fallback or later-delivery workflow with the organiser.',
++      'For hotel, garden or banquet receptions, confirm the approved position, safe power, level protected placement, equipment access and any relocation or weather contingency.',
+     ],
+-    bookingNote: 'For convention or institutional venues, share the venue guidelines and entry requirements with your enquiry.',
++    bookingNote: 'Include the precise Gandhinagar venue or exhibition hall, event dates, delegate or guest numbers, approved artwork and any organiser access or photography instructions with your enquiry.',
+     productNotes: [
+       {
+         slug: '360-photo-booth',
+-        note: 'Suits large convention-style halls and open grounds for celebration evenings; confirm space and rules with the venue.',
++        note: 'Movement-led video for gala evenings or private celebrations when the organiser permits a dedicated level space and safe operating clearances.',
+       },
+       {
+         slug: 'magazine-photo-booth',
+-        note: 'A custom cover works for institutional galas and celebrations that want a formal, personalised keepsake.',
++        note: 'Editorial cover portraits for summit themes, corporate recognition and personalised wedding artwork; confirm the approved installation footprint.',
+       },
+-      { slug: 'mirror-photo-booth', note: 'An elegant option for formal receptions and corporate dinners.' },
++      { slug: 'mirror-photo-booth', note: 'Formal full-length portraits for corporate hospitality, elegant banquets and wedding receptions.' },
+       {
+         slug: 'vintage-photo-booth',
+-        note: 'Works at larger wedding and banquet venues in the city that have room for the cabin.',
++        note: 'A styled cabin for premium celebrations where venue access, floor area and protected placement are suitable.',
+       },
++      { slug: 'ai-photo-booth', note: 'Interactive portrait concepts for sponsored showcases and innovation exhibitions; discuss approved creative, processing and guest permissions.' },
++      { slug: 'dslr-photo-booth', note: 'Studio-style delegate, recognition and formal reception portraits; agree the proposed treatment and capture permissions.' },
++      { slug: 'instant-photo-booth', note: 'Printed visitor or delegate keepsakes for networking intervals, institutional functions and intimate celebrations.' },
++      { slug: 'strip-photo-booth', note: 'A classic strip-print experience for social receptions or campus events; plan operating periods and print capacity around the audience.' },
++      { slug: 'magnet-photo-booth', note: 'A branded take-home souvenir for exhibition visitors and sponsorship campaigns; agree artwork and output quantities.' },
++    ],
++    faqs: [
+       {
+-        slug: 'ai-photo-booth',
+-        note: 'A talking-point format for business and technology events in the city’s newer districts.',
++        q: 'How much does a photo booth rental cost in Gandhinagar?',
++        a: 'The price depends on the booth, dates, operating periods, delegate or guest volume, artwork, output and venue arrangements. Select Gandhinagar and your preferred format on the pricing page, then share your programme for a tailored quote.',
+       },
+-      { slug: 'dslr-photo-booth', note: 'Polished portraits suit ceremonies, summits and institutional events.' },
+       {
+-        slug: 'instant-photo-booth',
+-        note: 'Printed photographs work well as keepsakes at conferences and community events.',
++        q: 'Can I hire a photo booth for a business event in GIFT City?',
++        a: 'Yes, rental enquiries are welcome for financial-services gatherings, company celebrations and conferences in GIFT City. Provide the exact property, dates, audience, access requirements and any restrictions on photography.',
+       },
+       {
+-        slug: 'strip-photo-booth',
+-        note: 'Quick and familiar, suited to institutional and college events with many attendees.',
++        q: 'Can I book a photo booth for a multi-day exhibition in Gandhinagar?',
++        a: 'Yes. Share the hall or pavilion, stand layout, dates, daily operating windows, expected participation and sponsor artwork. The proposed configuration and availability depend on organiser requirements and agreed output.',
++      },
++      {
++        q: 'Do you support institutional or academic events in Gandhinagar?',
++        a: 'You can enquire for recognition events, ceremonies, networking gatherings and campus programmes. Share the approved event brief, vendor instructions and photography permissions so a suitable experience can be discussed.',
+       },
+-      { slug: 'magnet-photo-booth', note: 'A lasting souvenir for exhibition and delegate-style events.' },
+-    ],
+-    faqs: [
+       {
+-        q: 'Can a photo booth be placed at a convention venue in Gandhinagar?',
+-        a: 'You can enquire for convention and exhibition use. Share the venue, hall and dates, and we will advise on compact formats and venue requirements.',
++        q: 'Which photo booths work for a luxury wedding in Gandhinagar?',
++        a: 'Mirror and personalised magazine portraits can suit formal receptions. A vintage cabin or instant-print experience may suit a styled venue or family function, subject to access, space and protected placement.',
+       },
+       {
+-        q: 'Is Gandhinagar covered separately from Ahmedabad?',
+-        a: 'Yes, but the cities are close, so we can plan events across both together. Mention both venues when you enquire.',
++        q: 'What should I check before booking a convention or exhibition photo booth?',
++        a: 'Ask the organiser for approved stand dimensions, supplier passes, loading and breakdown times, available power, branding rules and photography permissions. Share that guidance along with the planned guest output.',
+       },
+       {
+-        q: 'Do you support institutional events?',
+-        a: 'Rental enquiries include institutional and academic events. Share your event format and expected attendance so we can plan.',
++        q: 'Can I book photo booths for functions in both Gandhinagar and Ahmedabad?',
++        a: 'Yes, enquiries can cover functions in both cities. Provide each venue address, date and operating period so transport and any relocation requirements can be discussed. For an Ahmedabad-only event, select Ahmedabad as your event location.',
+       },
+       {
+-        q: 'What do convention venues in Gandhinagar usually require?',
+-        a: 'Organiser guidelines typically cover power, space, branding and access times. Share them with your enquiry so we can choose a format and footprint that fit.',
++        q: 'Can event agencies discuss white-label exhibition photo booth services?',
++        a: 'Yes. Share the sponsor or agency brief, approved client-facing identity, any guest-sharing restrictions and requested output. White-label arrangements are subject to the confirmed scope and availability.',
+       },
+       {
+-        q: 'How do I keep delegate queues moving at a Gandhinagar event?',
+-        a: 'Choose a quick-session format, plan print capacity around delegate numbers and consider a second station for peak periods such as breaks. Share your schedule and expected attendance.',
++        q: 'Can I purchase photo booth equipment in Gandhinagar?',
++        a: 'Yes, equipment purchase enquiries are separate from event rental. Describe your target events, intended print or digital workflow, transport needs and support requirements for a tailored equipment quotation.',
+       },
+     ],
+     nearby: ['ahmedabad', 'udaipur'],
+diff --git a/data/gandhinagar-page.ts b/data/gandhinagar-page.ts
+new file mode 100644
+index 0000000..ab233a2
+--- /dev/null
++++ b/data/gandhinagar-page.ts
+@@ -0,0 +1,82 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Gandhinagar-specific rental editorial. Concept media is disclosed by the
++ * shared layout; add only genuine, approved event photographs to the gallery. */
++export const gandhinagarPage = {
++  heroHeading: 'Premium Photo Booth Rentals in Gandhinagar',
++  heroImage: images.galleryCorporate,
++  featured: [
++    { slug: 'dslr-photo-booth', fit: 'Delegate portraits · Institutional ceremonies · Business forums' },
++    { slug: 'magazine-photo-booth', fit: 'Summit identities · Leadership events · Personalised receptions' },
++    { slug: 'magnet-photo-booth', fit: 'Trade exhibitions · Sponsored visitor keepsakes' },
++    { slug: 'mirror-photo-booth', fit: 'Formal banquet receptions · Private celebrations' },
++  ],
++  events: [
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'Financial-services gatherings, business summits, delegate conferences and institutional ceremonies.',
++      heading: 'Corporate and institutional photo booth rentals in Gandhinagar',
++      description: 'A financial-services gathering in GIFT City, a business summit and an institutional recognition ceremony each call for a considered visual approach. A DSLR portrait station can suit formal delegate photographs or a recognition programme; an editorial magazine cover can incorporate an approved summit theme; and a compact instant-print experience can offer delegates a keepsake during an allotted networking period. Establish which guests should participate, when the booth should operate and which photography or branding rules apply before selecting the configuration.',
++      eventType: 'Corporate summit, financial-services event or institutional ceremony',
++      recommendations: ['dslr-photo-booth', 'magazine-photo-booth', 'instant-photo-booth', 'mirror-photo-booth'],
++      planning: [
++        { title: 'Work within the event protocol', text: 'Share the agenda, approved photographer or supplier requirements, permitted capture areas, access arrangements and operating slots. Let the organiser confirm any restrictions on institutional or delegate photography.' },
++        { title: 'Align with the delegate experience', text: 'Discuss whether the intended output is a formal portrait, a conference keepsake or a recognition-themed cover. Estimate guest participation during registration, networking and reception intervals.' },
++        { title: 'Confirm approval and handover', text: 'Identify the person authorised to approve event identities, templates and output. Agree any restricted sharing channels and the final asset handover with the organiser.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'Trade exhibitions, sponsored pavilions, innovation showcases and business launches.',
++      heading: 'Exhibition and brand-activation photo booth rentals in Gandhinagar',
++      description: 'For an exhibitor pavilion, innovation showcase or sponsored visitor experience, a photo booth can be designed around a defined campaign objective. A branded magazine cover can reflect the exhibitor identity, an AI concept can offer a creative interaction where processing and network requirements are appropriate, and a magnet or instant print can create a takeaway. At a multi-day exhibition, the proposed guest workflow should fit the stand design, organiser-approved footprint and operating hours across the complete event.',
++      eventType: 'Trade exhibition, sponsored pavilion or innovation showcase',
++      recommendations: ['magnet-photo-booth', 'magazine-photo-booth', 'ai-photo-booth', 'dslr-photo-booth'],
++      planning: [
++        { title: 'Fit the exhibitor allocation', text: 'Provide the stand dimensions, agreed visitor circulation, permitted signage and approved electrical or network arrangements. Discuss load-in, replenishment and breakdown with the event organiser.' },
++        { title: 'Plan the multi-day workflow', text: 'Share daily opening hours, expected visitor peaks and the requested print or digital output. Confirm any creative changes, consumables and operating scope across the dates.' },
++        { title: 'Approve sponsor and agency output', text: 'Supply approved logo positions, sponsor hierarchy and artwork. Discuss guest consent, permitted delivery and client-facing or white-label presentation where requested.' },
++      ],
++    },
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Banquet receptions, garden venues, formal wedding functions and private family gatherings.',
++      heading: 'Premium wedding photo booth rentals in Gandhinagar',
++      description: 'For a formal banquet reception, a garden celebration or a family function across the Gandhinagar and Ahmedabad area, choose a guest portrait experience based on the actual venue and design. A mirror booth can fit an elegant reception; a magazine cover can incorporate the couple’s approved wedding artwork; and a vintage cabin can complement a styled setting if space and access allow. A compact print station can suit a smaller family gathering. Discuss the desired guest keepsake and the function timetable before confirming the format.',
++      eventType: 'Luxury wedding, banquet reception or family celebration',
++      recommendations: ['mirror-photo-booth', 'magazine-photo-booth', 'vintage-photo-booth', 'instant-photo-booth'],
++      planning: [
++        { title: 'Coordinate the venue layout', text: 'Share the actual banquet or garden plan, guest routes and the wedding programme. Select a location that does not interfere with reception, dining or family photography areas.' },
++        { title: 'Plan for separate properties', text: 'If functions are in different sectors or across Ahmedabad and Gandhinagar, supply each address and operating window. Discuss transport, access and any relocation before confirming the booking.' },
++        { title: 'Agree the wedding presentation', text: 'Provide names, stationery references and approved output artwork. Confirm the selected print or digital format, family photography preferences and any protected outdoor placement.' },
++      ],
++      image: images.galleryGarden,
++    },
++  ],
++  pricingIntro: 'The cost of a photo booth rental in Gandhinagar reflects the experience, delegate or guest programme, venue requirements and the agreed output. A short leadership reception, a multi-day exhibition and a banquet wedding have different installation windows, operating schedules and creative needs. Share the exact property or hall, dates, audience and preferred booth for a tailored quote.',
++  pricingFactors: [
++    { title: 'Programme and event dates', text: 'Selected format, scheduled delegate or guest activity windows, daily operating periods and any separate functions.' },
++    { title: 'Event identity and output', text: 'Approved summit or sponsor artwork, wedding personalisation, print templates, portrait treatment and digital delivery requirements.' },
++    { title: 'Visitor flow and production scope', text: 'Expected participation during break periods or exhibition hours, print quantity, staffing and any requested configuration changes.' },
++    { title: 'Venue and supplier arrangements', text: 'Allocated stand or room footprint, approved loading and breakdown, required permissions, transport and any agreed relocation.' },
++  ],
++  principles: [
++    { title: 'Protocol-aware coordination', text: 'Confirm the organiser’s permitted photography areas, guest participation arrangements and supplier instructions before finalising the proposed setup.' },
++    { title: 'A deliberate delegate experience', text: 'Choose a formal portrait, editorial photograph or exhibition keepsake based on the audience and event purpose.' },
++    { title: 'Approved visual identity', text: 'Plan output artwork, sponsor hierarchy and presentation around the authorised event brief and guest-sharing preferences.' },
++    { title: 'Clear exhibition or reception scope', text: 'Agree dates, operating periods, footprint, deliverables and logistics for the specific venue rather than assuming a standard configuration.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'GIFT City', context: 'Financial-services events, business gatherings and corporate hospitality; confirm host-property requirements and guest photography permissions.' },
++    { name: 'Infocity', context: 'Company gatherings, innovation showcases and technology-related activations; share the actual property and approved supplier access.' },
++    { name: 'Sector 11', context: 'Institutional functions, business meetings and private events; coordinate approved placement and operating timings with the organiser.' },
++    { name: 'Kudasan', context: 'Wedding receptions, family celebrations and private gatherings; discuss access, guest circulation and the proposed indoor or sheltered position.' },
++  ],
++  purchaseDescription: 'For Gandhinagar exhibition contractors, agencies, photographers and commercial booth operators, compare equipment configurations around delegate portraits, branded keepsakes, intended event duration, transport and support requirements. Request a separate equipment purchase quote rather than applying event rental rates to equipment.',
++  guideSlugs: ['how-to-choose-a-photo-booth-for-corporate-events', 'photo-booth-rental-cost-in-india', 'best-photo-booth-ideas-for-luxury-weddings'],
++} satisfies CityExperienceContent

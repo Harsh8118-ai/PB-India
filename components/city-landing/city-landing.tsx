@@ -18,7 +18,7 @@ import { ExperienceLanding } from './experience-landing'
 
 const process = [
   { title: 'Share your plan', text: 'Send your date, venue, event type and guest count, or tell us who you plan to serve if you are buying.' },
-  { title: 'Choose a format', text: 'Pick from the nine booths above, or tell us your goal and we will suggest options.' },
+  { title: 'Choose a format', text: 'Choose from the booths above, or tell us your goal and we will suggest options.' },
   { title: 'Receive a quote', text: 'A rental quote covers duration, customisation and logistics. A purchase quote covers the configuration and any upgrades.' },
   { title: 'Confirm and prepare', text: 'You approve any custom design proofs, we confirm setup details with your venue and, for rentals, deliver and run the booth.' },
 ]
@@ -119,7 +119,7 @@ export function CityLanding({ city }: { city: City }) {
             <div className="mb-16 flex flex-col gap-6">
               <p className="eyebrow">Booths for {city.name}</p>
               <h2 className="max-w-3xl font-serif text-5xl leading-[1.05] text-balance md:text-6xl">
-                All nine booths, <em className="text-olive">for {city.name}</em>
+                Explore photo booths <em className="text-olive">in {city.name}</em>
               </h2>
               <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 Every format is available for rental and purchase enquiries in {city.name}. The notes below say where each one tends to fit in the city.

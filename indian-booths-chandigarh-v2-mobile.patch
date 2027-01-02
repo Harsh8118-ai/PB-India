@@ -1,0 +1,254 @@
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index e80b7a3..e7cd818 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -3,2 +3,3 @@ import type { ComponentType } from 'react'
+ import { DelhiLanding } from './custom/delhi/delhi-landing'
++import { chandigarhPage } from '@/data/chandigarh-page'
+ import { noidaPage } from '@/data/noida-page'
+@@ -42,2 +43,3 @@ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+   delhi: { Page: DelhiLanding },
++  chandigarh: { experience: chandigarhPage },
+   noida: { experience: noidaPage },
+diff --git a/data/chandigarh-page.ts b/data/chandigarh-page.ts
+new file mode 100644
+index 0000000..aab2b55
+--- /dev/null
++++ b/data/chandigarh-page.ts
+@@ -0,0 +1,82 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Chandigarh and Tricity rental editorial. Concept imagery is disclosed by
++ * the shared layout. Add genuine, approved event photography to the gallery. */
++export const chandigarhPage = {
++  heroHeading: 'Premium Photo Booth Rentals in Chandigarh',
++  heroImage: images.galleryCorporate,
++  featured: [
++    { slug: 'magazine-photo-booth', fit: 'Corporate galas · Branded portraits · Wedding covers' },
++    { slug: 'dslr-photo-booth', fit: 'Business gatherings · Awards · Formal guest portraits' },
++    { slug: 'mirror-photo-booth', fit: 'Luxury banquet receptions · Elegant private functions' },
++    { slug: '360-photo-booth', fit: 'Sangeet · Company celebrations · Cocktail evenings' },
++  ],
++  events: [
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'Tricity client events, technology companies, business conferences and team celebrations.',
++      heading: 'Corporate photo booth rentals in Chandigarh and the Tricity',
++      description: 'A client dinner in central Chandigarh, a company programme in Mohali and a business gathering in Panchkula each require a different guest experience. A DSLR booth can create polished portraits for recognition events, while an editorial magazine cover can reflect an approved company milestone or gala theme. An instant-print station can offer guests a tangible keepsake during networking or a team activity. Confirm which location, event session and guest output the booth should serve before deciding on the format.',
++      eventType: 'Corporate event, conference or company celebration',
++      recommendations: ['dslr-photo-booth', 'magazine-photo-booth', 'instant-photo-booth', 'mirror-photo-booth'],
++      planning: [
++        { title: 'Plan around the business programme', text: 'Share the meeting timetable, employee activities, award segments and client dinner schedule. Identify the windows for guest portraits or keepsakes.' },
++        { title: 'Confirm the Tricity event property', text: 'Provide the exact office, hotel or banquet address, including whether the event is in Chandigarh, Mohali or Panchkula. Discuss supplier access, loading times, space and permitted photography.' },
++        { title: 'Agree the corporate identity', text: 'Share the approved logos, gala design, template preferences and requested delivery arrangements. Identify the artwork approver and any company restrictions on guest sharing.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'Retail launches, lifestyle showcases, exhibitions and sponsored campus events.',
++      heading: 'Branded photo booth experiences for Chandigarh launches and retail campaigns',
++      description: 'For a retail launch around Sector 17, a lifestyle campaign, an exhibition or a sponsored college event, the photographic experience should support the campaign’s creative direction. An editorial magazine cover can carry approved brand or sponsor artwork, an AI portrait concept can offer an interactive campaign where the technology is appropriate, and branded magnets can provide a portable souvenir. Match the setup to the permitted space and visitor programme, especially when a campaign shares a venue with other activities.',
++      eventType: 'Brand activation, retail launch or sponsored campus event',
++      recommendations: ['magazine-photo-booth', 'ai-photo-booth', 'magnet-photo-booth', 'dslr-photo-booth'],
++      planning: [
++        { title: 'Define the campaign output', text: 'Share the target audience, approved sponsor identity, campaign artwork and price or product messaging where applicable. Agree portrait framing and any copy before production.' },
++        { title: 'Fit the retail or campus placement', text: 'Confirm organiser permission, allocated floor area, access, safe power and allowed operating periods. Keep the guest queue separate from storefront entrances, aisles or campus activity areas.' },
++        { title: 'Agree media and agency requirements', text: 'Discuss permitted guest participation and sharing, print or digital delivery and any connectivity needed for processing. Agencies can raise white-label and client-facing branding requirements before confirmation.' },
++      ],
++    },
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Punjabi wedding celebrations, sangeet, elegant receptions and farmhouse functions.',
++      heading: 'Luxury wedding photo booth rentals across Chandigarh and the Tricity',
++      description: 'A music-led sangeet, a formal hotel reception and a family celebration at a farmhouse call for different experiences. Consider a magazine cover with the couple’s names or invitation aesthetic, a mirror booth for elegant reception portraits, or a vintage cabin for a styled venue with suitable access. A 360 video booth can suit a sangeet where there is a dedicated level installation area and sufficient clearances. For smaller functions, instant or strip prints can create a tangible keepsake without requiring a large installation.',
++      eventType: 'Luxury wedding, sangeet or private family celebration',
++      recommendations: ['magazine-photo-booth', 'mirror-photo-booth', '360-photo-booth', 'vintage-photo-booth', 'instant-photo-booth'],
++      planning: [
++        { title: 'Match the celebrations to the functions', text: 'Share mehendi, sangeet and reception timings, guest counts and each function’s venue. Discuss which dates need portraits, printed keepsakes or video and whether equipment relocation is practical.' },
++        { title: 'Coordinate banquet and farmhouse access', text: 'Share the venue layout, guest circulation and service route. For an outdoor farmhouse or lawn, confirm level protected placement, reliable power, equipment access and a weather contingency.' },
++        { title: 'Personalise the reception keepsake', text: 'Agree names, dates, approved artwork, output type and any family-photo preferences with the wedding planner. Confirm operating windows around stage portraits, dancing and dining.' },
++      ],
++      image: images.galleryWedding,
++    },
++  ],
++  pricingIntro: 'The cost of renting a photo booth in Chandigarh depends on the selected experience, booked operating periods, guest output and location. A company awards dinner in central Chandigarh, a retail campaign in the Tricity and a wedding across several venues can require different production and transport arrangements. Share the exact property addresses, dates, programme and preferred format for a tailored rental quote.',
++  pricingFactors: [
++    { title: 'Event programme and format', text: 'Chosen experience, operating hours, expected participation peaks, separate event functions and any requested configuration changes.' },
++    { title: 'Campaign or wedding creative', text: 'Approved branding, personalisation, editorial covers, print templates and any requested digital output or sharing workflow.' },
++    { title: 'Guest participation and deliverables', text: 'Guest count, print quantity, portrait or video deliverables and the staffing or operating requirements agreed for the event.' },
++    { title: 'Tricity venue arrangements', text: 'Exact venue addresses, loading access, transport, approved installation conditions, operating windows and any agreed relocation between properties.' },
++  ],
++  principles: [
++    { title: 'One brief, precise venue details', text: 'Plan the experience for the requested Chandigarh, Mohali or Panchkula property rather than assuming every Tricity venue has the same access and installation requirements.' },
++    { title: 'Creative aligned with the occasion', text: 'Discuss the approved company identity, campaign direction or wedding design and match the proposed portrait or keepsake to it.' },
++    { title: 'Guest flow across the programme', text: 'Choose the operating periods and format around networking breaks, performance periods, reception arrivals or the family-function schedule.' },
++    { title: 'Clear production commitments', text: 'Confirm location, availability, approved artwork, event requirements and deliverables before finalising the quotation.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'Sector 17', context: 'Retail promotions, business gatherings and lifestyle campaigns; confirm the permitted event space and visitor-flow plan.' },
++    { name: 'Sector 35', context: 'Hotel receptions, corporate dinners and private celebrations; discuss banquet access and scheduled operating intervals.' },
++    { name: 'Mohali', context: 'Technology-company events, campus campaigns, business gatherings and wedding venues; share the exact property for availability and logistics.' },
++    { name: 'Panchkula', context: 'Corporate hospitality, banquet receptions and private family functions; confirm the venue and loading arrangements before booking.' },
++  ],
++  purchaseDescription: 'For Chandigarh and Tricity event producers, studio owners, photographers and booth operators, compare equipment around the intended event mix, transport, storage, print or digital workflow and support requirements. Equipment purchase enquiries are separate from event rentals.',
++  guideSlugs: ['how-to-choose-a-photo-booth-for-corporate-events', 'photo-booth-rental-cost-in-india', 'best-photo-booth-ideas-for-luxury-weddings'],
++} satisfies CityExperienceContent
+diff --git a/data/cities.ts b/data/cities.ts
+index 45467a3..c4b3206 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -801,93 +801,108 @@ export const cities: City[] = [
+     name: 'Chandigarh',
+     state: 'Chandigarh (Union Territory)',
+     seo: {
+-      title: 'Photo Booth Services in Chandigarh: Rent or Buy',
+-      description: 'Rent or buy a photo booth in Chandigarh, Mohali and Panchkula for weddings, college events and corporate celebrations. Compare formats and notes.',
++      title: 'Photo Booth Rental in Chandigarh',
++      description: 'Hire premium photo booths in Chandigarh, Mohali and Panchkula for corporate events, brand activations and luxury weddings. Get a WhatsApp quote.',
++      image: images.galleryCorporate,
+     },
+-    tagline: 'Photo booths for Chandigarh’s weddings, campuses and corporate events.',
+-    blurb: 'Tricity weddings, campuses and corporate events',
++    tagline: 'Premium photo booth experiences for Chandigarh and the Tricity’s business events, launches and luxury weddings.',
++    blurb: 'Tricity corporate gatherings, brand campaigns and wedding celebrations',
+     intro: [
+-      'Chandigarh is a planned city and the shared capital of Punjab and Haryana, with Mohali and Panchkula forming the wider tricity around it. Weddings here are lively, community-centred affairs, and the city’s universities and business parks add a steady stream of campus and corporate events.',
+-      'Indian Booths offers rental and purchase enquiries in Chandigarh and the tricity across nine photo booth formats.',
++      'Explore photo booth rentals for a retail or business event around Sector 17, a hotel function in Sector 35, a company celebration in Mohali or a banquet reception in Panchkula. Share the precise event address and programme so availability, transport and venue requirements can be confirmed across the Tricity.',
++      'Indian Booths offers event rental enquiries for editorial portraits, interactive campaigns and personalised keepsakes, with separate equipment purchase options for event and photography professionals.',
+     ],
+     weddings: {
+       heading: 'Weddings and celebrations in Chandigarh',
+-      text: 'Weddings in Chandigarh and the wider tricity are large, music-led celebrations with long guest lists. A 360 booth suits the sangeet, a magazine booth gives the reception a personalised centrepiece, and strip or instant booths handle the many family functions around the main event.',
++      text: 'For a Punjabi-style wedding, a formal reception or a farmhouse celebration, match the booth to each function. A magazine cover or mirror portrait can suit a reception, a 360 video experience can suit a music-led evening where space allows, and instant prints can work for smaller family gatherings.',
+     },
+     corporate: {
+       heading: 'Corporate and campus events in Chandigarh',
+-      text: 'Chandigarh’s campuses, IT parks and business events call for formats that move quickly and carry branding. AI and DSLR booths suit corporate launches, and magnet or instant booths work for exhibition stalls and college fests.',
++      text: 'For client events, employee celebrations, product launches and sponsored campus activities, choose a photo experience based on the event objectives, planned participation and approved corporate creative. Discuss the organiser’s photography and venue rules before confirming the configuration.',
+     },
+     localContext: [
+       {
+-        title: 'Lively wedding celebrations',
+-        text: 'Weddings across the region are known for their energy, with large guest lists and music-led functions. Formats that bring movement and fun suit these evenings.',
++        title: 'Tricity corporate programmes',
++        text: 'Coordinate the exact Chandigarh, Mohali or Panchkula location, guest programme, approved artwork, supplier access and requested portrait or print output.',
+       },
+       {
+-        title: 'Campuses and student events',
+-        text: 'The tricity has many colleges and universities. Fests, farewells and cultural events call for formats that move quickly and invite participation.',
++        title: 'Retail and campus activations',
++        text: 'Confirm permitted visitor participation, sponsor artwork, venue permissions and guest queue or delivery requirements for the proposed campaign.',
+       },
+       {
+-        title: 'The wider tricity',
+-        text: 'Mohali and Panchkula host their own venues and corporate parks. Mention your exact venue so setup and travel can be planned.',
++        title: 'Wedding functions across different venues',
++        text: 'Share the function calendar, property addresses and guest priorities. Discuss access, weather protection and equipment transportation between any separate venues.',
+       },
+     ],
+-    eventSlugs: ['weddings', 'private-celebrations', 'corporate-events', 'exhibitions'],
++    eventSlugs: ['corporate-events', 'brand-activations', 'weddings', 'private-celebrations', 'exhibitions'],
+     venueSetup: [
+-      'Large guest lists mean queues: share your numbers so we can plan session length and printing capacity.',
+-      'For events in Mohali or Panchkula, confirm the exact venue address and access.',
+-      'Campus events usually need permissions; check with the institution on setup timings.',
++      'For events anywhere in the Tricity, share the complete property address, supplier entrance, allocated operating area and access or breakdown windows.',
++      'For retail, office and campus events, confirm organiser permissions, approved photography locations, artwork rules, safe power and visitor circulation.',
++      'For farmhouse, lawn or other outdoor venues, confirm safe level flooring, shelter, power, equipment access and an appropriate weather contingency.',
++      'For a multi-function wedding, provide the programme and separate locations so the required output, staff, transport and any relocation can be discussed.',
+     ],
+-    bookingNote: 'For venues in Mohali or Panchkula, include the exact venue address with your enquiry.',
++    bookingNote: 'Include the exact Chandigarh, Mohali or Panchkula property, event date, operating schedule, guest count and preferred experience with your enquiry.',
+     productNotes: [
+-      { slug: '360-photo-booth', note: 'A high-energy format that suits lively sangeet and reception evenings.' },
++      { slug: '360-photo-booth', note: 'Movement-led video for sangeet, cocktail evenings and employee celebrations in an approved level space with safe operating clearances.' },
+       {
+         slug: 'magazine-photo-booth',
+-        note: 'A custom cover gives big wedding and college-gala evenings a bold, personalised centrepiece.',
++        note: 'Editorial cover portraits for corporate galas, sponsor campaigns and personalised wedding stationery; confirm artwork and setup footprint.',
+       },
+-      { slug: 'mirror-photo-booth', note: 'Adds an elegant, interactive element to formal wedding receptions.' },
++      { slug: 'mirror-photo-booth', note: 'Polished full-length portraits for elegant hotel receptions, company dinners and private celebrations.' },
+       {
+         slug: 'vintage-photo-booth',
+-        note: 'A classic cabin suits farmhouse and banquet venues around the tricity, where there is room for it.',
+-      },
+-      {
+-        slug: 'ai-photo-booth',
+-        note: 'A novelty for campus events and launches in a city with a large student population.',
++        note: 'A characterful cabin for styled wedding venues and farmhouses, subject to suitable access, available space and protected placement.',
+       },
++      { slug: 'ai-photo-booth', note: 'Interactive portrait concepts for launches and sponsored campus activities; agree creative, guest permissions and any processing or connectivity needs.' },
+       {
+         slug: 'dslr-photo-booth',
+-        note: 'Delivers polished portraits for corporate events and award nights in the tricity’s business parks.',
++        note: 'Studio-style portraits for corporate recognition events, client hospitality, award evenings and formal receptions.',
+       },
+-      { slug: 'instant-photo-booth', note: 'Printed photos work well for college fests and large family functions.' },
++      { slug: 'instant-photo-booth', note: 'Personalised instant prints for networking events, family gatherings and wedding functions where guests want a tangible keepsake.' },
+       {
+         slug: 'strip-photo-booth',
+-        note: 'Quick and familiar, suited to college fests and big family functions with long guest lists.',
++        note: 'A classic strip-print experience for campus, company or family celebrations; plan capacity around expected participation periods.',
+       },
+       {
+         slug: 'magnet-photo-booth',
+-        note: 'A lasting souvenir for exhibitions, fairs and brand stands around the tricity.',
++        note: 'A portable branded souvenir for exhibitions, retail campaigns and sponsored events; discuss the approved artwork and output quantities.',
+       },
+     ],
+     faqs: [
+       {
+-        q: 'Do you cover Mohali and Panchkula?',
+-        a: 'Chandigarh enquiries include the tricity. Mention your venue and we will confirm logistics.',
++        q: 'How much does a photo booth rental cost in Chandigarh?',
++        a: 'The quotation depends on the format, event duration, guest count, artwork, deliverables and venue logistics. Select Chandigarh and a booth on the pricing page, then share your complete event requirements for a tailored quote.',
++      },
++      {
++        q: 'Do you offer photo booth rentals in Mohali and Panchkula as well as Chandigarh?',
++        a: 'Yes. Rental enquiries cover events across the Tricity. Share the full property address, event date, venue access instructions and chosen experience so availability and logistics can be confirmed.',
++      },
++      {
++        q: 'Can I hire a photo booth for a corporate event in Mohali or Chandigarh?',
++        a: 'Yes, enquiries are welcome for client dinners, company celebrations, conferences and awards. Share your programme, attendance and desired branded or portrait output.',
++      },
++      {
++        q: 'Can you customise a photo booth for a retail launch or campus sponsorship event?',
++        a: 'Yes. Share the approved campaign artwork, venue permission, intended audience and desired print or digital output. A magazine cover, interactive portrait or branded keepsake can be considered subject to the selected configuration.',
++      },
++      {
++        q: 'Which photo booth suits a luxury Punjabi wedding or sangeet?',
++        a: 'A mirror or personalised magazine portrait can suit a formal reception. Consider a 360 video booth for a suitable dedicated music-led function, or instant prints for smaller family gatherings. Share each function’s schedule and venue for a suggested format.',
+       },
+       {
+-        q: 'Which booth is best for a big Punjabi-style wedding?',
+-        a: 'Many hosts choose a 360 booth for sangeet energy, paired with a printed format such as the instant or strip booth for keepsakes. We can suggest a combination for your functions.',
++        q: 'Can a photo booth work at a farmhouse wedding around the Tricity?',
++        a: 'Suitability depends on the actual venue, equipment access, sheltered and level placement, power, guest circulation and weather. Discuss the property and any indoor alternative with your planner before confirming the booth.',
+       },
+       {
+-        q: 'Can I buy a photo booth for events in Chandigarh?',
+-        a: 'Yes. Purchase enquiries are open for all formats and for first-time and established operators alike.',
++        q: 'How should I plan photo booths for functions at different Chandigarh and Panchkula venues?',
++        a: 'Share the exact function addresses, dates and operating hours, and discuss whether the same booth needs to move or separate formats are required. Transport and setup depend on the confirmed schedule and property instructions.',
+       },
+       {
+-        q: 'How do I keep queues manageable with a long guest list in Chandigarh?',
+-        a: 'Plan for queues: choose quick-session formats, encourage group sessions, and add a second station or printer where printing is involved. Share your guest numbers and we will suggest a setup.',
++        q: 'Can Tricity event agencies discuss white-label photo booth services?',
++        a: 'Yes. Share your agency brief, client branding, approved artwork, media permissions and requested deliverables. White-label arrangements are subject to the agreed scope and event availability.',
+       },
+       {
+-        q: 'Can a booth work at a college fest in Chandigarh?',
+-        a: 'Yes. Strip, instant, magnet and AI booths are well suited to fests. Share the venue, expected footfall and any permissions needed, and we will plan queue flow and consumables.',
++        q: 'Can I buy a photo booth in Chandigarh instead of renting?',
++        a: 'Yes. Equipment purchases are handled separately. Share your target events, storage and transport needs, desired portrait or print workflow and support requirements for a configuration-specific quotation.',
+       },
+     ],
+     nearby: ['dehradun', 'delhi'],

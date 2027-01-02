@@ -1,0 +1,247 @@
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index e80b7a3..caf1293 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -1,4 +1,5 @@
+ import { ghaziabadPage } from '@/data/ghaziabad-page'
++import { bengaluruPage } from '@/data/bengaluru-page'
+ import type { ComponentType } from 'react'
+ import { DelhiLanding } from './custom/delhi/delhi-landing'
+ import { noidaPage } from '@/data/noida-page'
+@@ -39,6 +40,7 @@ export interface CityExtension {
+  */
+ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+   ghaziabad: { experience: ghaziabadPage },
++  bengaluru: { experience: bengaluruPage },
+   delhi: { Page: DelhiLanding },
+   noida: { experience: noidaPage },
+   gurugram: { experience: gurugramPage },
+diff --git a/data/bengaluru-page.ts b/data/bengaluru-page.ts
+new file mode 100644
+index 0000000..5367177
+--- /dev/null
++++ b/data/bengaluru-page.ts
+@@ -0,0 +1,82 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Bengaluru-specific rental editorial. The shared layout identifies
++ * illustrative media; add only authentic, approved photos to the gallery. */
++export const bengaluruPage = {
++  heroHeading: 'Premium Photo Booth Rentals in Bengaluru',
++  heroImage: images.galleryCorporate,
++  featured: [
++    { slug: 'magazine-photo-booth', fit: 'Product reveals · Company milestones · Wedding covers' },
++    { slug: 'ai-photo-booth', fit: 'Technology showcases · Interactive portrait campaigns' },
++    { slug: 'dslr-photo-booth', fit: 'Conferences · Founder events · Awards portraits' },
++    { slug: 'vintage-photo-booth', fit: 'Garden receptions · Styled private celebrations' },
++  ],
++  events: [
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'Technology conferences, startup gatherings, employee milestones and offsites.',
++      heading: 'Corporate photo booth rentals for Bengaluru’s technology and business events',
++      description: 'A company awards evening in Whitefield, a founder gathering in Koramangala and a conference with tightly scheduled delegate breaks require different experiences. Consider studio-style DSLR portraits for a formal business programme, editorial magazine portraits with approved company artwork for a milestone celebration, or instant prints for a team keepsake. For an offsite or a programme split across rooms, confirm when and where the booth is needed rather than assuming a single installation will suit every session.',
++      eventType: 'Corporate event, technology conference or employee celebration',
++      recommendations: ['dslr-photo-booth', 'magazine-photo-booth', 'instant-photo-booth', '360-photo-booth'],
++      planning: [
++        { title: 'Map the conference timetable', text: 'Share session timings, delegate count and the networking schedule. Discuss whether the booth should serve short breaks or a longer social programme and plan throughput accordingly.' },
++        { title: 'Work with office or hotel teams', text: 'Confirm vendor access, service lifts, the approved photography area and setup windows. For an office campus, clarify any restrictions on capturing employees, premises or confidential displays.' },
++        { title: 'Coordinate the offsite brief', text: 'For an event outside the city, share the complete venue address, producer contact, loading arrangements and programme. Confirm any requested staff, travel and output requirements before booking.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'SaaS launches, demo days, consumer campaigns and experiential exhibitions.',
++      heading: 'Branded photo booth experiences for Bengaluru product launches',
++      description: 'An interactive campaign should complement a product demonstration instead of distracting from it. For a software launch, consumer-brand experience or technology exhibition, an AI portrait concept can be discussed around approved campaign imagery, and a magazine cover or DSLR portrait can create a consistent visual treatment. When a printed takeaway is more valuable than a digital interaction, consider instant prints or magnets. Select the format around the audience, creative brief and technical conditions.',
++      eventType: 'Brand activation, technology launch or exhibition',
++      recommendations: ['ai-photo-booth', 'magazine-photo-booth', 'dslr-photo-booth', 'magnet-photo-booth'],
++      planning: [
++        { title: 'Agree the creative workflow', text: 'Provide approved logos, type, colours and visual references. Discuss the proposed output, brand exclusions and the person authorised to approve the creative.' },
++        { title: 'Check connectivity before launch day', text: 'For cloud processing, digital delivery or live sharing, confirm suitable venue connectivity and any network restrictions. Discuss a fallback output where the selected configuration supports it.' },
++        { title: 'Align consent and agency requirements', text: 'Clarify guest consent, permitted sharing, retention and file handover requirements with the organiser. Agencies can discuss white-label presentation and client-facing branding before confirmation.' },
++      ],
++    },
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Garden receptions, elegant hotel weddings, cocktail evenings and private functions.',
++      heading: 'Luxury garden and wedding photo booth rentals in Bengaluru',
++      description: 'For a garden ceremony, a courtyard cocktail evening or a reception in a hotel ballroom, choose a photographic experience that complements the styling. A vintage cabin can add character to a sheltered garden setting, a mirror can suit formal guest portraits, and a personalised magazine cover can echo the couple’s stationery. An instant-print or strip experience can offer a tangible reminder of a smaller function without demanding a large production footprint.',
++      eventType: 'Luxury wedding, garden reception or private celebration',
++      recommendations: ['vintage-photo-booth', 'mirror-photo-booth', 'magazine-photo-booth', 'instant-photo-booth'],
++      planning: [
++        { title: 'Plan the transition from lawn to ballroom', text: 'Share the venue plan and guest movement between functions. Choose a position that remains accessible, avoids blocking circulation and can accommodate the selected booth’s footprint.' },
++        { title: 'Have a covered alternative', text: 'For lawns and courtyards, confirm dry and level placement, safe power, access for equipment and a rain contingency. Discuss whether evening lighting or changes in venue affect the proposed setup.' },
++        { title: 'Design the guest keepsake', text: 'Share the couple’s names, wedding stationery and preferred output. Agree the cover design, print layout, operating period and delivery scope before the event.' },
++      ],
++      image: images.galleryGarden,
++    },
++  ],
++  pricingIntro: 'The cost of renting a photo booth in Bengaluru depends on the chosen experience, session schedule, creative requirements and venue logistics. A short founder reception, a multi-day technology exhibition and an outdoor wedding each have different production requirements. Share the venue address, date, estimated guest participation and preferred booth for a personalised rental quote.',
++  pricingFactors: [
++    { title: 'Schedule and guest participation', text: 'Selected format, event duration, concentrated conference breaks, expected session volume and any additional operating periods.' },
++    { title: 'Creative and technical scope', text: 'Approved artwork, portrait style, print templates, interactive configuration and any agreed live-sharing or digital delivery requirements.' },
++    { title: 'Print and portrait deliverables', text: 'Requested print quantities, output format, guest participation workflow and staffing or handover requirements agreed for the event.' },
++    { title: 'Location and venue arrangements', text: 'Campus access, loading windows, transport, outstation venue requirements and installation or relocation constraints.' },
++  ],
++  principles: [
++    { title: 'Technology with a purpose', text: 'Choose an interactive or portrait experience for the actual audience and campaign objective, rather than adding technology for its own sake.' },
++    { title: 'Brand-controlled presentation', text: 'Align the proposed booth creative, output and client-facing presentation with approved company or wedding design.' },
++    { title: 'A considered participation workflow', text: 'Discuss guest throughput, privacy requirements, output delivery and technical constraints as part of the event brief.' },
++    { title: 'Venue-ready coordination', text: 'Confirm access, setup, operating hours and the agreed deliverables for the precise Bengaluru property before booking.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'Whitefield', context: 'Technology campuses, corporate conferences and employee celebrations; confirm building or organiser access requirements.' },
++    { name: 'Koramangala', context: 'Founder gatherings, startup launches, agency-led activations and private functions.' },
++    { name: 'HSR Layout', context: 'Company events, product showcases and client gatherings; discuss actual space and approved operating windows.' },
++    { name: 'Indiranagar', context: 'Lifestyle brand campaigns, hospitality events and elegant private celebrations; confirm equipment access with the venue.' },
++  ],
++  purchaseDescription: 'For Bengaluru event agencies, technology-experience providers, photography studios and new booth operators, compare equipment around the intended event mix, portrait or print workflow, connectivity needs, transport and support. Discuss equipment purchase separately from event rental.',
++  guideSlugs: ['how-to-choose-a-photo-booth-for-corporate-events', 'photo-booth-rental-cost-in-india', 'best-photo-booth-ideas-for-luxury-weddings'],
++} satisfies CityExperienceContent
+diff --git a/data/cities.ts b/data/cities.ts
+index 45467a3..bf97884 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -1018,81 +1018,99 @@ export const cities: City[] = [
+     name: 'Bengaluru',
+     state: 'Karnataka',
+     seo: {
+-      title: 'Photo Booth Services in Bengaluru: Rent or Buy',
+-      description: 'Rent or buy a photo booth in Bengaluru for tech launches, offsites, garden weddings and celebrations. Compare formats and read local planning notes.',
++      title: 'Photo Booth Rental in Bengaluru',
++      description: 'Hire premium photo booths in Bengaluru (Bangalore) for technology events, brand activations and luxury weddings. Explore booths and request a WhatsApp quote.',
++      image: images.galleryCorporate,
+     },
+-    tagline: 'Photo booths for Bengaluru’s launches, offsites and garden celebrations.',
+-    blurb: 'Tech launches, offsites and garden venues',
++    tagline: 'Editorial portraits, interactive campaigns and luxury photo booth experiences for Bengaluru’s business events and weddings.',
++    blurb: 'Technology conferences, product launches and garden weddings',
+     intro: [
+-      'Bengaluru’s event life follows its technology and startup community: product launches, team offsites, hackathon finales and company celebrations. Its mild climate and green venues also make it popular for garden weddings and outdoor events.',
+-      'Indian Booths offers rental and purchase enquiries in Bengaluru across nine booth formats, for hosts, planners and entrepreneurs.',
++      'If you are planning a photo booth rental in Bengaluru (Bangalore), consider the actual event setting: a company campus in Whitefield, a startup gathering in Koramangala, a product showcase in HSR Layout or a hospitality event in Indiranagar. Share the exact address and event schedule to confirm installation and availability.',
++      'Explore experiences for business portraits, creative brand campaigns and personalised wedding keepsakes. Event rental and equipment purchase enquiries are handled separately.',
+     ],
+     weddings: {
+       heading: 'Weddings and celebrations in Bengaluru',
+-      text: 'Bengaluru’s mild climate and green venues make garden weddings and lawn receptions popular. A vintage cabin or mirror booth sits well in garden settings under cover, instant and strip booths suit family functions, and a magazine booth gives receptions a personalised cover.',
++      text: 'Match a vintage cabin, elegant mirror portrait or personalised magazine cover to the reception design. For garden and courtyard functions, check shelter, level placement, guest circulation and equipment access. Printed keepsakes are an option for more intimate celebrations.',
+     },
+     corporate: {
+       heading: 'Corporate events in Bengaluru',
+-      text: 'Product launches, demo days, team offsites and company celebrations drive much of Bengaluru’s event calendar. AI and 360 booths suit technology audiences, DSLR booths suit conferences and portrait campaigns, and branded templates make sharing part of the experience.',
++      text: 'For a technology conference, founder event, company milestone or team offsite, select the format around the programme and requested output. Studio portraits, branded magazine covers or interactive concepts can be discussed alongside venue rules, delegate flow and technical requirements.',
+     },
+     localContext: [
+       {
+-        title: 'Technology and startup events',
+-        text: 'Launches, demo days and team celebrations favour formats that feel current and produce content people want to share.',
++        title: 'Technology conferences and startup events',
++        text: 'Agree the photographic output, approved campaign and participation windows for product demonstrations, delegate gatherings and employee milestones.',
+       },
+       {
+-        title: 'Offsites and resorts',
+-        text: 'Companies often hold offsites at resorts outside the city. Confirm travel time and power access for these venues ahead of the date.',
++        title: 'Digital output and connectivity',
++        text: 'When a format depends on cloud processing or sharing, confirm usable network access, relevant restrictions, creative approvals and guest consent with the organiser.',
+       },
+       {
+-        title: 'Garden and outdoor venues',
+-        text: 'Known as a garden city, Bengaluru has many lawns and open-air venues that suit relaxed daytime or evening events, with occasional rain to plan for.',
++        title: 'Garden venues and offsite properties',
++        text: 'Plan around actual travel and loading arrangements, sheltered space, dry level placement, safe power and any required changes between functions.',
+       },
+     ],
+     eventSlugs: ['corporate-events', 'brand-activations', 'weddings', 'private-celebrations'],
+     venueSetup: [
+-      'Traffic in the city can be unpredictable; agree generous setup windows, especially for weekday events.',
+-      'For outdoor venues, ask about shaded or covered positions in case of rain.',
+-      'If your event depends on cloud or live sharing, confirm venue connectivity in advance.',
++      'Share the exact venue address and approved setup and breakdown windows, allowing time for access and transport across the city.',
++      'For technology campuses and offices, confirm organiser passes, service routes, equipment permissions and any protected or restricted photography areas.',
++      'For cloud-dependent experiences, discuss available connectivity, the network’s access rules, permitted guest sharing and any supported fallback workflow.',
++      'For lawns, courtyards or resorts, confirm safe power, sheltered and level placement, access clearances and a weather contingency.',
+     ],
+-    bookingNote: 'For offsites outside the city, include the resort name and travel details with your enquiry.',
++    bookingNote: 'Include the venue, date, operating schedule, approved creative and any venue-specific technical or access requirements with your Bengaluru rental enquiry.',
+     productNotes: [
+-      { slug: '360-photo-booth', note: 'Brings energy to product launches and company celebrations.' },
++      { slug: '360-photo-booth', note: 'Movement-led video for company celebrations, launch evenings or wedding functions with approved level flooring and safe clearances.' },
+       {
+         slug: 'magazine-photo-booth',
+-        note: 'A custom cover works for product-launch evenings and weddings, carrying names or brand lines.',
++        note: 'Editorial cover portraits for a company milestone, product reveal or personalised wedding theme; discuss approved artwork and installation space.',
+       },
+-      { slug: 'mirror-photo-booth', note: 'An elegant, interactive piece for formal receptions and brand dinners.' },
++      { slug: 'mirror-photo-booth', note: 'Full-length portraits for formal receptions, hospitality events and elegant company dinners.' },
+       {
+         slug: 'vintage-photo-booth',
+-        note: 'A period cabin suits garden venues and courtyards, ideally under cover in case of rain.',
++        note: 'A distinctive cabin for sheltered garden weddings, curated receptions or styled lifestyle events where the venue permits loading and placement.',
+       },
+-      { slug: 'ai-photo-booth', note: 'Fits technology audiences who enjoy seeing how a new format works.' },
+-      { slug: 'dslr-photo-booth', note: 'Polished portraits for conferences and award evenings.' },
+-      { slug: 'instant-photo-booth', note: 'A tactile keepsake for garden weddings and family gatherings.' },
+-      { slug: 'strip-photo-booth', note: 'A compact, familiar format for team celebrations and garden parties.' },
+-      { slug: 'magnet-photo-booth', note: 'A branded takeaway for delegates at exhibitions and company events.' },
++      { slug: 'ai-photo-booth', note: 'Interactive portrait concepts for technology launches and campaigns; agree creative, guest permissions and any processing or connectivity needs.' },
++      { slug: 'dslr-photo-booth', note: 'Studio-style portraits for founder events, delegate photography, recognition ceremonies and premium celebrations.' },
++      { slug: 'instant-photo-booth', note: 'Printed keepsakes for team gatherings, networking events and relaxed wedding functions.' },
++      { slug: 'strip-photo-booth', note: 'A classic strip-print experience for social evenings or family celebrations; discuss expected participation and print workflow.' },
++      { slug: 'magnet-photo-booth', note: 'A portable branded souvenir for exhibition visitors and company celebrations; confirm artwork and agreed output quantities.' },
+     ],
+     faqs: [
+       {
+-        q: 'Can I rent a photo booth for a garden wedding in Bengaluru?',
+-        a: 'Yes. Garden and lawn venues are included in rental enquiries. Share the venue and date, and mention whether guests will be outdoors so we can advise on covered placement in case of rain.',
++        q: 'How much does a photo booth rental cost in Bengaluru?',
++        a: 'The price depends on the format, event duration, guest participation, artwork, deliverables and venue logistics. Select Bengaluru and a booth on the pricing page and share your requirements for a tailored quotation.',
+       },
+       {
+-        q: 'Can I hire a photo booth for a company offsite outside Bengaluru?',
+-        a: 'Rental enquiries include offsites at resorts around the city. Share the venue and date so we can confirm logistics.',
++        q: 'Can I hire a photo booth for a corporate or startup event in Bangalore?',
++        a: 'Yes, enquiries are welcome for conferences, founder gatherings, product launches, annual days and awards. Share the programme, guest count, event location and branding requirements to discuss a configuration.',
++      },
++      {
++        q: 'Do you cover events in Whitefield, Koramangala, HSR Layout and Indiranagar?',
++        a: 'Yes, you can enquire for events in these areas. Confirm the exact property or campus, date, access requirements and preferred booth so availability and transport arrangements can be discussed.',
++      },
++      {
++        q: 'Can a booth be customised for a technology launch or brand activation?',
++        a: 'Discuss the campaign brief and approved artwork. An editorial cover, studio portrait, AI concept or branded keepsake may suit the objective, depending on the chosen configuration and venue conditions.',
+       },
+       {
+-        q: 'Do you offer booths for tech launches in Bengaluru?',
+-        a: 'Yes. The AI and 360 formats are popular for launches. Tell us about your product, audience and branding, and we will suggest a format.',
++        q: 'What if my Bengaluru event relies on live sharing or AI processing?',
++        a: 'Confirm venue connectivity and network permissions before booking. Discuss the planned processing and guest-sharing workflow, including any available offline or later-delivery option for the selected configuration.',
++      },
++      {
++        q: 'Can I rent a photo booth for a garden wedding in Bengaluru?',
++        a: 'Yes. A vintage, mirror or magazine experience can suit a garden-inspired or formal reception. Check the space, access, level sheltered placement, safe power and a covered alternative before choosing the format.',
++      },
++      {
++        q: 'Can I hire a photo booth for a company offsite outside Bengaluru?',
++        a: 'Share the exact resort or event property, date, programme, loading arrangements and planned operating hours. Availability and any travel requirements can then be confirmed for that specific location.',
+       },
+       {
+-        q: 'How should I plan a booth for a garden venue in Bengaluru?',
+-        a: 'Choose a covered or shaded position in case of rain, check power access across the lawn, and keep electronics and prints dry. Share the venue layout and we will advise on placement.',
++        q: 'Can event agencies discuss white-label services and guest data requirements?',
++        a: 'Yes. Share the approved agency brief, client-facing branding rules, consent and file-delivery requirements. White-label arrangements and the relevant workflow are subject to the agreed scope and availability.',
+       },
+       {
+-        q: 'What if my Bengaluru launch relies on live sharing?',
+-        a: 'Check venue connectivity in advance, since sharing and any cloud processing depend on it. We can discuss offline capture and later sharing where the format supports it.',
++        q: 'Can I buy a photo booth in Bengaluru for my business?',
++        a: 'Yes, separate purchase enquiries are welcome. Share your intended use, transport, portrait or printing workflow and required support for a configuration-specific quotation.',
+       },
+     ],
+     nearby: ['hyderabad', 'pune'],

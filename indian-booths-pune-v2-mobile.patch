@@ -1,0 +1,254 @@
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index e80b7a3..12be1d2 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -7,6 +7,7 @@ import { faridabadPage } from '@/data/faridabad-page'
+ import { jaipurPage } from '@/data/jaipur-page'
+ import { udaipurPage } from '@/data/udaipur-page'
+ import { mumbaiPage } from '@/data/mumbai-page'
++import { punePage } from '@/data/pune-page'
+ import type { CityExperienceContent } from '@/types/city-experience'
+ import type { City, CitySectionId, CitySlug } from '@/types/city'
+ 
+@@ -46,4 +47,5 @@ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+   jaipur: { experience: jaipurPage },
+   udaipur: { experience: udaipurPage },
+   mumbai: { experience: mumbaiPage },
++  pune: { experience: punePage },
+ }
+diff --git a/data/cities.ts b/data/cities.ts
+index 45467a3..28b1f25 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -1303,87 +1303,105 @@ export const cities: City[] = [
+     name: 'Pune',
+     state: 'Maharashtra',
+     seo: {
+-      title: 'Photo Booth Services in Pune: Rent or Buy',
+-      description: 'Rent or buy a photo booth in Pune for corporate events, college festivals, weddings and celebrations. Compare formats and read local planning notes.',
++      title: 'Photo Booth Rental in Pune',
++      description: 'Hire premium photo booths in Pune for corporate events, IT park celebrations, brand activations and luxury weddings. Explore formats and get a WhatsApp quote.',
++      image: images.galleryCorporate,
+     },
+-    tagline: 'Photo booths for Pune’s campuses, IT parks and family celebrations.',
+-    blurb: 'Campus festivals, IT parks and pleasant-weather weddings',
++    tagline: 'Premium photo experiences for Pune’s corporate celebrations, interactive brand campaigns and luxury weddings.',
++    blurb: 'Corporate events, technology showcases and resort weddings',
+     intro: [
+-      'Pune combines a large student population with major IT and manufacturing employers, and a strong tradition of festival celebration. Colleges, offices and families all host events through the year, helped by a relatively pleasant climate.',
+-      'Indian Booths offers rental and purchase enquiries in Pune across nine formats, from compact keepsake booths to larger experiential ones.',
++      'Plan a photo booth rental for a company event in Hinjewadi, a business gathering in Baner, a campaign in Viman Nagar or a reception in Koregaon Park. Share your exact venue, including any resort outside the city, so availability, travel and installation requirements can be confirmed.',
++      'Explore photo experiences for corporate programmes, custom activations and wedding keepsakes. Indian Booths offers event rental enquiries and a separate equipment purchase option for event professionals.',
+     ],
+     weddings: {
+       heading: 'Weddings and celebrations in Pune',
+-      text: 'Pune’s weddings and family celebrations benefit from a pleasant climate and a mix of garden and banquet venues. Vintage and mirror booths suit garden receptions under cover, magazine booths carry names through a celebration, and strip or instant booths work for family gatherings.',
++      text: 'For hotel receptions, garden weddings and resort celebrations, consider a mirror portrait, editorial magazine cover or printed keepsake. Share the planned function spaces and confirm shelter, safe access and guest circulation before choosing a larger setup.',
+     },
+     corporate: {
+       heading: 'Corporate and campus events in Pune',
+-      text: 'Pune’s IT parks, manufacturers and colleges host launches, annual days and fests. AI and 360 booths suit technology audiences, DSLR booths suit awards and portrait campaigns, and strip, instant or magnet booths suit campus fests and exhibitions.',
++      text: 'For annual days, company conferences, dealer meets and campus sponsorship events, discuss the desired guest output and programme timings. DSLR portraits, magazine covers, interactive AI concepts and portable print keepsakes can serve different objectives.',
+     },
+     localContext: [
+       {
+-        title: 'Campus fests and student events',
+-        text: 'Colleges run festivals, farewells and cultural weeks with large footfall. Quick, easy-to-use formats that produce a take-home keepsake tend to suit them.',
++        title: 'IT parks and workplace celebrations',
++        text: 'Plan a photo experience around group sizes and employee activity windows. Confirm vendor entry, workplace photography permissions and equipment access with the organiser.',
+       },
+       {
+-        title: 'IT parks and corporate events',
+-        text: 'Employers in the city’s business parks host team celebrations and client events. Branded templates and shareable output matter here.',
++        title: 'Business exhibitions and sponsored events',
++        text: 'Discuss campaign approvals, stand dimensions and participant throughput for trade shows, product showcases and campus sponsorships.',
+       },
+       {
+-        title: 'Festivals and family celebrations',
+-        text: 'The city’s festival season, notably Ganeshotsav, and a steady wedding calendar mean venues and vendors are busy at predictable times.',
++        title: 'Resort and garden celebrations',
++        text: 'Share the full property address, function timetable and any access or weather limitations when planning a garden ceremony, reception or corporate offsite.',
+       },
+     ],
+-    eventSlugs: ['private-celebrations', 'corporate-events', 'weddings', 'brand-activations'],
++    eventSlugs: ['corporate-events', 'brand-activations', 'weddings', 'private-celebrations'],
+     venueSetup: [
+-      'Festival and peak-wedding dates fill up; enquire as early as you can.',
+-      'For campus events, check permissions and setup timings with the institution.',
+-      'Pune and Mumbai are close, so events across both can be planned together.',
++      'For IT parks, campuses and industrial venues, confirm organiser permissions, vendor entry, authorised photography areas and any applicable site safety rules.',
++      'Share the exact room or stand dimensions, safe guest circulation, power supply and usable venue connectivity if the chosen format requires it.',
++      'For a resort or venue outside Pune, confirm the access road, unloading point, equipment route, level sheltered space and rain contingency.',
++      'Discuss the operating timetable, setup and breakdown windows, any planned relocation and print or digital deliverables before confirming the booking.',
+     ],
+-    bookingNote: 'Festival dates and peak wedding periods fill quickly; share yours early.',
++    bookingNote: 'Share the precise venue location, event date and programme, including any campus access instructions or resort logistics, with your Pune rental enquiry.',
+     productNotes: [
+-      { slug: '360-photo-booth', note: 'Adds energy to launch parties and wedding sangeet nights.' },
++      { slug: '360-photo-booth', note: 'Movement-led video for launch parties, employee celebrations or sangeet when level flooring and safe equipment clearances can be provided.' },
+       {
+         slug: 'magazine-photo-booth',
+-        note: 'A custom cover carries names or brand lines at weddings and company celebrations.',
++        note: 'An editorial portrait with personalised company milestone, sponsor or wedding cover artwork; confirm the approved installation space.',
+       },
+-      { slug: 'mirror-photo-booth', note: 'An elegant interactive piece for formal receptions and brand evenings.' },
++      { slug: 'mirror-photo-booth', note: 'A polished full-length portrait option for formal receptions, hospitality functions and company dinners.' },
+       {
+         slug: 'vintage-photo-booth',
+-        note: 'A period cabin suits garden weddings and cultural events, preferably in a covered spot.',
++        note: 'A characterful cabin for garden-inspired receptions or styled events, subject to protected placement and suitable loading access.',
+       },
+       {
+         slug: 'ai-photo-booth',
+-        note: 'A talking point for campus fests and IT-park events in a city of students and technologists.',
++        note: 'Interactive portrait concepts for technology showcases and sponsored campaigns; discuss approved creative, processing and guest permissions.',
+       },
+-      { slug: 'dslr-photo-booth', note: 'Quality portraits for corporate and award events.' },
+-      { slug: 'instant-photo-booth', note: 'Printed keepsakes suit family celebrations and company get-togethers.' },
+-      { slug: 'strip-photo-booth', note: 'Familiar and quick, a good fit for college fests and farewells.' },
++      { slug: 'dslr-photo-booth', note: 'Studio-style portraits for recognition ceremonies, dealer gatherings, corporate conferences and premium celebrations.' },
++      { slug: 'instant-photo-booth', note: 'Portable printed keepsakes for team celebrations, welcome dinners and smaller wedding functions.' },
++      { slug: 'strip-photo-booth', note: 'A classic strip-print format for social gatherings or campus events; plan capacity around peak participation windows.' },
+       {
+         slug: 'magnet-photo-booth',
+-        note: 'A takeaway souvenir for fests, exhibitions and festival events across the city.',
++        note: 'A campaign or sponsor-branded take-home magnet for exhibitions and visitor experiences; discuss agreed artwork and print volumes.',
+       },
+     ],
+     faqs: [
+       {
+-        q: 'Can I hire a photo booth for a college festival in Pune?',
+-        a: 'Yes. Share your venue, date and expected footfall and we will suggest formats that handle high volumes.',
++        q: 'How much does a photo booth rental cost in Pune?',
++        a: 'The quote depends on booth selection, event duration, guest volume, requested creative, deliverables and the exact venue. Select Pune and your preferred booth on the pricing page, then request a personalised quotation.',
++      },
++      {
++        q: 'Can I hire a photo booth for an IT company annual day in Pune?',
++        a: 'Yes, enquiries are welcome for recognition events, team celebrations, conferences and offsites. Share your company event schedule, guest numbers, venue instructions and desired output so we can discuss the right configuration.',
++      },
++      {
++        q: 'Do you cover corporate events in Hinjewadi and Baner?',
++        a: 'Yes, you can enquire for events in both areas. Share the exact campus, office or event property and confirm vendor entry, loading access and photography permissions with the organiser.',
++      },
++      {
++        q: 'Can a photo booth be branded for a technology launch or sponsored campus festival?',
++        a: 'Yes. Share the approved sponsor or company artwork, audience and participation objectives. An editorial cover, portrait template, AI concept or branded keepsake can be discussed according to the configuration and venue rules.',
++      },
++      {
++        q: 'Which photo booths suit luxury weddings and resort receptions near Pune?',
++        a: 'Mirror and personalised magazine portraits can complement formal receptions. Vintage or instant-print experiences can be considered for other functions, depending on the available space, access, weather protection and required output.',
+       },
+       {
+-        q: 'Do you cover IT park and corporate events?',
+-        a: 'Yes. Corporate events are included in rental enquiries. Send your branding files and event details to start.',
++        q: 'How do I plan a photo booth for a resort or offsite outside Pune?',
++        a: 'Provide the property address, travel and setup arrangements, programme, equipment access, reliable power and a protected installation position. Availability and transport requirements depend on the exact venue.',
+       },
+       {
+-        q: 'Can I buy a booth if I am based in Pune?',
+-        a: 'Yes. Purchase enquiries are open for all formats. Tell us about your target events and we will outline suitable configurations.',
++        q: 'How much print capacity should I plan for a Pune campus or corporate event?',
++        a: 'Share expected participation, operating hours and when the busiest sessions will occur. Capacity depends on the chosen print format and workflow, so discuss the required output and configuration before the event.',
+       },
+       {
+-        q: 'How much print capacity should I plan for a Pune campus fest?',
+-        a: 'Printing is usually the slowest step, so base capacity on expected footfall and session length. We can suggest a second printer or station for peak hours. Share your numbers when you enquire.',
++        q: 'Can event agencies discuss white-label photo booth arrangements in Pune?',
++        a: 'Yes. Share your client-facing branding requirements, approved artwork, media or sharing restrictions and requested deliverables. The arrangement is subject to the agreed scope and availability.',
+       },
+       {
+-        q: 'How do I plan a booth during the festival season in Pune?',
+-        a: 'Enquire early, since venues and vendors are busy. Share your dates and venue, and confirm access and timing for setup, especially around festival crowds.',
++        q: 'Can I purchase a photo booth in Pune instead of renting one?',
++        a: 'Yes. Equipment purchase enquiries are handled separately. Share your intended commercial use, preferred workflow, transport or storage needs and support requirements for a configuration-specific quote.',
+       },
+     ],
+     nearby: ['mumbai', 'bengaluru'],
+diff --git a/data/pune-page.ts b/data/pune-page.ts
+new file mode 100644
+index 0000000..53e73d5
+--- /dev/null
++++ b/data/pune-page.ts
+@@ -0,0 +1,82 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Pune-specific rental editorial. Existing concept imagery is disclosed.
++ * Add approved, genuine event photographs to the gallery when available. */
++export const punePage = {
++  heroHeading: 'Premium Photo Booth Rentals in Pune',
++  heroImage: images.galleryCorporate,
++  featured: [
++    { slug: 'magazine-photo-booth', fit: 'Company celebrations · Editorial wedding portraits' },
++    { slug: 'ai-photo-booth', fit: 'Technology showcases · Interactive brand campaigns' },
++    { slug: 'dslr-photo-booth', fit: 'Recognition events · Dealer meets · Delegate portraits' },
++    { slug: 'mirror-photo-booth', fit: 'Formal receptions · Resort celebrations' },
++  ],
++  events: [
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'IT park celebrations, manufacturing conferences, leadership offsites and awards.',
++      heading: 'Corporate photo booth rentals for Pune companies and offsites',
++      description: 'A technology team’s annual day in Hinjewadi, a manufacturer’s dealer meet and a leadership gathering at a resort each call for a different guest experience. A studio-style DSLR portrait station can suit awards or introductions, while a personalised magazine cover can reflect a company milestone or team theme. For an employee celebration with short activity windows between sessions, discuss an instant-print or strip experience and capacity suited to the programme.',
++      eventType: 'Corporate event, annual day or team offsite',
++      recommendations: ['magazine-photo-booth', 'dslr-photo-booth', 'instant-photo-booth', 'strip-photo-booth'],
++      planning: [
++        { title: 'Match the workplace programme', text: 'Share the event schedule, expected participants and the time available between sessions or during the celebration. Plan the booth around the group size and desired output.' },
++        { title: 'Confirm office and industrial-site rules', text: 'Coordinate guest and equipment entry with the organiser. Ask about vendor registration, authorised photography areas, safety requirements, permitted equipment and any restrictions on capturing or sharing images.' },
++        { title: 'Define offsite logistics', text: 'For a resort or a venue outside central Pune, supply the exact property, travel and loading arrangements, power availability, setup window and the programme for the day.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'Technology launches, dealer exhibitions, campus sponsorships and retail experiences.',
++      heading: 'Interactive photo booth experiences for Pune brand activations',
++      description: 'For a technology demonstration, an automotive or manufacturing showcase, a retail activation or a sponsored campus festival, choose a photographic experience that supports the campaign. An AI portrait concept can be discussed for an interactive theme, a magazine cover can carry approved product or sponsor artwork, and a printed photograph or magnet can offer a takeaway. When multiple sessions or groups share an exhibition space, keep participation and the surrounding demonstration area separate.',
++      eventType: 'Brand activation, product showcase or sponsored event',
++      recommendations: ['ai-photo-booth', 'magazine-photo-booth', 'magnet-photo-booth', 'dslr-photo-booth'],
++      planning: [
++        { title: 'Build around the campaign', text: 'Share the target audience, approved asset pack, product messaging and creative references. Agree whether the desired output is a portrait, personalised illustration or branded keepsake.' },
++        { title: 'Plan for participation peaks', text: 'For exhibition breaks, retail promotions or campus sessions, share expected footfall by time window. Consider the footprint, session duration and required print capacity with the organiser.' },
++        { title: 'Agree technical and agency requirements', text: 'Confirm usable network access where processing or sharing depends on it, permitted data handling and output approvals. Discuss agency-led or white-label presentation separately before booking.' },
++      ],
++    },
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Garden receptions, hotel celebrations, resort weddings and intimate functions.',
++      heading: 'Luxury wedding photo booth rentals in Pune',
++      description: 'A garden wedding, an evening hotel reception and a resort celebration near Pune need different approaches to lighting, guest movement and equipment placement. A mirror booth can complement a formal reception, a magazine cover can carry the couple’s names and wedding aesthetic, and a vintage cabin can suit a garden-inspired setting with a protected position and adequate access. For a smaller mehendi or family gathering, consider a portable printed keepsake instead of a larger installation.',
++      eventType: 'Luxury wedding, resort reception or private celebration',
++      recommendations: ['mirror-photo-booth', 'magazine-photo-booth', 'vintage-photo-booth', 'instant-photo-booth'],
++      planning: [
++        { title: 'Plan for different function spaces', text: 'Share the mehendi, sangeet and reception timings, including any separate lawns, banquet rooms or properties. Decide which functions require the booth and whether relocation is practical.' },
++        { title: 'Prepare the garden or resort location', text: 'Confirm safe vehicle access, a dry level installation area, suitable power, shelter and a rain contingency. For remote or hillside properties, discuss unloading and equipment movement in advance.' },
++        { title: 'Coordinate the wedding artwork', text: 'Share approved stationery, names, dates and décor references. Discuss personalised covers or print designs and the guest output you want for each booked function.' },
++      ],
++      image: images.galleryGarden,
++    },
++  ],
++  pricingIntro: 'The cost of a photo booth rental in Pune depends on the chosen experience and how it fits your event. A company annual day across employee activity windows, a sponsored exhibition and a resort wedding with several functions have different timing, output and logistics requirements. Share the exact venue, dates, expected participation and preferred booth to discuss a tailored event price.',
++  pricingFactors: [
++    { title: 'Programme length and session demand', text: 'The selected format, agreed operating window, group size, activity breaks and any separate event sessions or functions.' },
++    { title: 'Custom production and creative', text: 'Approved team or campaign artwork, wedding covers, templates, configuration and requested brand treatment.' },
++    { title: 'Print and digital deliverables', text: 'Expected print volumes, digital or video output, sharing requirements and the staffing arrangements agreed for the event.' },
++    { title: 'Campus, office or resort access', text: 'Travel, vendor permissions, loading routes, separate venues, installation constraints and the exact event location.' },
++  ],
++  principles: [
++    { title: 'A format matched to the programme', text: 'Consider formal delegate portraits, team keepsakes or interactive campaigns according to the objective, not just the size of the occasion.' },
++    { title: 'Brand-aligned creative', text: 'Discuss company identity, campaign artwork or wedding design before finalising the experience and guest output.' },
++    { title: 'Venue-aware execution', text: 'Confirm equipment access, usable space and organiser requirements for a technology campus, industrial venue, hotel or resort.' },
++    { title: 'Clear logistics and deliverables', text: 'Agree event availability, operating schedule, expected output and any requested agency-facing presentation before confirming the quotation.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'Hinjewadi', context: 'IT park celebrations, team activities and company events; confirm vendor entry and workplace photography rules.' },
++    { name: 'Baner', context: 'Business gatherings, product showcases and private functions; discuss the host space and loading requirements.' },
++    { name: 'Viman Nagar', context: 'Hospitality events, branded campaigns and institutional functions; share venue guidelines and event timings.' },
++    { name: 'Koregaon Park', context: 'Wedding receptions, lifestyle events and private celebrations; confirm the approved indoor or garden placement.' },
++  ],
++  purchaseDescription: 'For Pune event producers, studio owners, photographers and entrepreneurs, compare photo booth equipment around the types of events you serve, transport and storage needs, printing or digital workflows and the support you require. Discuss an equipment purchase configuration separately from rental services.',
++  guideSlugs: ['how-to-choose-a-photo-booth-for-corporate-events', 'photo-booth-rental-cost-in-india', 'best-photo-booth-ideas-for-luxury-weddings'],
++} satisfies CityExperienceContent

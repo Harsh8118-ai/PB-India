@@ -1,0 +1,253 @@
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index e80b7a3..c78b957 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -7,2 +7,3 @@ import { faridabadPage } from '@/data/faridabad-page'
+ import { jaipurPage } from '@/data/jaipur-page'
++import { ahmedabadPage } from '@/data/ahmedabad-page'
+ import { udaipurPage } from '@/data/udaipur-page'
+@@ -46,2 +47,3 @@ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+   jaipur: { experience: jaipurPage },
++  ahmedabad: { experience: ahmedabadPage },
+   udaipur: { experience: udaipurPage },
+diff --git a/data/ahmedabad-page.ts b/data/ahmedabad-page.ts
+new file mode 100644
+index 0000000..928d566
+--- /dev/null
++++ b/data/ahmedabad-page.ts
+@@ -0,0 +1,82 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Ahmedabad-specific editorial for corporate, festival and wedding rentals.
++ * Illustrations are labelled; add only approved event photography to gallery. */
++export const ahmedabadPage = {
++  heroHeading: 'Premium Photo Booth Rentals in Ahmedabad',
++  heroImage: images.rental,
++  featured: [
++    { slug: 'magazine-photo-booth', fit: 'Dealer meets · Brand covers · Wedding portraits' },
++    { slug: 'dslr-photo-booth', fit: 'Company anniversaries · Business gatherings · Formal portraits' },
++    { slug: 'mirror-photo-booth', fit: 'Luxury receptions · Family celebrations' },
++    { slug: '360-photo-booth', fit: 'Sangeet · Garba evenings · Celebration campaigns' },
++  ],
++  events: [
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'Dealer meets, company anniversaries, business exhibitions and recognition events.',
++      heading: 'Corporate photo booth rentals for Ahmedabad businesses and dealer meets',
++      description: 'A distributor gathering along SG Highway, a family-business anniversary and a customer-facing exhibition each need a different portrait experience. A DSLR booth can support formal delegate or award portraits, while an editorial magazine cover can feature an approved company milestone or dealer-meet identity. A printed strip or instant portrait can offer guests a keepsake during networking breaks. Identify which part of the programme should include the booth, especially when guests arrive in groups or move between sessions.',
++      eventType: 'Corporate event, dealer meet or company anniversary',
++      recommendations: ['dslr-photo-booth', 'magazine-photo-booth', 'instant-photo-booth', 'mirror-photo-booth'],
++      planning: [
++        { title: 'Match the dealer-meet programme', text: 'Share the agenda, guest profile, arrival windows, recognition sessions and dinner timings. Agree the operating periods and estimated participation rather than assuming the booth needs to run throughout the conference.' },
++        { title: 'Coordinate with the business or venue team', text: 'Confirm the approved event space, vendor access, setup timings and any restrictions on corporate photography. Share the intended guest movement and available loading route.' },
++        { title: 'Approve milestone artwork', text: 'Provide company logos, anniversary messaging, sponsor identity and approved language for the output. Agree the intended portrait or printed takeaway and the requested handover.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'Retail campaigns, trade exhibitions, launches and sponsored festival experiences.',
++      heading: 'Branded photo booth experiences for Ahmedabad exhibitions and festival campaigns',
++      description: 'For a retail showcase, business exhibition, product launch or sponsored Navratri event, use a photographic interaction that supports the campaign message. An editorial magazine cover can carry a product or sponsor identity; AI portraits can be considered for an interactive concept; and branded magnets or instant prints can offer guests a tangible souvenir. During garba or other music-led events, plan the booth away from the dance floor and agree participation windows around the event programme.',
++      eventType: 'Brand activation, exhibition or sponsored festival event',
++      recommendations: ['magazine-photo-booth', 'ai-photo-booth', 'magnet-photo-booth', '360-photo-booth'],
++      planning: [
++        { title: 'Agree the campaign creative', text: 'Share the product brief, approved artwork, sponsor hierarchy and any Gujarati or English copy required on the output. Confirm the responsible creative approver before production.' },
++        { title: 'Plan for festival participation peaks', text: 'Provide expected attendance and the planned intervals during which guests can use the booth. Keep queues and participation space away from performance areas, aisles and other exhibitors.' },
++        { title: 'Confirm the media and agency brief', text: 'Discuss print quantities, digital delivery, guest permissions and any cloud processing or sharing needs. Agencies can specify white-label presentation and client-facing branding before booking.' },
++      ],
++    },
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Grand Gujarati weddings, multi-function celebrations, sangeet and family receptions.',
++      heading: 'Luxury photo booth rentals for Ahmedabad weddings and family celebrations',
++      description: 'For a Gujarati wedding with a mehendi, garba or sangeet evening and a formal reception, choose the format around each function rather than forcing one experience to fit the entire schedule. A mirror booth can complement a formal reception, a personalised magazine portrait can echo the couple’s stationery, and a vintage cabin can suit a styled banquet or farmhouse where access allows. For movement-led evenings, consider a 360 booth in an approved space, or choose instant prints for a more intimate family gathering.',
++      eventType: 'Luxury wedding, sangeet or private family celebration',
++      recommendations: ['mirror-photo-booth', 'magazine-photo-booth', '360-photo-booth', 'instant-photo-booth', 'vintage-photo-booth'],
++      planning: [
++        { title: 'Design around the function calendar', text: 'List each function, its venue, guest numbers, preferred operating time and desired keepsake. Discuss whether equipment needs to move between properties or whether different formats are appropriate.' },
++        { title: 'Adapt to the reception or farmhouse', text: 'Share the approved layout, service route and safe equipment footprint. For exposed lawns or terraces, confirm a sheltered position, stable flooring, power and weather contingency with the venue.' },
++        { title: 'Personalise the guest output', text: 'Provide the couple’s names, invitation artwork and preferred print or digital treatment. Agree a layout for each booked function and any family portrait or sharing preferences.' },
++      ],
++      image: images.galleryWedding,
++    },
++  ],
++  pricingIntro: 'The cost of renting a photo booth in Ahmedabad depends on the selected format, event schedule, guest participation and venue arrangements. A dealer-meet dinner, a multi-evening festival activation and a wedding with several functions have different operating periods, artwork and output requirements. Share venue addresses, dates, programme and the preferred booth for a tailored rental quotation.',
++  pricingFactors: [
++    { title: 'Function and campaign duration', text: 'The experience, booked dates, operating hours, separate festival or wedding sessions and any agreed equipment changes.' },
++    { title: 'Artwork and personalisation', text: 'Company identities, sponsor layouts, approved language, wedding names, covers and requested print or digital templates.' },
++    { title: 'Guest output and participation', text: 'Expected guest flow, peak intervals, print quantity, digital delivery preferences and the staffing scope agreed for the event.' },
++    { title: 'Venue access and logistics', text: 'Loading routes, hall or farmhouse requirements, transport, any planned venue changes and protected installation space.' },
++  ],
++  principles: [
++    { title: 'Experience matched to the occasion', text: 'Choose a portrait, print or interactive format for the dealer-meet programme, campaign objectives or individual wedding function.' },
++    { title: 'Consistent creative across sessions', text: 'Plan approved sponsor, company or wedding artwork and output around the event’s style and the guest experience.' },
++    { title: 'Thoughtful crowd planning', text: 'Discuss participation peaks, print workflow and placement in relation to performance spaces, exhibitors and family activities.' },
++    { title: 'Clear booking and production scope', text: 'Confirm the precise property, date, schedule, access, agreed deliverables and availability before finalising the rental.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'SG Highway', context: 'Business gatherings, dealer meets, corporate hospitality and large celebrations; confirm the property and supplier access arrangements.' },
++    { name: 'Prahlad Nagar', context: 'Corporate events, client gatherings, product showcases and company milestones; share the host venue and permitted installation footprint.' },
++    { name: 'Bopal', context: 'Wedding venues, family functions and farmhouse celebrations; discuss travel, shelter and loading details for the precise property.' },
++    { name: 'Satellite', context: 'Private receptions, retail or lifestyle campaigns and hospitality events; confirm placement and equipment entry with the organiser.' },
++  ],
++  purchaseDescription: 'For Ahmedabad event producers, photography studios, festival organisers and booth operators, compare equipment around your planned event mix, transport and storage, guest output workflow and support needs. Discuss equipment purchase separately from event rental pricing.',
++  guideSlugs: ['how-to-choose-a-photo-booth-for-corporate-events', 'photo-booth-rental-cost-in-india', 'best-photo-booth-ideas-for-luxury-weddings'],
++} satisfies CityExperienceContent
+diff --git a/data/cities.ts b/data/cities.ts
+index 45467a3..6b9b0cc 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -1104,96 +1104,105 @@ export const cities: City[] = [
+     name: 'Ahmedabad',
+     state: 'Gujarat',
+     seo: {
+-      title: 'Photo Booth Services in Ahmedabad: Rent or Buy',
+-      description: 'Rent or buy a photo booth in Ahmedabad for weddings, Navratri events, festivals and corporate occasions. Compare formats and local planning notes.',
++      title: 'Photo Booth Rental in Ahmedabad',
++      description: 'Hire premium photo booths in Ahmedabad for dealer meets, corporate events, brand activations and luxury weddings. Explore pricing and get a WhatsApp quote.',
++      image: images.rental,
+     },
+-    tagline: 'Photo booths for Ahmedabad’s weddings, festivals and business events.',
+-    blurb: 'Grand weddings, festival seasons and family-business events',
++    tagline: 'Premium photo experiences for Ahmedabad’s business gatherings, festival campaigns and luxury wedding celebrations.',
++    blurb: 'Dealer meets, festival campaigns and multi-function weddings',
+     intro: [
+-      'Ahmedabad is Gujarat’s commercial centre, with a long tradition of large, elaborate family celebrations. Weddings are multi-function events, and the city’s festival calendar, from Navratri to the January kite festival, fills the year with gatherings.',
+-      'Indian Booths offers rental and purchase enquiries in Ahmedabad across nine photo booth formats, for hosts, planners and entrepreneurs.',
++      'Plan a photo booth rental for a business event along SG Highway, a client gathering in Prahlad Nagar, a wedding celebration in Bopal or a brand or private event in Satellite. Share the exact property, dates and event programme so that installation requirements and availability can be confirmed.',
++      'Indian Booths offers editorial portraits, interactive photo experiences and personalised keepsakes for event rentals, with separate equipment purchase enquiries for event and photography businesses.',
+     ],
+     weddings: {
+       heading: 'Weddings and celebrations in Ahmedabad',
+-      text: 'Weddings in Ahmedabad are often large, multi-function affairs with long guest lists. A 360 booth suits music-led evenings, a magazine booth carries family names through a long schedule, and strip or instant booths work well for gatherings across several generations.',
++      text: 'For multi-function Gujarati weddings, discuss the appropriate format for the mehendi, garba or sangeet and reception. A magazine cover or mirror portrait can complement formal celebrations, while print experiences can suit smaller family functions. Confirm the venue layout, timing and guest preferences for each booked function.',
+     },
+     corporate: {
+       heading: 'Corporate events in Ahmedabad',
+-      text: 'Ahmedabad’s business community hosts anniversaries, dealer meets and product launches. DSLR and magazine booths give polished, brandable portraits, AI booths suit launches with younger audiences, and instant booths give attendees a keepsake.',
++      text: 'For dealer meets, company anniversaries, awards and client events, match the portrait or printed takeaway to the programme and corporate identity. Confirm branding approval, visitor participation peaks and the organiser’s setup requirements.',
+     },
+     localContext: [
+       {
+-        title: 'Large, multi-function weddings',
+-        text: 'Weddings often run across several functions with big guest lists. Different booths suit different functions, from music-led evenings to quieter family ceremonies.',
++        title: 'Dealer meets and company celebrations',
++        text: 'Agree the corporate artwork, portrait or take-home output and operating periods around the actual business event schedule.',
+       },
+       {
+-        title: 'Festival seasons',
+-        text: 'Navratri brings nights of garba across the city and Uttarayan in January fills rooftops and terraces. Both create demand for photo-led activations and community events.',
++        title: 'Navratri and sponsored festival campaigns',
++        text: 'Plan guest participation around the performance schedule, with approved branding, suitable placement away from dance areas and a defined print or digital workflow.',
+       },
+       {
+-        title: 'Business and family-firm events',
+-        text: 'Family businesses and commercial firms host anniversaries, dealer meets and celebrations, where branded outputs are valued.',
++        title: 'Multi-function weddings and private events',
++        text: 'Share the individual function timetable, venue addresses, guest numbers and artwork requirements. Confirm any transport, relocation and weather-protection needs.',
+       },
+     ],
+-    eventSlugs: ['weddings', 'private-celebrations', 'corporate-events', 'brand-activations'],
++    eventSlugs: ['corporate-events', 'brand-activations', 'weddings', 'private-celebrations'],
+     venueSetup: [
+-      'Festival dates book early; confirm yours as soon as it is fixed.',
+-      'Rooftop or terrace events need checks on access, flooring and wind.',
+-      'Large guest lists need printing capacity planned in advance for print-based formats.',
++      'For business hotels, exhibition spaces and festival events, confirm supplier access, loading times, permitted power and footprint, queue layout and organiser branding guidelines.',
++      'For garba or other music-led programmes, keep the installation and guest queue separate from performance spaces, circulation routes and venue exits.',
++      'For lawns, farmhouses or terraces, confirm safe, level flooring, access clearance, shelter, power and a weather contingency with the venue.',
++      'For multi-function bookings, share the individual dates, locations and operating schedule, and agree any requested changes in format, artwork or equipment relocation.',
+     ],
+-    bookingNote: 'Festival and peak-wedding dates fill early; share yours as soon as it is fixed.',
++    bookingNote: 'Share the exact event property, date or festival schedule, attendance, preferred booth and approved artwork. Confirm requirements separately for any wedding functions at different venues.',
+     productNotes: [
+       {
+         slug: '360-photo-booth',
+-        note: 'Fits music-led sangeet and garba evenings where guests enjoy performing for the camera.',
++        note: 'Movement-led video for garba, sangeet and celebration campaigns where a dedicated level space with safe operating clearances is available.',
+       },
+       {
+         slug: 'magazine-photo-booth',
+-        note: 'A custom cover carries family names and event themes through long wedding schedules.',
++        note: 'Editorial portraits with approved dealer-meet, milestone, sponsor or wedding cover artwork; discuss the installation footprint.',
+       },
+-      { slug: 'mirror-photo-booth', note: 'An elegant, full-length format for reception evenings.' },
++      { slug: 'mirror-photo-booth', note: 'Polished full-length portraits for formal receptions, company galas and premium family occasions.' },
+       {
+         slug: 'vintage-photo-booth',
+-        note: 'A classic cabin suits large wedding venues and farmhouses with room for it.',
++        note: 'A distinctive cabin for a styled wedding venue or farmhouse, subject to transport access, suitable floor space and protected placement.',
+       },
+       {
+         slug: 'ai-photo-booth',
+-        note: 'A talking point for business launches and youth-oriented events in the city.',
++        note: 'Interactive portrait concepts for launches and sponsored campaigns; confirm artwork, guest permissions and any processing or sharing requirements.',
+       },
++      { slug: 'dslr-photo-booth', note: 'Studio-style portraits for dealer gatherings, recognition events, anniversary dinners and wedding celebrations.' },
++      { slug: 'instant-photo-booth', note: 'Personalised printed keepsakes for networking, wedding functions or smaller family gatherings.' },
++      { slug: 'strip-photo-booth', note: 'A classic print format for social or festival events; agree print capacity for the planned participation peaks.' },
++      { slug: 'magnet-photo-booth', note: 'A portable branded souvenir for trade exhibitions, retail promotions and festival campaigns; discuss artwork and output quantities.' },
++    ],
++    faqs: [
+       {
+-        slug: 'dslr-photo-booth',
+-        note: 'Polished portraits for weddings, family-business anniversaries and dealer events.',
++        q: 'How much does a photo booth rental cost in Ahmedabad?',
++        a: 'Pricing depends on the selected booth, dates, operating schedule, guest participation, custom artwork, output and venue logistics. Select Ahmedabad and a booth on the pricing page, then share your event requirements for a tailored quote.',
+       },
+       {
+-        slug: 'instant-photo-booth',
+-        note: 'Prints are a natural keepsake for multi-function weddings and festival gatherings.',
++        q: 'Can I hire a photo booth for a dealer meet or annual company event in Ahmedabad?',
++        a: 'Yes. Rental enquiries are welcome for dealer meetings, conferences, company milestones and recognition events. Share the programme, guest count, event property and approved corporate artwork.',
+       },
+       {
+-        slug: 'strip-photo-booth',
+-        note: 'A friendly, quick format that all generations can use at family functions.',
++        q: 'Do you offer photo booth rentals around SG Highway, Prahlad Nagar, Bopal and Satellite?',
++        a: 'Yes, you can enquire for events in these areas. Provide the exact venue, date, access instructions and preferred experience so availability and transport can be confirmed.',
++      },
++      {
++        q: 'Can I customise a photo booth for a Navratri or sponsored garba event?',
++        a: 'Yes, discuss the sponsor creative, intended guest experience, operating periods and output requirements. Confirm a dedicated placement and queue area away from the dance floor and circulation routes.',
+       },
+-      { slug: 'magnet-photo-booth', note: 'A small souvenir for guests at big family occasions and fairs.' },
+-    ],
+-    faqs: [
+       {
+-        q: 'Can I hire a photo booth for a Navratri or garba event?',
+-        a: 'Yes, festival and community events are included in rental enquiries. Share your venue, date and expected attendance and we will suggest a format and a queue plan.',
++        q: 'Which photo booth is best for a multi-day Gujarati wedding in Ahmedabad?',
++        a: 'Consider a mirror or magazine portrait for the reception, 360 video for a suitable music-led function and instant prints for smaller gatherings. The choice depends on each function’s layout, schedule, access and preferred guest keepsake.',
+       },
+       {
+-        q: 'Do you serve Gandhinagar as well as Ahmedabad?',
+-        a: 'Gandhinagar has its own page, and the two cities are close, so events across both can be discussed together.',
++        q: 'Can a photo booth work on a rooftop, terrace or farmhouse?',
++        a: 'Suitability depends on the precise property, permitted equipment access, sheltered level placement, safe power, wind and weather conditions. Confirm an alternative covered setup if needed before booking.',
+       },
+       {
+-        q: 'Can I buy a booth to start a business in Ahmedabad?',
+-        a: 'Yes. Purchase enquiries are open for all formats. Describe your target events and we will outline suitable configurations.',
++        q: 'Can I book a photo booth for wedding functions across Ahmedabad and Gandhinagar?',
++        a: 'Yes, enquiries can include functions in both cities. Share each venue address, event date and operating schedule so transport and any equipment relocation can be discussed. For a Gandhinagar-only event, select Gandhinagar as your location.',
+       },
+       {
+-        q: 'How do I plan a booth for a multi-day Ahmedabad wedding?',
+-        a: 'List each function and its mood, then match formats: movement-led for music nights, polished for receptions, simple for family gatherings. Share your schedule and guest numbers and we can propose a plan.',
++        q: 'Can Ahmedabad event agencies discuss white-label photo booth services?',
++        a: 'Yes, share the client-facing branding, approved creative, any media or sharing restrictions and desired output. White-label arrangements are subject to the agreed scope and event availability.',
+       },
+       {
+-        q: 'Can a booth work on a rooftop or terrace in Ahmedabad?',
+-        a: 'It can, subject to access, flooring, wind and power. Share the venue details so we can confirm which formats are suitable and whether a covered position is needed.',
++        q: 'Can I buy a photo booth in Ahmedabad instead of renting?',
++        a: 'Yes. Equipment purchase enquiries are separate from event rental. Describe your intended commercial use, transport, print or digital needs and support requirements for a configuration-specific quote.',
+       },
+     ],
+     nearby: ['gandhinagar', 'udaipur', 'mumbai'],

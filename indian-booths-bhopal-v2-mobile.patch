@@ -1,0 +1,282 @@
+diff --git a/components/city-landing/city-extensions.ts b/components/city-landing/city-extensions.ts
+index e80b7a3..4cfad22 100644
+--- a/components/city-landing/city-extensions.ts
++++ b/components/city-landing/city-extensions.ts
+@@ -4,2 +4,3 @@ import { DelhiLanding } from './custom/delhi/delhi-landing'
+ import { noidaPage } from '@/data/noida-page'
++import { bhopalPage } from '@/data/bhopal-page'
+ import { gurugramPage } from '@/data/gurugram-page'
+@@ -43,2 +44,3 @@ export const cityExtensions: Partial<Record<CitySlug, CityExtension>> = {
+   noida: { experience: noidaPage },
++  bhopal: { experience: bhopalPage },
+   gurugram: { experience: gurugramPage },
+diff --git a/components/city-landing/city-landing.tsx b/components/city-landing/city-landing.tsx
+index ad71231..ffc94e5 100644
+--- a/components/city-landing/city-landing.tsx
++++ b/components/city-landing/city-landing.tsx
+@@ -18,7 +18,7 @@ import { ExperienceLanding } from './experience-landing'
+ 
+ const process = [
+   { title: 'Share your plan', text: 'Send your date, venue, event type and guest count, or tell us who you plan to serve if you are buying.' },
+-  { title: 'Choose a format', text: 'Pick from the nine booths above, or tell us your goal and we will suggest options.' },
++  { title: 'Choose a format', text: 'Choose from the booths above, or tell us your goal and we will suggest options.' },
+   { title: 'Receive a quote', text: 'A rental quote covers duration, customisation and logistics. A purchase quote covers the configuration and any upgrades.' },
+   { title: 'Confirm and prepare', text: 'You approve any custom design proofs, we confirm setup details with your venue and, for rentals, deliver and run the booth.' },
+ ]
+@@ -119,7 +119,7 @@ export function CityLanding({ city }: { city: City }) {
+             <div className="mb-16 flex flex-col gap-6">
+               <p className="eyebrow">Booths for {city.name}</p>
+               <h2 className="max-w-3xl font-serif text-5xl leading-[1.05] text-balance md:text-6xl">
+-                All nine booths, <em className="text-olive">for {city.name}</em>
++                Explore photo booths <em className="text-olive">in {city.name}</em>
+               </h2>
+               <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                 Every format is available for rental and purchase enquiries in {city.name}. The notes below say where each one tends to fit in the city.
+diff --git a/data/bhopal-page.ts b/data/bhopal-page.ts
+new file mode 100644
+index 0000000..1ffa5c2
+--- /dev/null
++++ b/data/bhopal-page.ts
+@@ -0,0 +1,82 @@
++import type { CityExperienceContent } from '@/types/city-experience'
++import { images } from './images'
++
++/** Bhopal-specific rental editorial. Concept imagery is disclosed by the
++ * shared layout; add only genuine, approved photographs to the gallery. */
++export const bhopalPage = {
++  heroHeading: 'Premium Photo Booth Rentals in Bhopal',
++  heroImage: images.galleryCorporate,
++  featured: [
++    { slug: 'dslr-photo-booth', fit: 'Institutional ceremonies · Conferences · Recognition portraits' },
++    { slug: 'magazine-photo-booth', fit: 'Business milestones · Campaign covers · Wedding portraits' },
++    { slug: 'mirror-photo-booth', fit: 'Formal hotel receptions · Elegant banquet celebrations' },
++    { slug: 'instant-photo-booth', fit: 'Delegate keepsakes · Family functions · Travelling guests' },
++  ],
++  events: [
++    {
++      id: 'corporate',
++      navLabel: 'Corporate events',
++      navDescription: 'Business conferences, public-sector or institutional ceremonies, awards and company celebrations.',
++      heading: 'Corporate and institutional photo booth rentals in Bhopal',
++      description: 'A corporate meeting in MP Nagar, an institutional recognition ceremony and a formal organisational gala each call for a different photographic experience. A studio-style DSLR booth can serve formal portraits, an editorial magazine cover can reflect an approved event theme or anniversary, and instant prints can give guests a tangible keepsake during a networking interval. For institutional programmes, confirm the approved audience, capture areas and operational requirements with the organiser before deciding on a configuration.',
++      eventType: 'Corporate conference, institutional ceremony or awards event',
++      recommendations: ['dslr-photo-booth', 'magazine-photo-booth', 'instant-photo-booth', 'mirror-photo-booth'],
++      planning: [
++        { title: 'Coordinate the official programme', text: 'Share the recognition or conference timetable, delegate arrival periods and permitted portrait sessions. Discuss where the booth can operate without disrupting proceedings or formal photography.' },
++        { title: 'Confirm institutional permissions', text: 'Ask the organiser about supplier registration, approved equipment access, photography and sharing permissions, power and the venue representative responsible for the setup.' },
++        { title: 'Approve formal portrait output', text: 'Provide the event identity, proposed template, expected audience and required print or digital deliverables. Agree the authorised artwork and media-handover contacts before the event.' },
++      ],
++    },
++    {
++      id: 'brand-activations',
++      navLabel: 'Brand activations',
++      navDescription: 'Retail campaigns, regional business exhibitions, hospitality showcases and sponsored campus events.',
++      heading: 'Branded photo booth experiences for Bhopal launches and exhibitions',
++      description: 'For a regional product showcase, retail campaign or hotel promotion, the guest photograph should support the campaign story. A magazine cover can carry approved product or sponsor artwork, a DSLR setup can establish a consistent portrait style, and branded magnets can create a portable campaign keepsake. An AI concept can be explored for an interactive exhibition if the technical and guest-sharing requirements are suitable. Choose the setup around the assigned event footprint, audience and desired takeaway.',
++      eventType: 'Brand activation, regional exhibition or hospitality campaign',
++      recommendations: ['magazine-photo-booth', 'dslr-photo-booth', 'magnet-photo-booth', 'ai-photo-booth'],
++      planning: [
++        { title: 'Align with the campaign audience', text: 'Supply the approved brand identity, language or artwork preferences, activation purpose and guest output. Confirm the creative approver and any sponsor hierarchy.' },
++        { title: 'Use the allocated exhibition space', text: 'Share the stand or retail floor plan, supplier entry instructions, allowed display areas, power and planned operating hours. Keep participation and queues clear of adjacent stalls and entrances.' },
++        { title: 'Confirm the visitor workflow', text: 'Agree print quantities, photo permissions, permitted delivery channels and any network-dependent requirements. Event agencies can discuss white-label presentation and client-facing artwork in advance.' },
++      ],
++    },
++    {
++      id: 'weddings',
++      navLabel: 'Luxury weddings',
++      navDescription: 'Lakeside celebrations, garden receptions, heritage-inspired weddings and elegant private functions.',
++      heading: 'Luxury wedding photo booth rentals in Bhopal',
++      description: 'A reception at a lakeside property, a formal banquet celebration and a family function in a garden each need thoughtful placement. A personalised magazine cover can complement the couple’s wedding stationery, a mirror booth can suit an elegant indoor reception, and a classic vintage cabin can work for a heritage-inspired setting where access and shelter allow. An instant-print or magnet experience may be suitable when visiting relatives want a small keepsake. For outdoor locations, confirm equipment protection and the venue’s safe installation space before choosing the format.',
++      eventType: 'Luxury wedding, lakeside reception or private celebration',
++      recommendations: ['magazine-photo-booth', 'mirror-photo-booth', 'vintage-photo-booth', 'instant-photo-booth', 'magnet-photo-booth'],
++      planning: [
++        { title: 'Plan around the reception layout', text: 'Share the planner’s venue plan, guest arrivals and movement between the stage, dining and portrait areas. Choose a position that accommodates the booth and guest participation.' },
++        { title: 'Prepare a protected lakeside position', text: 'For a garden or exposed waterfront setting, agree a dry, sheltered and level position, suitable power, approved wind or rain contingency and equipment access with the venue.' },
++        { title: 'Personalise keepsakes for visiting family', text: 'Provide the couple’s names, dates, approved print design and preferred guest output. Agree the function schedule, print volume and digital delivery requirements with the planner.' },
++      ],
++      image: images.galleryGarden,
++    },
++  ],
++  pricingIntro: 'The cost of a photo booth rental in Bhopal depends on the selected experience, guest programme, requested creative and venue requirements. An institutional portrait session, a sponsored exhibition and a lakeside wedding reception each have distinct operating windows, outputs and installation conditions. Share the exact property, dates, guest participation and preferred booth for a personalised rental quote.',
++  pricingFactors: [
++    { title: 'Programme and operating windows', text: 'The chosen format, scheduled event periods, guest participation and any separate functions or requested operating changes.' },
++    { title: 'Approved artwork and visual treatment', text: 'Company or institution identity, campaign templates, wedding personalisation, covers and portrait treatment.' },
++    { title: 'Keepsake and delivery requirements', text: 'Expected print or digital output, peak guest participation, agreed staffing scope and any requested media handover.' },
++    { title: 'Venue and transport arrangements', text: 'Approved supplier access, loading point, equipment footprint, protected placement, transport and any agreed relocation.' },
++  ],
++  principles: [
++    { title: 'Considered event presentation', text: 'Choose a photographic format suited to the ceremony, campaign or celebration rather than adding a generic rental installation.' },
++    { title: 'Organiser-approved execution', text: 'Agree the event identity, venue permissions, guest participation and applicable photography or sharing requirements.' },
++    { title: 'Keepsakes matched to the audience', text: 'Select an editorial portrait, print or interactive output around the actual event purpose and guest programme.' },
++    { title: 'Venue-aware planning', text: 'Confirm the precise location, operating dates, access, weather contingency and agreed deliverables before finalising the quotation.' },
++  ],
++  gallery: [],
++  areas: [
++    { name: 'MP Nagar', context: 'Business conferences, client gatherings, regional product showcases and corporate hospitality; confirm the organiser’s venue and supplier requirements.' },
++    { name: 'Arera Colony', context: 'Private functions, lifestyle campaigns and formal receptions; discuss the event property, approved installation area and guest circulation.' },
++    { name: 'Kolar Road', context: 'Banquet weddings, garden celebrations and family gatherings; share the exact property and loading arrangements.' },
++    { name: 'Shahpura', context: 'Hospitality events, private functions and lakeside or garden-inspired celebrations; confirm safe sheltered placement with the venue.' },
++  ],
++  purchaseDescription: 'For Bhopal event agencies, hospitality suppliers, photographers and booth operators, compare equipment based on intended event use, transport and storage, portrait or print workflow and support needs. Request a separate equipment purchase quotation rather than using event rental prices.',
++  guideSlugs: ['how-to-choose-a-photo-booth-for-corporate-events', 'photo-booth-rental-cost-in-india', 'best-photo-booth-ideas-for-luxury-weddings'],
++} satisfies CityExperienceContent
+diff --git a/data/cities.ts b/data/cities.ts
+index 45467a3..57fb4b6 100644
+--- a/data/cities.ts
++++ b/data/cities.ts
+@@ -28,7 +28,7 @@ export const cities: City[] = [
+     tagline: 'Premium photo-led experiences for weddings, corporate events and brand activations. Designed around your occasion, your audience and your identity.',
+     blurb: 'Premium photo-led experiences for weddings, brands and celebrations',
+     intro: [
+-      'Based in Delhi NCR, Indian Booths helps event planners, companies and wedding hosts choose experiences around the event rather than a piece of equipment. Explore nine formats, from editorial portraits and interactive installations to printed keepsakes.',
++      'Based in Delhi NCR, Indian Booths helps event planners, companies and wedding hosts choose experiences around the event rather than a piece of equipment. Explore editorial portraits, interactive installations and printed keepsakes.',
+       'Tell us your date, venue and creative brief. We will discuss suitable formats, branding, deliverables and logistics before confirming your quote and availability.',
+     ],
+     weddings: {
+@@ -1395,90 +1395,102 @@ export const cities: City[] = [
+     name: 'Bhopal',
+     state: 'Madhya Pradesh',
+     seo: {
+-      title: 'Photo Booth Services in Bhopal: Rent or Buy',
+-      description: 'Rent or buy a photo booth in Bhopal for weddings, lakeside events and institutional functions. Compare formats and read local planning notes.',
++      title: 'Photo Booth Rental in Bhopal',
++      description: 'Hire premium photo booths in Bhopal for corporate events, institutional ceremonies, brand activations and lakeside weddings. Request a WhatsApp quote.',
++      image: images.galleryCorporate,
+     },
+-    tagline: 'Photo booths for Bhopal’s lakeside weddings and institutional events.',
+-    blurb: 'Lakeside venues, weddings and institutional functions',
++    tagline: 'Premium photo booth experiences for Bhopal’s corporate gatherings, institutional events and luxury wedding celebrations.',
++    blurb: 'Institutional events, business exhibitions and lakeside receptions',
+     intro: [
+-      'Bhopal, the capital of Madhya Pradesh, is often called the City of Lakes. Its lakeside venues, banquet halls and gardens host weddings and celebrations, while government offices, public-sector organisations and universities add institutional events to the calendar.',
+-      'Indian Booths offers rental and purchase enquiries in Bhopal across nine photo booth formats, for hosts, planners and entrepreneurs.',
++      'Explore photo booth rentals for a business event in MP Nagar, a private reception in Arera Colony, a wedding celebration around Kolar Road or a hospitality event in Shahpura. Share the precise property, event date and venue instructions so availability and installation requirements can be confirmed.',
++      'Indian Booths offers event rental enquiries for formal portraits, branded experiences and personalised wedding keepsakes, with separate equipment purchase enquiries for event and photography businesses.',
+     ],
+     weddings: {
+       heading: 'Weddings and celebrations in Bhopal',
+-      text: 'Bhopal’s lakeside venues, banquet halls and gardens host weddings for families who often have guests travelling in from other cities. A printed keepsake from an instant or magnet booth suits visitors, a magazine booth personalises the reception, and a mirror booth suits banquet halls kept away from damp lakeside air.',
++      text: 'For a lake-view reception, banquet wedding or heritage-inspired family celebration, select a format around the venue design and guest experience. A magazine cover or mirror portrait can suit formal celebrations, while an instant-print keepsake may suit a smaller function. Confirm suitable sheltered placement for outdoor venues.',
+     },
+     corporate: {
+       heading: 'Institutional and corporate events in Bhopal',
+-      text: 'Government bodies, public-sector organisations and universities host ceremonies, conferences and cultural events in Bhopal. DSLR and instant booths suit these gatherings, and a branded template can carry an institution’s name.',
++      text: 'For conferences, organisational ceremonies, company milestones and awards, select the portrait or printed output around the programme and authorised event identity. Discuss venue permissions, photography restrictions, guest flow and the requested deliverables.',
+     },
+     localContext: [
+       {
+-        title: 'Lakeside and garden venues',
+-        text: 'Open-air and lakeside venues are popular for celebrations. Evening breezes and damp air are worth planning for when placing equipment.',
++        title: 'Institutional and organisational programmes',
++        text: 'Confirm organiser-approved photography areas, supplier access instructions, portrait or print output and operating intervals for formal ceremonies and conferences.',
+       },
+       {
+-        title: 'Institutional and organisational events',
+-        text: 'Government bodies, public-sector organisations and universities host ceremonies and conferences, where reliable, simple formats are valued.',
++        title: 'Regional exhibitions and hospitality campaigns',
++        text: 'Plan approved campaign artwork, the permitted booth footprint, visitor participation and any digital sharing or print delivery requirements.',
+       },
+       {
+-        title: 'A central location',
+-        text: 'Bhopal sits in the middle of the country, so hosts often have guests travelling in from several cities, which suits take-home keepsake formats.',
++        title: 'Lakeside and garden celebrations',
++        text: 'Confirm a sheltered, dry and level installation area, equipment access, safe power and an alternative covered position with the property team.',
+       },
+     ],
+-    eventSlugs: ['weddings', 'private-celebrations', 'corporate-events', 'hospitality-events'],
++    eventSlugs: ['corporate-events', 'brand-activations', 'weddings', 'private-celebrations', 'hospitality-events'],
+     venueSetup: [
+-      'For lakeside venues, ask about wind and moisture protection for equipment.',
+-      'Institutional events may have entry and security procedures; share details with us in advance.',
+-      'If guests are travelling in from other cities, a printed keepsake format is worth considering.',
++      'For institutional events and conferences, provide organiser-approved access requirements, permitted capture areas, operating periods and the exact event property.',
++      'For exhibitions or retail campaigns, share the allocated footprint, signage rules, loading windows, power and guest queue layout.',
++      'For garden, courtyard or lakeside venues, confirm dry sheltered placement, safe power, level flooring, equipment access and a wind or rain contingency.',
++      'Discuss expected guest participation, print or digital deliverables, network requirements if applicable, and approved sharing instructions before confirming the setup.',
+     ],
+-    bookingNote: 'For institutional venues, share entry procedures and contact details with your enquiry.',
++    bookingNote: 'Share the exact Bhopal venue, date, event programme, guest count and any organiser photography, access or weather-protection requirements with your rental enquiry.',
+     productNotes: [
+-      {
+-        slug: '360-photo-booth',
+-        note: 'Adds energy to wedding evenings and celebrations at larger banquet venues with floor space.',
+-      },
++      { slug: '360-photo-booth', note: 'Movement-led video for celebration evenings or brand experiences where the venue permits level flooring and safe operating clearances.' },
+       {
+         slug: 'magazine-photo-booth',
+-        note: 'A custom cover design gives weddings and anniversaries a personalised, display-worthy keepsake.',
++        note: 'Editorial cover portraits for approved institutional milestones, campaign artwork and personalised wedding reception designs.',
+       },
+       {
+         slug: 'mirror-photo-booth',
+-        note: 'An elegant piece for wedding receptions in banquet halls and lakeside venues, kept away from damp air.',
++        note: 'Formal full-length portraits for indoor banquet receptions, company dinners and hospitality events; confirm protected placement.',
+       },
+-      { slug: 'vintage-photo-booth', note: 'A classic cabin suits garden and courtyard venues.' },
+-      { slug: 'ai-photo-booth', note: 'A novelty for institutional fests and launches; confirm venue connectivity.' },
++      { slug: 'vintage-photo-booth', note: 'A characterful cabin for garden-inspired, heritage-style or styled reception venues with suitable access and shelter.' },
++      { slug: 'ai-photo-booth', note: 'Interactive portrait concepts for campaigns, exhibitions or institutional showcases; confirm approved creative, guest permissions and connectivity.' },
+       {
+         slug: 'dslr-photo-booth',
+-        note: 'Reliable portraits for institutional ceremonies, anniversaries and family occasions.',
++        note: 'Studio-style portraits for institutional ceremonies, business conferences, recognition events and formal family celebrations.',
+       },
+-      { slug: 'instant-photo-booth', note: 'Prints are a good souvenir for guests who have travelled in.' },
+-      {
+-        slug: 'strip-photo-booth',
+-        note: 'A friendly, quick format for family functions and institutional celebrations.',
+-      },
+-      { slug: 'magnet-photo-booth', note: 'A keepsake for guests who have travelled to Bhopal from other cities.' },
++      { slug: 'instant-photo-booth', note: 'Instant printed keepsakes for delegates, welcome events and visiting wedding guests; discuss the expected print workflow.' },
++      { slug: 'strip-photo-booth', note: 'A familiar strip-print experience for family or institutional celebrations; agree participation windows and print capacity.' },
++      { slug: 'magnet-photo-booth', note: 'A portable branded or personalised souvenir for regional exhibitions, hospitality campaigns and travelling wedding guests.' },
+     ],
+     faqs: [
+       {
+-        q: 'Can I hire a photo booth for a wedding in Bhopal?',
+-        a: 'Yes. Wedding rentals are included. Share your venue, date and functions, and we will suggest formats.',
++        q: 'How much does a photo booth rental cost in Bhopal?',
++        a: 'The quote depends on booth type, event dates, guest participation, operating duration, requested creative, output and venue requirements. Select Bhopal and your chosen booth on the pricing page, then share the event programme for a tailored quotation.',
++      },
++      {
++        q: 'Can I rent a photo booth for a corporate conference or institutional ceremony in Bhopal?',
++        a: 'Yes, enquiries are welcome for conferences, recognitions, company events and institutional programmes. Share the actual venue, audience, programme, organiser access instructions and photography permissions.',
++      },
++      {
++        q: 'Do you cover MP Nagar, Arera Colony, Kolar Road and Shahpura?',
++        a: 'Yes, rental enquiries are welcome for venues in these areas. Provide the full property address, date, preferred booth and access details to discuss availability and transport arrangements.',
++      },
++      {
++        q: 'Can a Bhopal photo booth be customised for a regional exhibition or brand launch?',
++        a: 'Yes. Share the brand or sponsor guidelines, stand or event layout, intended audience and desired output. A magazine cover, portrait concept or branded print keepsake can be considered according to the chosen configuration and venue rules.',
++      },
++      {
++        q: 'Which photo booth suits a premium lakeside wedding in Bhopal?',
++        a: 'Consider a mirror or personalised magazine portrait for a formal reception, a vintage cabin if there is suitable protected space, or instant and magnet prints for portable guest keepsakes. Confirm the property’s placement and weather-protection arrangements.',
+       },
+       {
+-        q: 'Do you handle institutional events?',
+-        a: 'Yes. Rental enquiries include institutional and organisational events. Share the venue and expected attendance to start.',
++        q: 'Will moisture or wind affect a lakeside photo booth setup?',
++        a: 'An exposed outdoor position may be unsuitable for equipment or print media. Confirm a dry, protected, level location, safe power and a covered alternative with your venue before selecting an experience.',
+       },
+       {
+-        q: 'Can I buy a booth for my events business in Bhopal?',
+-        a: 'Yes. Purchase enquiries are open. Tell us about your plans and we will outline configurations.',
++        q: 'What should I check before booking an institutional event photo booth?',
++        a: 'Ask the organiser about approved supplier entry, equipment access, photography permissions, artwork approvals, event schedule and media-sharing requirements. Share those details along with the venue and guest count.',
+       },
+       {
+-        q: 'How does lakeside air affect a booth in Bhopal?',
+-        a: 'Damp, windy conditions are tough on electronics and print media. Choose a sheltered position, keep media dry and tell us if the venue is open-air.',
++        q: 'Can Bhopal event agencies discuss white-label photo booth services?',
++        a: 'Yes. Share the approved agency or client-facing brand identity, event brief, permission or sharing limits and required deliverables. White-label arrangements are subject to the agreed scope and event availability.',
+       },
+       {
+-        q: 'Which booth suits guests travelling in for a Bhopal wedding?',
+-        a: 'Printed keepsake formats such as instant, strip and magnet booths give visiting guests something to take home. Share your guest count so print capacity can be planned.',
++        q: 'Can I purchase photo booth equipment in Bhopal?',
++        a: 'Yes, equipment purchase enquiries are handled separately. Describe your intended event mix, preferred print or digital workflow, transport and support requirements for a configuration-specific quotation.',
+       },
+     ],
+     nearby: ['jaipur', 'ahmedabad'],
