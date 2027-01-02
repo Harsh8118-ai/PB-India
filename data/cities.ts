@@ -1785,14 +1785,14 @@ export function getCity(slug: string): City | undefined {
   return cities.find((c) => c.slug === slug)
 }
 
-/** Public URL path for a city landing page, e.g. `/photo-booth-services-in-delhi`. */
-export const CITY_PATH_PREFIX = 'photo-booth-services-in-'
+/** Public URL path for a city landing page, e.g. `/photo-booth-rental-in-delhi`. */
+export const CITY_PATH_PREFIX = 'photo-booth-rental-in-'
 
 export function cityPath(slug: CitySlug) {
   return `/${CITY_PATH_PREFIX}${slug}`
 }
 
-/** Converts a route param such as `photo-booth-services-in-delhi` to its city, or undefined. */
+/** Converts a route param such as `photo-booth-rental-in-delhi` to its city, or undefined. */
 export function getCityByRouteParam(param: string) {
   if (!param.startsWith(CITY_PATH_PREFIX)) return undefined
   return getCity(param.slice(CITY_PATH_PREFIX.length))

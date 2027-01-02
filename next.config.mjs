@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 
-const CITY_PREFIX = 'photo-booth-services-in-'
+const CITY_PREFIX = 'photo-booth-rental-in-'
+const LEGACY_CITY_PREFIX = 'photo-booth-services-in-'
 const citySlugs = ['delhi', 'noida', 'gurugram', 'ghaziabad', 'jaipur', 'udaipur', 'dehradun', 'chandigarh', 'mumbai', 'bengaluru', 'ahmedabad', 'gandhinagar', 'pune', 'bhopal', 'faridabad', 'hyderabad']
 const productSlugs = ['360-photo-booth', 'ai-photo-booth', 'dslr-photo-booth', 'magazine-photo-booth', 'vintage-photo-booth', 'instant-photo-booth', 'mirror-photo-booth', 'strip-photo-booth', 'magnet-photo-booth']
 
@@ -36,7 +37,12 @@ const nextConfig = {
       { source: '/blogs/:slug', destination: '/blog/:slug', permanent: true },
       { source: '/instant-photo/booth', destination: '/instant-photo-booth', permanent: true },
 
-      // City slug renamed: bangalore -> bengaluru
+      // Migrate every old city URL directly to its new canonical URL.
+      // Keep these permanent redirects for existing links and search signals.
+      { source: `/${LEGACY_CITY_PREFIX}:city(${citySlugs.join('|')})`, destination: `/${CITY_PREFIX}:city`, permanent: true },
+
+      // Preserve the Bangalore alias with either URL prefix.
+      { source: `/${LEGACY_CITY_PREFIX}bangalore`, destination: `/${CITY_PREFIX}bengaluru`, permanent: true },
       { source: `/${CITY_PREFIX}bangalore`, destination: `/${CITY_PREFIX}bengaluru`, permanent: true },
 
       // Product x city URLs (/magazine-photo-booth/delhi) were consolidated into the city landing pages.

@@ -38,7 +38,7 @@ Rule of thumb: **`app/` routes are thin; each page has one main Server Component
 | 9 product pages | `app/<slug>/page.tsx` | `components/<slug>/<slug>.tsx` (e.g. `components/magazine-photo-booth/magazine-photo-booth.tsx`) | none |
 | Blog listing | `app/blog/page.tsx` | `components/blog/blog.tsx` | none |
 | 5 articles | `app/blog/<slug>/page.tsx` | `components/blogs/<slug>/<slug>.tsx` | none |
-| 15 cities | `app/[city]/page.tsx` (one route) | `components/city-landing/city-landing.tsx` | none |
+| City pages | `app/[city]/page.tsx` (one route) | `components/city-landing/city-landing.tsx` | none |
 | Products, Rent, Purchase, Locations | `app/<route>/page.tsx` | `components/products-landing`, `rent`, `purchase`, `locations` | none |
 | Enquiry (`/contact`, `/enquire` redirects here) | `app/contact/page.tsx` | `components/enquire/enquire.tsx` | `enquiry-form-client.tsx` (form state) |
 | About | `app/about/page.tsx` | `components/about/about.tsx` | none |
@@ -51,15 +51,17 @@ Rule of thumb: **`app/` routes are thin; each page has one main Server Component
 - **Articles:** the text stays in `data/blog-content/*` (typed blocks) and is rendered by the shared `BlogContent`; each article component owns its hero, sidebar and related-article layout.
 
 ## City pages
-- `app/[city]/page.tsx` generates `/photo-booth-services-in-<slug>` for all 15 cities (`generateStaticParams`, `generateMetadata`, `dynamicParams = false`; anything else is a 404).
-- All city content lives in `data/cities.ts`; the template is `components/city-landing/city-landing.tsx`. Adding a city needs only `types/city.ts` and `data/cities.ts` (page, sitemap entry and schema are automatic).
+- `app/[city]/page.tsx` generates `/photo-booth-rental-in-<slug>` for all listed cities (`generateStaticParams`, `generateMetadata`, `dynamicParams = false`; anything else is a 404).
+- City content lives in `data/cities.ts` and city-specific `data/*-page.ts` files; the entry component is `components/city-landing/city-landing.tsx`. When adding a city, update `types/city.ts`, `data/cities.ts` and the redirect allowlist in `next.config.mjs` (page, sitemap entry and schema are automatic).
 - **Customising one city** (all optional; none are used by default, so every city currently renders the standard page):
   1. `customisation.sectionOrder` in the city's record: reorder or hide standard sections (`intro`, `services`, `booths`, `events`, `local`, `venue`, `quick-enquiry`, `process`, `faq`, `links`). Default order is in `data/city-sections.ts`.
   2. `customisation.extraSections`: add a text/links/image-gallery section after any section (or after the hero).
   3. `components/city-landing/city-extensions.ts`: register a component to replace a city's hero (`Hero`) or to render after a section (`after`). See the example in that file.
 
 ## Redirects (all permanent, defined in `next.config.mjs`)
-`/booths`, `/booths/<legacy-slug>`, `/enquire`, `/blogs`, `/blogs/:slug` (the article route is now `/blog/<slug>`, one static route per article), `/instant-photo/booth`, `/photo-booth-services-in-bangalore`, `/<product>/<city>`, and bare `/<city>` (including `/bangalore`).
+`/booths`, `/booths/<legacy-slug>`, `/enquire`, `/blogs`, `/blogs/:slug` (the article route is now `/blog/<slug>`, one static route per article), `/instant-photo/booth`, `/photo-booth-services-in-<city>` (including the Bangalore alias), `/photo-booth-rental-in-bangalore`, `/<product>/<city>`, and bare `/<city>` (including `/bangalore`).
+
+All legacy city URLs redirect in one hop to `/photo-booth-rental-in-<city>` (HTTP 308). The sitemap, internal links, canonical tags, Open Graph URLs and city Service schema use the new paths. Keep the legacy redirects indefinitely; after deployment, submit the updated `/sitemap.xml` in Google Search Console and monitor indexing of the new URLs. No Change of Address request is needed for a path migration on the same domain.
 
 ## Structured data
 `Organization` + `WebSite` on every page (one entity each, linked by `@id`, emitted by the root layout); `BreadcrumbList`, `Service` and `Article` are emitted by each route file. No prices, ratings, reviews, addresses or phone numbers are ever emitted.
